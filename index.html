@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Otomasyon Stok & Satış Yönetim Sistemi (Pro + KDV Dahil Giriş)</title>
+    <title>Otomasyon Stok & Satış Yönetim Sistemi (Pro + Yönetici Modu)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -63,8 +63,14 @@
 
             <!-- ORTA KISIM -->
             <div class="flex items-center gap-3">
+                <!-- YÖNETİCİ PANELİ BUTONU -->
+                <button type="button" onclick="handleAdminPanelButtonClick()" id="admin-panel-btn" class="px-4 py-2 rounded-2xl border font-bold text-xs flex items-center gap-2 transition shadow-inner bg-amber-500/15 hover:bg-amber-500/25 border-amber-500/40 text-amber-300">
+                    <i id="admin-panel-icon" class="fa-solid fa-user-shield text-amber-400"></i>
+                    <span id="admin-panel-label">Yönetici Paneli</span>
+                </button>
+
                 <!-- İMALAT TÜKETİMİ BUTONU -->
-                <button onclick="openManufacturingModal()" class="px-4 py-2 bg-gradient-to-r from-sky-500/25 to-blue-600/25 hover:from-sky-500/35 border border-sky-500/40 rounded-2xl text-sky-300 font-bold text-xs flex items-center gap-2 transition shadow-inner">
+                <button type="button" onclick="openManufacturingModal()" class="px-4 py-2 bg-gradient-to-r from-sky-500/25 to-blue-600/25 hover:from-sky-500/35 border border-sky-500/40 rounded-2xl text-sky-300 font-bold text-xs flex items-center gap-2 transition shadow-inner">
                     <i class="fa-solid fa-industry text-sky-400"></i> İmalat Tüketimi
                 </button>
 
@@ -84,18 +90,18 @@
 
             <!-- Sağ Butonlar -->
             <div class="flex items-center gap-3">
-                <button onclick="openRateModal()" class="xl:hidden px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 font-medium text-sm transition flex items-center gap-2 border border-slate-700">
+                <button type="button" onclick="openRateModal()" class="xl:hidden px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 font-medium text-sm transition flex items-center gap-2 border border-slate-700">
                     <i class="fa-solid fa-gear"></i>
                     <span>Kurlar & Menü</span>
                 </button>
 
-                <button onclick="openOrdersModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-sm transition flex items-center gap-2 border border-slate-700">
+                <button type="button" onclick="openOrdersModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-sm transition flex items-center gap-2 border border-slate-700">
                     <i class="fa-solid fa-clock-rotate-left text-amber-400"></i>
                     <span class="hidden sm:inline">Satış Geçmişi</span>
                     <span id="orders-badge" class="bg-slate-700 text-amber-400 text-xs px-2 py-0.5 rounded-full font-bold">0</span>
                 </button>
 
-                <button onclick="openCartModal()" class="relative px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 text-white font-semibold text-sm shadow-lg shadow-amber-500/25 transition flex items-center gap-2">
+                <button type="button" onclick="openCartModal()" class="relative px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 text-white font-semibold text-sm shadow-lg shadow-amber-500/25 transition flex items-center gap-2">
                     <i class="fa-solid fa-cart-shopping"></i>
                     <span>Sepet</span>
                     <span id="cart-badge" class="bg-slate-900 text-amber-400 text-xs px-2 py-0.5 rounded-full font-extrabold">0</span>
@@ -180,7 +186,7 @@
                     <p id="categories-section-desc" class="text-sm text-slate-400 mt-0.5">Ürün eklemek, stok takip etmek veya alt kategorilere girmek için kartları kullanın.</p>
                 </div>
                 <div class="flex items-center gap-3">
-                    <button onclick="openAddCategoryModal(null)" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/20 transition flex items-center gap-2">
+                    <button type="button" onclick="openAddCategoryModal(null)" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/20 transition flex items-center gap-2">
                         <i class="fa-solid fa-plus"></i> Yeni Ana Kategori Ekle
                     </button>
                 </div>
@@ -193,7 +199,7 @@
             <!-- ÜST BAŞLIK & BUTONLAR -->
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 bg-slate-800/60 p-5 rounded-2xl border border-slate-700/80">
                 <div class="flex items-center gap-4">
-                    <button onclick="goBackFromDetail()" class="w-11 h-11 rounded-xl bg-slate-700 hover:bg-slate-600 text-white flex items-center justify-center transition">
+                    <button type="button" onclick="goBackFromDetail()" class="w-11 h-11 rounded-xl bg-slate-700 hover:bg-slate-600 text-white flex items-center justify-center transition">
                         <i class="fa-solid fa-arrow-left"></i>
                     </button>
                     <div>
@@ -206,10 +212,10 @@
                         <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
                         <input type="text" id="product-search" oninput="renderProducts()" placeholder="Ürün ara..." class="pl-9 pr-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500 w-52">
                     </div>
-                    <button id="btn-add-subcategory" onclick="openAddSubcategoryModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg transition flex items-center gap-2">
+                    <button type="button" id="btn-add-subcategory" onclick="openAddSubcategoryModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg transition flex items-center gap-2">
                         <i class="fa-solid fa-folder-plus"></i> Alt Kategori Ekle
                     </button>
-                    <button onclick="toggleAddProductCard()" id="toggle-add-btn" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm shadow-lg transition flex items-center gap-2">
+                    <button type="button" onclick="toggleAddProductCard()" id="toggle-add-btn" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm shadow-lg transition flex items-center gap-2">
                         <i class="fa-solid fa-plus"></i> Yeni Ürün Ekle
                     </button>
                 </div>
@@ -231,7 +237,7 @@
                     <h3 class="text-sm font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2">
                         <i class="fa-solid fa-circle-plus"></i> Bu Kategoriye Yeni Ürün Ekle
                     </h3>
-                    <button onclick="toggleAddProductCard()" class="text-slate-400 hover:text-white text-sm"><i class="fa-solid fa-xmark text-lg"></i></button>
+                    <button type="button" onclick="toggleAddProductCard()" class="text-slate-400 hover:text-white text-sm"><i class="fa-solid fa-xmark text-lg"></i></button>
                 </div>
 
                 <form onsubmit="addProduct(event)" class="space-y-4">
@@ -366,6 +372,45 @@
         </section>
     </main>
 
+    <!-- MODAL: YÖNETİCİ PANELİ (AÇIKKEN GÖRÜNÜR) -->
+    <div id="admin-panel-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-emerald-500/50 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                        <i class="fa-solid fa-user-shield text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white">Yönetici Paneli</h3>
+                        <p class="text-xs text-emerald-400 font-semibold">Yönetici Modu Aktif — Tüm işlemler şifresiz açık</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('admin-panel-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+
+            <div class="space-y-2.5">
+                <button type="button" onclick="closeModal('admin-panel-modal'); openRateModal();" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 font-bold text-xs flex items-center justify-center gap-2 transition">
+                    <i class="fa-solid fa-chart-line text-amber-400"></i> Döviz Kurlarını Güncelle ($ / €)
+                </button>
+
+                <button type="button" onclick="closeModal('admin-panel-modal'); openProfitAnalysisModal();" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600/30 to-teal-600/30 hover:from-emerald-600/40 border border-emerald-500/50 text-emerald-300 font-bold text-xs flex items-center justify-center gap-2 transition">
+                    <i class="fa-solid fa-calculator text-emerald-400"></i> Ürün Geliş & Kar Analizi
+                </button>
+
+                <button type="button" onclick="closeModal('admin-panel-modal'); printAllStockList();" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-400 font-bold text-xs flex items-center justify-center gap-2 transition">
+                    <i class="fa-solid fa-warehouse text-sky-400"></i> Tüm Stoğu Yazdır / Raporla
+                </button>
+            </div>
+
+            <div class="pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
+                <button type="button" onclick="lockAdminMode()" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-400 text-xs font-bold flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-lock"></i> Yetkiyi Kilitle
+                </button>
+                <button type="button" onclick="closeModal('admin-panel-modal')" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">Kapat</button>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL: İMALAT TÜKETİMİ -->
     <div id="manufacturing-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-sky-500/50 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5">
@@ -379,7 +424,7 @@
                         <p class="text-xs text-slate-400">Satış yapmadan, isim gerekmeksizin fabrika içi malzeme düşümü</p>
                     </div>
                 </div>
-                <button onclick="closeModal('manufacturing-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+                <button type="button" onclick="closeModal('manufacturing-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
 
             <div class="space-y-4">
@@ -418,7 +463,7 @@
         <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl">
             <div class="flex justify-between items-center mb-4">
                 <h3 class="text-lg font-bold text-white">Kategori Adını Düzenle</h3>
-                <button onclick="closeModal('edit-category-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+                <button type="button" onclick="closeModal('edit-category-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
             <form onsubmit="saveEditedCategoryName(event)">
                 <input type="hidden" id="edit-cat-id">
@@ -447,7 +492,7 @@
                         <p class="text-xs text-emerald-300">Alış / geliş fiyatı girilmiş tüm ürünlerin net kar ve kar yüzdesi dökümü.</p>
                     </div>
                 </div>
-                <button onclick="closeModal('profit-analysis-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-2xl"></i></button>
+                <button type="button" onclick="closeModal('profit-analysis-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-2xl"></i></button>
             </div>
 
             <div class="p-4 bg-slate-800/60 border-b border-slate-800 flex items-center justify-between gap-4">
@@ -478,7 +523,7 @@
             </div>
 
             <div class="p-4 border-t border-slate-800 flex justify-end bg-slate-900/95 rounded-b-2xl">
-                <button onclick="closeModal('profit-analysis-modal')" class="px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold">Kapat</button>
+                <button type="button" onclick="closeModal('profit-analysis-modal')" class="px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold">Kapat</button>
             </div>
         </div>
     </div>
@@ -496,7 +541,7 @@
                         <p class="text-xs text-slate-400">İstediğiniz kutuyu seçerek fiyatı güncelleyin veya karınızı görün</p>
                     </div>
                 </div>
-                <button onclick="closeModal('edit-product-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+                <button type="button" onclick="closeModal('edit-product-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
 
             <form onsubmit="saveEditedProduct(event)" class="space-y-4">
@@ -613,21 +658,21 @@
         </div>
     </div>
 
-    <!-- MODAL: YETKİLİ ŞİFRESİ -->
+    <!-- MODAL: YÖNETİCİ ŞİFRESİ -->
     <div id="security-prompt-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center space-y-5">
             <div class="w-14 h-14 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto text-xl shadow-lg">
                 <i class="fa-solid fa-shield-halved"></i>
             </div>
             <div>
-                <h3 class="text-lg font-bold text-white mb-1">Yetkili Şifresi Gerekiyor</h3>
-                <p id="security-prompt-desc" class="text-xs text-slate-400">Bu işlemi yapmak için şifre girmeniz gerekiyor.</p>
+                <h3 class="text-lg font-bold text-white mb-1">Yönetici Paneli Şifresi</h3>
+                <p id="security-prompt-desc" class="text-xs text-slate-400">Devam etmek için yönetici şifresini girin.</p>
             </div>
             <form onsubmit="verifySecurityPassword(event)" class="space-y-4">
                 <input type="password" id="security-pass-input" required placeholder="Şifre" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-center text-lg tracking-widest text-white focus:outline-none">
                 <div class="flex gap-2">
                     <button type="button" onclick="closeModal('security-prompt-modal')" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">İptal</button>
-                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold shadow-lg">Onayla</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold shadow-lg">Giriş Yap</button>
                 </div>
             </form>
         </div>
@@ -646,7 +691,7 @@
                         <p class="text-xs text-slate-400">Döviz kurlarını güncelleyin veya raporlara erişin</p>
                     </div>
                 </div>
-                <button onclick="closeModal('rate-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+                <button type="button" onclick="closeModal('rate-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
 
             <!-- DÖVİZ KURLARI FORMU -->
@@ -672,14 +717,14 @@
 
             <!-- EKSTRA İŞLEM BUTONLARI -->
             <div class="space-y-2.5 pt-1">
-                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Yönetici İşlemleri (Şifre İster)</span>
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Yönetici İşlemleri</span>
                 
-                <button onclick="closeModal('rate-modal'); openProfitAnalysisPasswordPrompt();" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600/30 to-teal-600/30 hover:from-emerald-600/40 border border-emerald-500/50 text-emerald-300 font-bold text-xs flex items-center justify-center gap-2 transition shadow-inner">
-                    <i class="fa-solid fa-calculator text-emerald-400"></i> Ürün Geliş & Kar Analizi (Şifreli)
+                <button type="button" onclick="closeModal('rate-modal'); openProfitAnalysisPasswordPrompt();" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600/30 to-teal-600/30 hover:from-emerald-600/40 border border-emerald-500/50 text-emerald-300 font-bold text-xs flex items-center justify-center gap-2 transition shadow-inner">
+                    <i class="fa-solid fa-calculator text-emerald-400"></i> Ürün Geliş & Kar Analizi
                 </button>
 
-                <button onclick="closeModal('rate-modal'); openStockPrintPasswordPrompt();" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-400 font-bold text-xs flex items-center justify-center gap-2 transition border border-slate-700 shadow-inner">
-                    <i class="fa-solid fa-warehouse text-sky-400"></i> Tüm Stoğu Yazdır / Raporla (Şifreli)
+                <button type="button" onclick="closeModal('rate-modal'); openStockPrintPasswordPrompt();" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-400 font-bold text-xs flex items-center justify-center gap-2 transition border border-slate-700 shadow-inner">
+                    <i class="fa-solid fa-warehouse text-sky-400"></i> Tüm Stoğu Yazdır / Raporla
                 </button>
             </div>
 
@@ -694,7 +739,7 @@
         <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl">
             <div class="flex justify-between items-center mb-4">
                 <h3 id="modal-cat-title" class="text-lg font-bold text-white">Yeni Ana Kategori Ekle</h3>
-                <button onclick="closeModal('add-category-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+                <button type="button" onclick="closeModal('add-category-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
             <form onsubmit="createNewCategory(event)">
                 <input type="hidden" id="new-cat-parent-id">
@@ -727,7 +772,7 @@
                         <p class="text-xs text-slate-400">Adet ve toplam fiyat hesaplama (%20 KDV Dahil)</p>
                     </div>
                 </div>
-                <button onclick="closeModal('add-to-cart-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+                <button type="button" onclick="closeModal('add-to-cart-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
 
             <div class="space-y-4 bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
@@ -740,7 +785,7 @@
                         <span class="text-xs text-slate-400 block">Birim Fiyat (KDV Dahil)</span>
                         <div class="flex items-center gap-2 mt-1">
                             <span id="modal-prod-unit-price" class="font-semibold text-slate-200">0.00</span>
-                            <button onclick="openPriceEditPasswordPrompt()" title="Fiyatı Değiştir" class="px-2 py-0.5 bg-amber-500/20 hover:bg-amber-500 text-amber-400 hover:text-slate-950 rounded text-[10px] font-bold transition">Değiştir</button>
+                            <button type="button" onclick="openPriceEditPasswordPrompt()" title="Fiyatı Değiştir" class="px-2 py-0.5 bg-amber-500/20 hover:bg-amber-500 text-amber-400 hover:text-slate-950 rounded text-[10px] font-bold transition">Değiştir</button>
                         </div>
                     </div>
                     <div>
@@ -754,7 +799,7 @@
                 <span class="text-[10px] font-bold text-amber-400 uppercase">$ SATIŞ FİYATI (KDV HARİÇ ) Belirle:</span>
                 <div class="flex gap-2">
                     <input type="number" id="new-custom-price" step="0.01" min="0" placeholder="Yeni Fiyat" class="flex-1 px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white">
-                    <button onclick="saveNewProductPrice()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold">Uygula</button>
+                    <button type="button" onclick="saveNewProductPrice()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold">Uygula</button>
                 </div>
             </div>
 
@@ -790,7 +835,7 @@
                         <p class="text-xs text-slate-400">Zorunlu alanları doldurarak satışı tamamlayın.</p>
                     </div>
                 </div>
-                <button onclick="closeModal('cart-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-2xl"></i></button>
+                <button type="button" onclick="closeModal('cart-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-2xl"></i></button>
             </div>
 
             <div class="p-6 overflow-y-auto flex-1 space-y-6">
@@ -881,7 +926,7 @@
                         <p class="text-xs text-slate-400">Lütfen sipariş detaylarını kontrol edin.</p>
                     </div>
                 </div>
-                <button onclick="closeModal('order-summary-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+                <button type="button" onclick="closeModal('order-summary-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
 
             <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700/60 space-y-2 text-xs">
@@ -918,14 +963,14 @@
                 <p class="text-xs text-slate-400">Stoklar güncellendi ve sipariş geçmişine işlendi. Nasıl yazdırmak istersiniz?</p>
             </div>
             <div class="grid grid-cols-1 gap-3">
-                <button onclick="printOrderReceiptFromVariable('seller')" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2">
+                <button type="button" onclick="printOrderReceiptFromVariable('seller')" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2">
                     <i class="fa-solid fa-print"></i> Satıcı / Müşteri İçin Yazdır (Fiyatlı)
                 </button>
-                <button onclick="printOrderReceiptFromVariable('depot')" class="w-full py-3.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-sm shadow-lg flex items-center justify-center gap-2">
+                <button type="button" onclick="printOrderReceiptFromVariable('depot')" class="w-full py-3.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-sm shadow-lg flex items-center justify-center gap-2">
                     <i class="fa-solid fa-warehouse"></i> Depo İçin Yazdır (Fiyatsız)
                 </button>
             </div>
-            <button onclick="closeModal('print-options-modal'); navigateHome();" class="text-xs text-slate-500 hover:text-slate-300 underline pt-2">Kapat ve Ana Ekrana Dön</button>
+            <button type="button" onclick="closeModal('print-options-modal'); navigateHome();" class="text-xs text-slate-500 hover:text-slate-300 underline pt-2">Kapat ve Ana Ekrana Dön</button>
         </div>
     </div>
 
@@ -939,7 +984,7 @@
                 <h3 class="text-xl font-bold text-white flex items-center gap-2">
                     <i class="fa-solid fa-receipt text-amber-400"></i> Tamamlanan Satışlar Geçmişi
                 </h3>
-                <button onclick="closeModal('orders-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-2xl"></i></button>
+                <button type="button" onclick="closeModal('orders-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-2xl"></i></button>
             </div>
 
             <div class="p-4 bg-slate-800/60 border-b border-slate-800 flex flex-wrap gap-4 items-center justify-between">
@@ -966,7 +1011,7 @@
                         </select>
                     </div>
                 </div>
-                <button onclick="resetOrderFilters()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition">
+                <button type="button" onclick="resetOrderFilters()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition">
                     Filtreleri Sıfırla
                 </button>
             </div>
@@ -986,14 +1031,14 @@
                 <p class="text-xs text-slate-400">Bu geçmiş siparişi nasıl yazdırmak istersiniz?</p>
             </div>
             <div class="grid grid-cols-1 gap-3">
-                <button onclick="printSelectedHistoryOrder('seller')" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2">
+                <button type="button" onclick="printSelectedHistoryOrder('seller')" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2">
                     <i class="fa-solid fa-print"></i> Satıcı / Müşteri İçin Yazdır (Fiyatlı)
                 </button>
-                <button onclick="printSelectedHistoryOrder('depot')" class="w-full py-3.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-sm shadow-lg flex items-center justify-center gap-2">
+                <button type="button" onclick="printSelectedHistoryOrder('depot')" class="w-full py-3.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-sm shadow-lg flex items-center justify-center gap-2">
                     <i class="fa-solid fa-warehouse"></i> Depo İçin Yazdır (Fiyatsız)
                 </button>
             </div>
-            <button onclick="closeModal('history-print-modal')" class="text-xs text-slate-500 hover:text-slate-300 underline pt-2">İptal</button>
+            <button type="button" onclick="closeModal('history-print-modal')" class="text-xs text-slate-500 hover:text-slate-300 underline pt-2">İptal</button>
         </div>
     </div>
 
@@ -1004,8 +1049,7 @@
     </div>
 
     <input type="file" id="hidden-cat-image-input" accept="image/*" class="hidden" onchange="handleCategoryImageChange(event)">
-
-    <!-- UYGULAMA MANTIĞI -->
+<!-- UYGULAMA MANTIĞI -->
     <script>
         const firebaseConfig = {
             apiKey: "AIzaSyCgTLVv4K6DTjfNDudDDXkfA-bS7gxR4Ik",
@@ -1067,12 +1111,14 @@
         let activeCategoryEditProdId = null;
         let showAllKdvDetails = false;
         let expandedKdvProductIds = new Set();
+        let isAdminUnlocked = false;
 
         window.addEventListener('DOMContentLoaded', () => {
             const isAuthorized = localStorage.getItem('hasircilar_authorized');
             if (isAuthorized !== 'true') {
                 document.getElementById('first-login-modal').classList.remove('hidden');
             }
+            updateAdminButtonUI();
         });
 
         function verifyFirstLogin(e) {
@@ -1085,6 +1131,52 @@
             } else {
                 showToast('Hatalı şifre!', 'error');
             }
+        }
+
+        function updateAdminButtonUI() {
+            const btn = document.getElementById('admin-panel-btn');
+            const icon = document.getElementById('admin-panel-icon');
+            const label = document.getElementById('admin-panel-label');
+            if (!btn || !icon || !label) return;
+
+            if (isAdminUnlocked) {
+                btn.className = 'px-4 py-2 rounded-2xl border font-bold text-xs flex items-center gap-2 transition shadow-inner bg-emerald-500/20 hover:bg-emerald-500/30 border-emerald-500/50 text-emerald-300';
+                icon.className = 'fa-solid fa-unlock-keyhole text-emerald-400';
+                label.innerText = 'Yönetici Paneli (Açık)';
+            } else {
+                btn.className = 'px-4 py-2 rounded-2xl border font-bold text-xs flex items-center gap-2 transition shadow-inner bg-amber-500/15 hover:bg-amber-500/25 border-amber-500/40 text-amber-300';
+                icon.className = 'fa-solid fa-user-shield text-amber-400';
+                label.innerText = 'Yönetici Paneli';
+            }
+        }
+
+        function handleAdminPanelButtonClick() {
+            if (isAdminUnlocked) {
+                document.getElementById('admin-panel-modal').classList.remove('hidden');
+            } else {
+                currentSecurityAction = 'open_admin_panel';
+                document.getElementById('security-prompt-desc').innerText = 'Yönetici panelini açmak için yetkili şifresini girin.';
+                document.getElementById('security-pass-input').value = '';
+                document.getElementById('security-prompt-modal').classList.remove('hidden');
+            }
+        }
+
+        function lockAdminMode() {
+            isAdminUnlocked = false;
+            updateAdminButtonUI();
+            closeModal('admin-panel-modal');
+            showToast('Yönetici modu kilitlendi.');
+        }
+
+        function runProtectedAction(actionType, onAuthorized) {
+            if (isAdminUnlocked) {
+                onAuthorized();
+                return;
+            }
+            currentSecurityAction = actionType;
+            document.getElementById('security-prompt-desc').innerText = 'Bu işlemi yapmak için yetkili şifresini girin.';
+            document.getElementById('security-pass-input').value = '';
+            document.getElementById('security-prompt-modal').classList.remove('hidden');
         }
 
         dbRef.on('value', (snapshot) => {
@@ -1288,13 +1380,13 @@
                     </div>
 
                     <div class="absolute top-1.5 right-1.5 flex items-center gap-1 z-10" onclick="event.stopPropagation()">
-                        <button onclick="triggerImageUpload(event, '${cat.id}')" title="Görsel Seç" class="w-6 h-6 rounded-lg bg-slate-900/90 hover:bg-amber-500 text-slate-300 hover:text-slate-900 border border-slate-700 flex items-center justify-center transition shadow-md">
+                        <button type="button" onclick="triggerImageUpload(event, '${cat.id}')" title="Görsel Seç" class="w-6 h-6 rounded-lg bg-slate-900/90 hover:bg-amber-500 text-slate-300 hover:text-slate-900 border border-slate-700 flex items-center justify-center transition shadow-md">
                             <i class="fa-solid fa-camera text-[9px]"></i>
                         </button>
-                        <button onclick="openEditCategoryModal('${cat.id}')" title="Kategori Adını Düzenle" class="w-6 h-6 rounded-lg bg-slate-900/90 hover:bg-sky-500 text-slate-300 hover:text-slate-900 border border-slate-700 flex items-center justify-center transition shadow-md">
+                        <button type="button" onclick="openEditCategoryModal('${cat.id}')" title="Kategori Adını Düzenle" class="w-6 h-6 rounded-lg bg-slate-900/90 hover:bg-sky-500 text-slate-300 hover:text-slate-900 border border-slate-700 flex items-center justify-center transition shadow-md">
                             <i class="fa-solid fa-pen text-[9px]"></i>
                         </button>
-                        <button onclick="requestDeleteCategory('${cat.id}')" title="Kategoriyi Sil" class="w-6 h-6 rounded-lg bg-slate-900/90 hover:bg-rose-500 text-slate-300 hover:text-white border border-slate-700 flex items-center justify-center transition shadow-md">
+                        <button type="button" onclick="requestDeleteCategory('${cat.id}')" title="Kategoriyi Sil" class="w-6 h-6 rounded-lg bg-slate-900/90 hover:bg-rose-500 text-slate-300 hover:text-white border border-slate-700 flex items-center justify-center transition shadow-md">
                             <i class="fa-solid fa-trash text-[9px]"></i>
                         </button>
                     </div>
@@ -1370,13 +1462,13 @@
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent opacity-80"></div>
                         </div>
                         <div class="absolute top-1.5 right-1.5 flex items-center gap-1 z-10" onclick="event.stopPropagation()">
-                            <button onclick="triggerImageUpload(event, '${sub.id}')" title="Görsel Seç" class="w-6 h-6 rounded-lg bg-slate-900/90 hover:bg-amber-500 text-slate-300 hover:text-slate-900 border border-slate-700 flex items-center justify-center transition shadow-md">
+                            <button type="button" onclick="triggerImageUpload(event, '${sub.id}')" title="Görsel Seç" class="w-6 h-6 rounded-lg bg-slate-900/90 hover:bg-amber-500 text-slate-300 hover:text-slate-900 border border-slate-700 flex items-center justify-center transition shadow-md">
                                 <i class="fa-solid fa-camera text-[9px]"></i>
                             </button>
-                            <button onclick="openEditCategoryModal('${sub.id}')" title="Adını Düzenle" class="w-6 h-6 rounded-lg bg-slate-900/90 hover:bg-sky-500 text-slate-300 hover:text-slate-900 border border-slate-700 flex items-center justify-center transition shadow-md">
+                            <button type="button" onclick="openEditCategoryModal('${sub.id}')" title="Adını Düzenle" class="w-6 h-6 rounded-lg bg-slate-900/90 hover:bg-sky-500 text-slate-300 hover:text-slate-900 border border-slate-700 flex items-center justify-center transition shadow-md">
                                 <i class="fa-solid fa-pen text-[9px]"></i>
                             </button>
-                            <button onclick="requestDeleteCategory('${sub.id}')" title="Sil" class="w-6 h-6 rounded-lg bg-slate-900/90 hover:bg-rose-500 text-slate-300 hover:text-white border border-slate-700 flex items-center justify-center transition shadow-md">
+                            <button type="button" onclick="requestDeleteCategory('${sub.id}')" title="Sil" class="w-6 h-6 rounded-lg bg-slate-900/90 hover:bg-rose-500 text-slate-300 hover:text-white border border-slate-700 flex items-center justify-center transition shadow-md">
                                 <i class="fa-solid fa-trash text-[9px]"></i>
                             </button>
                         </div>
@@ -1514,11 +1606,10 @@
         }
 
         function requestDeleteCategory(catId) {
+            runProtectedAction('delete_category_auth', () => {
+                deleteCategoryConfirmed(catId);
+            });
             pendingDeleteCategoryId = catId;
-            currentSecurityAction = 'delete_category_auth';
-            document.getElementById('security-prompt-desc').innerText = 'Kategoriyi silmek için yetkili şifresini (25) girin.';
-            document.getElementById('security-pass-input').value = '';
-            document.getElementById('security-prompt-modal').classList.remove('hidden');
         }
 
         function deleteCategoryConfirmed(catId) {
@@ -1833,9 +1924,11 @@
         }
 
         function openRateModal() {
-            document.getElementById('modal-rate-usd').value = appData.rates.usd || 34;
-            document.getElementById('modal-rate-eur').value = appData.rates.eur || 37;
-            document.getElementById('rate-modal').classList.remove('hidden');
+            runProtectedAction('update_rates', () => {
+                document.getElementById('modal-rate-usd').value = appData.rates.usd || 34;
+                document.getElementById('modal-rate-eur').value = appData.rates.eur || 37;
+                document.getElementById('rate-modal').classList.remove('hidden');
+            });
         }
 
         function saveRatesFromModal(e) {
@@ -1852,46 +1945,53 @@
         }
 
         function openProfitAnalysisPasswordPrompt() {
-            currentSecurityAction = 'open_profit_analysis';
-            document.getElementById('security-prompt-desc').innerText = 'Kar analizi panelini açmak için şifreyi (25) girin.';
-            document.getElementById('security-pass-input').value = '';
-            document.getElementById('security-prompt-modal').classList.remove('hidden');
+            runProtectedAction('open_profit_analysis', () => {
+                openProfitAnalysisModal();
+            });
         }
 
         function openStockPrintPasswordPrompt() {
-            currentSecurityAction = 'print_all_stock';
-            document.getElementById('security-prompt-desc').innerText = 'Tüm stok listesini yazdırmak için yetkili şifresini (25) girin.';
-            document.getElementById('security-pass-input').value = '';
-            document.getElementById('security-prompt-modal').classList.remove('hidden');
+            runProtectedAction('print_all_stock', () => {
+                printAllStockList();
+            });
         }
 
         function openPriceEditPasswordPrompt() {
-            currentSecurityAction = 'update_price';
-            document.getElementById('security-prompt-desc').innerText = 'Ürün fiyatını değiştirmek için şifreyi girin.';
-            document.getElementById('security-pass-input').value = '';
-            document.getElementById('security-prompt-modal').classList.remove('hidden');
+            runProtectedAction('update_price', () => {
+                document.getElementById('price-edit-box').classList.remove('hidden');
+                document.getElementById('new-custom-price').value = selectedProductForCart.price;
+                showToast('Yeni fiyatı girebilirsiniz.');
+            });
         }
 
         function verifySecurityPassword(e) {
             e.preventDefault();
             const pass = document.getElementById('security-pass-input').value.trim();
             if (pass === '25') {
+                isAdminUnlocked = true;
+                updateAdminButtonUI();
                 closeModal('security-prompt-modal');
-                if (currentSecurityAction === 'open_profit_analysis') {
+                showToast('Yönetici modu açıldı! Tüm işlemler şifresiz aktif.');
+
+                if (currentSecurityAction === 'open_admin_panel') {
+                    document.getElementById('admin-panel-modal').classList.remove('hidden');
+                } else if (currentSecurityAction === 'open_profit_analysis') {
                     openProfitAnalysisModal();
-                    showToast('Kar analizi yetkisi onaylandı.');
                 } else if (currentSecurityAction === 'print_all_stock') {
                     printAllStockList();
-                    showToast('Stok yazdırma yetkisi onaylandı.');
+                } else if (currentSecurityAction === 'update_rates') {
+                    document.getElementById('modal-rate-usd').value = appData.rates.usd || 34;
+                    document.getElementById('modal-rate-eur').value = appData.rates.eur || 37;
+                    document.getElementById('rate-modal').classList.remove('hidden');
                 } else if (currentSecurityAction === 'update_price') {
                     document.getElementById('price-edit-box').classList.remove('hidden');
                     document.getElementById('new-custom-price').value = selectedProductForCart.price;
-                    showToast('Yetki onaylandı, yeni fiyatı girebilirsiniz.');
                 } else if (currentSecurityAction === 'edit_product_auth') {
                     openEditProductModalConfirmed(pendingEditProductId);
                 } else if (currentSecurityAction === 'delete_category_auth') {
                     deleteCategoryConfirmed(pendingDeleteCategoryId);
                 }
+                currentSecurityAction = null;
             } else {
                 showToast('Hatalı şifre!', 'error');
             }
@@ -2442,11 +2542,11 @@
                     </td>
                     <td class="py-4 px-4 text-right">
                         <div class="inline-flex items-center justify-end gap-2">
-                            <button onclick="openAddToCartModal('${prod.id}')" ${prod.stock <= 0 ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:bg-slate-800 disabled:text-slate-600 text-slate-950 font-bold text-xs transition flex items-center gap-1.5 shadow-md">
+                            <button type="button" onclick="openAddToCartModal('${prod.id}')" ${prod.stock <= 0 ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:bg-slate-800 disabled:text-slate-600 text-slate-950 font-bold text-xs transition flex items-center gap-1.5 shadow-md">
                                 <i class="fa-solid fa-cart-plus"></i> Sepet
                             </button>
-                            <button onclick="openEditProductModal('${prod.id}')" title="Ürünü Düzenle" class="p-2 text-slate-400 hover:text-amber-400 transition bg-slate-800 hover:bg-slate-700 rounded-lg"><i class="fa-solid fa-pen-to-square"></i></button>
-                            <button onclick="deleteProduct('${prod.id}')" title="Ürünü Sil" class="p-2 text-slate-500 hover:text-rose-500 transition bg-slate-800 hover:bg-slate-700 rounded-lg"><i class="fa-solid fa-trash"></i></button>
+                            <button type="button" onclick="openEditProductModal('${prod.id}')" title="Ürünü Düzenle" class="p-2 text-slate-400 hover:text-amber-400 transition bg-slate-800 hover:bg-slate-700 rounded-lg"><i class="fa-solid fa-pen-to-square"></i></button>
+                            <button type="button" onclick="deleteProduct('${prod.id}')" title="Ürünü Sil" class="p-2 text-slate-500 hover:text-rose-500 transition bg-slate-800 hover:bg-slate-700 rounded-lg"><i class="fa-solid fa-trash"></i></button>
                         </div>
                     </td>
                 `;
@@ -2456,10 +2556,9 @@
 
         function openEditProductModal(prodId) {
             pendingEditProductId = prodId;
-            currentSecurityAction = 'edit_product_auth';
-            document.getElementById('security-prompt-desc').innerText = 'Ürün detaylarını değiştirmek için şifreyi girin.';
-            document.getElementById('security-pass-input').value = '';
-            document.getElementById('security-prompt-modal').classList.remove('hidden');
+            runProtectedAction('edit_product_auth', () => {
+                openEditProductModalConfirmed(prodId);
+            });
         }
 
         function openEditProductModalConfirmed(prodId) {
@@ -2688,12 +2787,12 @@
                     </div>
                     <div class="flex items-center gap-4">
                         <div class="flex items-center gap-2 bg-slate-900 px-2 py-1 rounded-lg border border-slate-700">
-                            <button onclick="changeCartQty(${idx}, -1)" class="text-slate-400 hover:text-white px-1">-</button>
+                            <button type="button" onclick="changeCartQty(${idx}, -1)" class="text-slate-400 hover:text-white px-1">-</button>
                             <span class="text-sm font-bold text-white w-6 text-center">${item.qty}</span>
-                            <button onclick="changeCartQty(${idx}, 1)" class="text-slate-400 hover:text-white px-1">+</button>
+                            <button type="button" onclick="changeCartQty(${idx}, 1)" class="text-slate-400 hover:text-white px-1">+</button>
                         </div>
                         <span class="font-bold text-amber-400 text-sm w-32 text-right">${lineTotalTL.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</span>
-                        <button onclick="removeFromCart(${idx})" class="text-slate-500 hover:text-rose-500"><i class="fa-solid fa-xmark"></i></button>
+                        <button type="button" onclick="removeFromCart(${idx})" class="text-slate-500 hover:text-rose-500"><i class="fa-solid fa-xmark"></i></button>
                     </div>
                 `;
                 container.appendChild(div);
@@ -2997,10 +3096,10 @@
                 let actionButtonsHTML = '';
                 if (viewTab === 'active') {
                     actionButtonsHTML = `
-                        <button onclick="openHistoryPrintModal('${order.id}')" title="Siparişi Yazdır" class="px-3 py-2 bg-slate-700 hover:bg-amber-500 hover:text-slate-950 text-amber-400 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                        <button type="button" onclick="openHistoryPrintModal('${order.id}')" title="Siparişi Yazdır" class="px-3 py-2 bg-slate-700 hover:bg-amber-500 hover:text-slate-950 text-amber-400 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
                             <i class="fa-solid fa-print"></i> Yazdır
                         </button>
-                        <button onclick="deleteOrder('${order.id}')" title="Siparişi Sil ve Çöp Kutusuna Gönder" class="p-2.5 bg-slate-700 hover:bg-rose-500/20 text-rose-400 rounded-xl transition"><i class="fa-solid fa-trash text-sm"></i></button>
+                        <button type="button" onclick="deleteOrder('${order.id}')" title="Siparişi Sil ve Çöp Kutusuna Gönder" class="p-2.5 bg-slate-700 hover:bg-rose-500/20 text-rose-400 rounded-xl transition"><i class="fa-solid fa-trash text-sm"></i></button>
                     `;
                 } else {
                     actionButtonsHTML = `
