@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Otomasyon Stok & Satış Yönetim Sistemi (Pro + Yönetici Modu)</title>
+    <title>Otomasyon Stok & Satış Yönetim Sistemi (Pro + Günlük Satış Raporu)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1005,10 +1005,15 @@
                     </div>
                     <div>
                         <label class="block text-[10px] text-slate-400 mb-1">Görünüm Sekmesi</label>
-                        <select id="order-view-tab" onchange="renderOrdersList()" class="px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-amber-400 font-bold focus:outline-none">
-                            <option value="active">Aktif Satışlar</option>
-                            <option value="deleted">Silinenler (Çöp Kutusu)</option>
-                        </select>
+                        <div class="flex items-center gap-2">
+                            <select id="order-view-tab" onchange="renderOrdersList()" class="px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-amber-400 font-bold focus:outline-none">
+                                <option value="active">Aktif Satışlar</option>
+                                <option value="deleted">Silinenler (Çöp Kutusu)</option>
+                            </select>
+                            <button type="button" onclick="openDailySalesReportModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-file-lines"></i> Raporla
+                            </button>
+                        </div>
                     </div>
                 </div>
                 <button type="button" onclick="resetOrderFilters()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition">
@@ -1017,6 +1022,69 @@
             </div>
 
             <div id="orders-list-container" class="p-6 overflow-y-auto flex-1 space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: GÜNLÜK SATIŞ RAPORU -->
+    <div id="daily-report-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-emerald-500/50 rounded-2xl max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl">
+            <div class="p-6 border-b border-slate-800 flex flex-wrap justify-between items-center gap-3 bg-gradient-to-r from-emerald-950/40 to-slate-900 rounded-t-2xl">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                        <i class="fa-solid fa-file-lines text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Günlük Satış Raporu</h3>
+                        <p id="report-date-subtitle" class="text-xs text-emerald-300">Tarih: ---</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="printDailySalesReportList()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 text-slate-950 font-bold text-xs shadow-lg flex items-center gap-2 transition">
+                        <i class="fa-solid fa-print"></i> Yazdır
+                    </button>
+                    <button type="button" onclick="closeModal('daily-report-modal')" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark text-2xl"></i></button>
+                </div>
+            </div>
+
+            <div class="p-6 overflow-y-auto flex-1 space-y-4">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-800/90 border-b border-slate-700 text-xs uppercase tracking-wider text-slate-400">
+                                <th class="py-3 px-4">#</th>
+                                <th class="py-3 px-4">Satılan Ürün</th>
+                                <th class="py-3 px-4 text-center">Adet</th>
+                                <th class="py-3 px-4">Satan Kişi</th>
+                                <th class="py-3 px-4">Müşteri / Kayıt</th>
+                                <th class="py-3 px-4 text-center">Ödeme Şekli</th>
+                                <th class="py-3 px-4 text-right">Toplam Tutar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="daily-report-tbody" class="divide-y divide-slate-800 text-sm"></tbody>
+                    </table>
+                </div>
+
+                <div id="empty-daily-report-msg" class="hidden py-12 text-center text-slate-400">
+                    <i class="fa-solid fa-calendar-xmark text-3xl mb-2 text-amber-500"></i>
+                    <p class="text-xs">Seçilen kriterlere uygun günlük satış kaydı bulunamadı.</p>
+                </div>
+
+                <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+                    <div class="text-xs text-slate-300">
+                        <span>Toplam Kalem: <strong id="report-total-rows" class="text-white">0</strong></span>
+                        <span class="mx-3 text-slate-600">|</span>
+                        <span>Toplam Satılan Adet: <strong id="report-total-qty" class="text-amber-400">0</strong></span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs text-slate-400 mr-2 uppercase font-bold">Genel Toplam:</span>
+                        <span id="report-grand-total" class="text-xl font-extrabold text-emerald-400">0.00 ₺</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 border-t border-slate-800 flex justify-end bg-slate-900/95 rounded-b-2xl">
+                <button type="button" onclick="closeModal('daily-report-modal')" class="px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold">Kapat</button>
+            </div>
         </div>
     </div>
 
@@ -1112,6 +1180,8 @@
         let showAllKdvDetails = false;
         let expandedKdvProductIds = new Set();
         let isAdminUnlocked = false;
+        let currentDailyReportRows = [];
+        let currentDailyReportDateLabel = '';
 
         window.addEventListener('DOMContentLoaded', () => {
             const isAuthorized = localStorage.getItem('hasircilar_authorized');
@@ -1222,6 +1292,161 @@
                 console.error(err);
                 showToast('Buluta kayıt hatası!', 'error');
             });
+        }
+
+        function getOrderIsoDate(order) {
+            if (order.rawDate) return order.rawDate;
+            if (order.date) {
+                const datePart = order.date.split(' ')[0];
+                const parts = datePart.split('.');
+                if (parts.length === 3) {
+                    return `${parts[2]}-${parts[1].padStart(2, '0')}-${parts[0].padStart(2, '0')}`;
+                }
+            }
+            return '';
+        }
+
+        function openDailySalesReportModal() {
+            const selectedSeller = document.getElementById('filter-seller').value;
+            const selectedDate = document.getElementById('filter-date').value;
+            const searchCustomer = document.getElementById('filter-customer').value.toLowerCase().trim();
+            const viewTab = document.getElementById('order-view-tab').value;
+
+            const todayIso = new Date().toISOString().slice(0, 10);
+            const reportDate = selectedDate || todayIso;
+            currentDailyReportDateLabel = reportDate;
+
+            const targetList = viewTab === 'deleted' ? (appData.deletedOrders || []) : (appData.orders || []);
+
+            const matchingOrders = targetList.filter(order => {
+                const orderIso = getOrderIsoDate(order);
+                const matchesDate = orderIso === reportDate;
+                const matchesSeller = !selectedSeller || order.seller === selectedSeller;
+                const matchesCustomer = !searchCustomer || (order.customer || '').toLowerCase().includes(searchCustomer);
+                return matchesDate && matchesSeller && matchesCustomer;
+            });
+
+            const rows = [];
+            matchingOrders.forEach(order => {
+                (order.items || []).forEach(item => {
+                    rows.push({
+                        productName: item.name || 'Ürün',
+                        qty: item.qty || 0,
+                        seller: order.seller || 'BELİRTİLMEMİŞ',
+                        customer: order.customer || '---',
+                        payment: order.payment || '---',
+                        totalTL: item.totalTL || 0
+                    });
+                });
+            });
+
+            currentDailyReportRows = rows;
+
+            const statusLabel = viewTab === 'deleted' ? 'Silinenler' : 'Aktif Satışlar';
+            document.getElementById('report-date-subtitle').innerText = `Tarih: ${reportDate} (${statusLabel})${selectedSeller ? ` • Satıcı: ${selectedSeller}` : ''}`;
+
+            const tbody = document.getElementById('daily-report-tbody');
+            const emptyMsg = document.getElementById('empty-daily-report-msg');
+            tbody.innerHTML = '';
+
+            let totalQty = 0;
+            let grandTotal = 0;
+
+            if (rows.length === 0) {
+                emptyMsg.classList.remove('hidden');
+            } else {
+                emptyMsg.classList.add('hidden');
+                rows.forEach((r, idx) => {
+                    totalQty += r.qty;
+                    grandTotal += r.totalTL;
+
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-slate-800/40 transition';
+                    tr.innerHTML = `
+                        <td class="py-3 px-4 text-slate-400 text-xs">${idx + 1}</td>
+                        <td class="py-3 px-4 font-semibold text-white">${r.productName}</td>
+                        <td class="py-3 px-4 text-center font-bold text-amber-400">${r.qty} Adet</td>
+                        <td class="py-3 px-4 text-slate-200 font-medium">${r.seller}</td>
+                        <td class="py-3 px-4 text-slate-300 text-xs">${r.customer}</td>
+                        <td class="py-3 px-4 text-center">
+                            <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 text-xs font-semibold">${r.payment}</span>
+                        </td>
+                        <td class="py-3 px-4 text-right font-extrabold text-emerald-400">${r.totalTL.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ₺</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            document.getElementById('report-total-rows').innerText = rows.length;
+            document.getElementById('report-total-qty').innerText = `${totalQty} Adet`;
+            document.getElementById('report-grand-total').innerText = `${grandTotal.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ₺`;
+
+            document.getElementById('daily-report-modal').classList.remove('hidden');
+        }
+
+        function printDailySalesReportList() {
+            const printArea = document.getElementById('print-area');
+            let rowsHTML = '';
+            let totalQty = 0;
+            let grandTotal = 0;
+
+            currentDailyReportRows.forEach((r, idx) => {
+                totalQty += r.qty;
+                grandTotal += r.totalTL;
+                rowsHTML += `
+                    <tr style="border-bottom: 1px solid #ddd;">
+                        <td style="padding: 8px 10px; text-align: center;">${idx + 1}</td>
+                        <td style="padding: 8px 10px; font-weight: bold;">${r.productName}</td>
+                        <td style="padding: 8px 10px; text-align: center; font-weight: bold;">${r.qty} Adet</td>
+                        <td style="padding: 8px 10px;">${r.seller}</td>
+                        <td style="padding: 8px 10px;">${r.customer}</td>
+                        <td style="padding: 8px 10px; text-align: center;">${r.payment}</td>
+                        <td style="padding: 8px 10px; text-align: right; font-weight: bold;">${r.totalTL.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ₺</td>
+                    </tr>
+                `;
+            });
+
+            if (!rowsHTML) {
+                rowsHTML = `<tr><td colspan="7" style="padding: 16px; text-align: center; color: #666;">Bu tarihte satış kaydı bulunmuyor.</td></tr>`;
+            }
+
+            printArea.innerHTML = `
+                <div style="font-family: Arial, sans-serif; max-width: 950px; margin: 0 auto; color: black; background: white; padding: 20px;">
+                    <div style="display: flex; justify-content: space-between; border-bottom: 2px solid #333; padding-bottom: 12px; margin-bottom: 18px;">
+                        <div>
+                            <h2 style="margin: 0; font-size: 22px; color: #111;">STOK & SATIŞ PRO</h2>
+                            <p style="margin: 4px 0 0 0; font-size: 14px; color: #555;">GÜNLÜK SATIŞ LİSTE RAPORU</p>
+                        </div>
+                        <div style="text-align: right; font-size: 13px;">
+                            <p style="margin: 0;"><b>Rapor Tarihi:</b> ${currentDailyReportDateLabel}</p>
+                            <p style="margin: 4px 0 0 0;"><b>Toplam Adet:</b> ${totalQty} Adet</p>
+                        </div>
+                    </div>
+
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 13px;">
+                        <thead>
+                            <tr style="background: #f1f5f9; border-bottom: 2px solid #94a3b8;">
+                                <th style="padding: 9px; text-align: center; width: 45px;">#</th>
+                                <th style="padding: 9px; text-align: left;">Satılan Ürün</th>
+                                <th style="padding: 9px; text-align: center; width: 85px;">Adet</th>
+                                <th style="padding: 9px; text-align: left; width: 130px;">Satan Kişi</th>
+                                <th style="padding: 9px; text-align: left;">Müşteri / Kayıt</th>
+                                <th style="padding: 9px; text-align: center; width: 115px;">Ödeme Şekli</th>
+                                <th style="padding: 9px; text-align: right; width: 130px;">Toplam Tutar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rowsHTML}
+                        </tbody>
+                    </table>
+
+                    <div style="text-align: right; font-size: 17px; font-weight: bold; border-top: 2px solid #333; padding-top: 12px;">
+                        GÜNLÜK GENEL TOPLAM: ${grandTotal.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ₺
+                    </div>
+                </div>
+            `;
+
+            window.print();
         }
 
         function toggleAllKdvDetails() {
