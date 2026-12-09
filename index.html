@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Otomasyon Stok & Satış Yönetim Sistemi (Pro + Depo Modu)</title>
+    <title>Otomasyon Stok & Satış Yönetim Sistemi (Pro + İmalat Çıkış & Kilit)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -77,6 +77,11 @@
                 <!-- İMALAT TÜKETİMİ BUTONU -->
                 <button type="button" onclick="openManufacturingModal()" class="px-4 py-2 bg-gradient-to-r from-sky-500/25 to-blue-600/25 hover:from-sky-500/35 border border-sky-500/40 rounded-2xl text-sky-300 font-bold text-xs flex items-center gap-2 transition shadow-inner">
                     <i class="fa-solid fa-industry text-sky-400"></i> İmalat Tüketimi
+                </button>
+
+                <!-- İMALAT MODU ÇIKIŞ YAP BUTONU -->
+                <button type="button" id="depot-logout-btn" onclick="logoutCurrentSession()" class="hidden px-4 py-2 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-bold text-xs flex items-center gap-2 transition shadow-inner">
+                    <i class="fa-solid fa-right-from-bracket text-rose-400"></i> Çıkış Yap
                 </button>
 
                 <!-- KURLAR & İŞLEMLER MENÜSÜ BUTONU -->
@@ -1213,6 +1218,18 @@
             return userAccessRole === 'depot';
         }
 
+        function logoutCurrentSession() {
+            isAdminUnlocked = false;
+            userAccessRole = 'full';
+            currentCategoryId = null;
+            activeCategoryEditProdId = null;
+            localStorage.removeItem('hasircilar_authorized');
+            localStorage.removeItem('hasircilar_role');
+            document.getElementById('first-login-pass').value = '';
+            document.getElementById('first-login-modal').classList.remove('hidden');
+            showToast('Çıkış yapıldı.');
+        }
+
         function applyRoleRestrictions() {
             const depot = isDepotOnlyMode();
 
@@ -1224,6 +1241,7 @@
             };
 
             toggleHide('depot-mode-badge', !depot);
+            toggleHide('depot-logout-btn', !depot);
             toggleHide('admin-panel-btn', depot);
             toggleHide('header-orders-btn', depot);
             toggleHide('header-cart-btn', depot);
@@ -1250,7 +1268,7 @@
             const dragHint = document.getElementById('table-drag-hint');
             if (dragHint) {
                 if (depot) {
-                    dragHint.innerHTML = `<i class="fa-solid fa-boxes-stacked text-sky-400 mr-1.5"></i> Depo / İmalat görünümü: Yalnızca güncel stok adetleri görüntülenir.`;
+                    dragHint.innerHTML = `<i class="fa-solid fa-boxes-stacked text-sky-400 mr-1.5"></i> İmalat / Depo görünümü: Stok müdahalesi kapalıdır, yalnızca stok adetleri görüntülenir ve imalat tüketimi yapılabilir.`;
                 } else {
                     dragHint.innerHTML = `<i class="fa-solid fa-arrows-up-down text-amber-400 mr-1.5"></i> Sol köşedeki tutamaçtan tutup ürünleri yukarı aşağı sürükleyerek sıralayabilirsiniz.`;
                 }
@@ -1259,7 +1277,7 @@
             const descEl = document.getElementById('categories-section-desc');
             if (descEl) {
                 descEl.innerText = depot
-                    ? 'Stok adetlerini kontrol etmek veya imalat tüketimi girmek için kategori seçin.'
+                    ? 'Stok adetlerini görüntülemek veya imalat tüketimi girmek için kategori seçin.'
                     : 'Ürün eklemek, stok takip etmek veya alt kategorilere girmek için kartları kullanın.';
             }
         }
@@ -1295,7 +1313,7 @@
                 document.getElementById('first-login-modal').classList.add('hidden');
                 applyRoleRestrictions();
                 renderHomeCategories();
-                showToast('Depo / İmalat modu ile giriş yapıldı.');
+                showToast('İmalat / Depo modu ile giriş yapıldı.');
             } else {
                 showToast('Hatalı şifre!', 'error');
             }
