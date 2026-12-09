@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Otomasyon Stok & Satış Yönetim Sistemi (Pro + Günlük Satış Raporu)</title>
+    <title>Otomasyon Stok & Satış Yönetim Sistemi (Pro + Şifreli Ürün Silme)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -372,7 +372,7 @@
         </section>
     </main>
 
-    <!-- MODAL: YÖNETİCİ PANELİ (AÇIKKEN GÖRÜNÜR) -->
+    <!-- MODAL: YÖNETİCİ PANELİ -->
     <div id="admin-panel-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-emerald-500/50 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5">
             <div class="flex justify-between items-center border-b border-slate-800 pb-4">
@@ -408,6 +408,26 @@
                 </button>
                 <button type="button" onclick="closeModal('admin-panel-modal')" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">Kapat</button>
             </div>
+        </div>
+    </div>
+
+    <!-- MODAL: ÜRÜN SİLME ŞİFRESİ (14151415) -->
+    <div id="delete-product-password-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-rose-500/50 rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center space-y-5">
+            <div class="w-14 h-14 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center mx-auto text-xl shadow-lg">
+                <i class="fa-solid fa-trash-can"></i>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold text-white mb-1">Ürün Silme Onayı</h3>
+                <p id="delete-product-prompt-desc" class="text-xs text-slate-400">Bu ürünü kalıcı olarak silmek için silme şifresini girin.</p>
+            </div>
+            <form onsubmit="verifyDeleteProductPassword(event)" class="space-y-4">
+                <input type="password" id="delete-product-pass-input" required placeholder="Şifre" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-center text-lg tracking-widest text-white focus:outline-none focus:border-rose-500">
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeModal('delete-product-password-modal')" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">İptal</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-lg">Ürünü Sil</button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -1175,6 +1195,7 @@
         let currentSecurityAction = null;
         let pendingEditProductId = null;
         let pendingDeleteCategoryId = null;
+        let pendingDeleteProductId = null;
         let draggedRowIndex = null;
         let activeCategoryEditProdId = null;
         let showAllKdvDetails = false;
@@ -2874,11 +2895,32 @@
         }
 
         function deleteProduct(prodId) {
-            if (!confirm('Bu ürünü silmek istediğinize emin misiniz?')) return;
-            appData.products = appData.products.filter(p => p.id !== prodId);
-            saveData();
-            showToast('Ürün silindi.');
-            renderProducts();
+            const prod = (appData.products || []).find(p => p.id === prodId);
+            if (!prod) return;
+            pendingDeleteProductId = prodId;
+            document.getElementById('delete-product-prompt-desc').innerText = `"${prod.name}" ürününü silmek için şifreyi girin.`;
+            document.getElementById('delete-product-pass-input').value = '';
+            document.getElementById('delete-product-password-modal').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('delete-product-pass-input').focus();
+            }, 50);
+        }
+
+        function verifyDeleteProductPassword(e) {
+            e.preventDefault();
+            const pass = document.getElementById('delete-product-pass-input').value.trim();
+            if (pass === '14151415') {
+                closeModal('delete-product-password-modal');
+                if (pendingDeleteProductId) {
+                    appData.products = appData.products.filter(p => p.id !== pendingDeleteProductId);
+                    saveData();
+                    showToast('Ürün silindi.');
+                    renderProducts();
+                    pendingDeleteProductId = null;
+                }
+            } else {
+                showToast('Hatalı şifre!', 'error');
+            }
         }
 
         function openAddToCartModal(prodId) {
