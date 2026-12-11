@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Otomasyon Stok & Satış Yönetim Sistemi (Pro + Excel Rapor)</title>
+    <title>Otomasyon Stok & Satış Yönetim Sistemi (Firebase Auth)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- Klasik Firebase SDK -->
+    <!-- Klasik Firebase SDK + Auth -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
 
     <style>
@@ -55,37 +56,35 @@
                 </div>
                 <div>
                     <h1 class="text-xl font-bold tracking-tight text-white">STOK & SATIŞ <span class="text-amber-500">PRO</span></h1>
-                    <p id="sync-status" class="text-xs text-emerald-400 flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Bulut Senkronize Aktif
+                    <p id="sync-status" class="text-xs text-slate-400 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span> Giriş Bekleniyor
                     </p>
                 </div>
             </div>
 
             <!-- ORTA KISIM -->
             <div class="flex items-center gap-3">
-                <!-- DEPO MODU ROZETİ -->
-                <span id="depot-mode-badge" class="hidden px-3.5 py-1.5 rounded-2xl bg-sky-500/15 border border-sky-500/40 text-sky-300 font-bold text-xs flex items-center gap-2">
-                    <i class="fa-solid fa-warehouse text-sky-400"></i> Depo / İmalat Modu
-                </span>
+                <!-- ROL ROZETİ -->
+                <span id="role-badge" class="hidden px-3.5 py-1.5 rounded-2xl border font-bold text-xs flex items-center gap-2"></span>
 
-                <!-- YÖNETİCİ PANELİ BUTONU -->
-                <button type="button" onclick="handleAdminPanelButtonClick()" id="admin-panel-btn" class="px-4 py-2 rounded-2xl border font-bold text-xs flex items-center gap-2 transition shadow-inner bg-amber-500/15 hover:bg-amber-500/25 border-amber-500/40 text-amber-300">
-                    <i id="admin-panel-icon" class="fa-solid fa-user-shield text-amber-400"></i>
-                    <span id="admin-panel-label">Yönetici Paneli</span>
+                <!-- YÖNETİCİ PANELİ BUTONU (Sadece Yetkili Rolde) -->
+                <button type="button" onclick="openAdminPanelModal()" id="admin-panel-btn" class="hidden px-4 py-2 rounded-2xl border font-bold text-xs flex items-center gap-2 transition shadow-inner bg-emerald-500/20 hover:bg-emerald-500/30 border-emerald-500/50 text-emerald-300">
+                    <i class="fa-solid fa-user-shield text-emerald-400"></i>
+                    <span>Yönetici Paneli</span>
                 </button>
 
-                <!-- İMALAT TÜKETİMİ BUTONU -->
-                <button type="button" onclick="openManufacturingModal()" class="px-4 py-2 bg-gradient-to-r from-sky-500/25 to-blue-600/25 hover:from-sky-500/35 border border-sky-500/40 rounded-2xl text-sky-300 font-bold text-xs flex items-center gap-2 transition shadow-inner">
+                <!-- İMALAT TÜKETİMİ BUTONU (Yetkili ve Satış Rollerinde) -->
+                <button type="button" id="mfg-btn" onclick="openManufacturingModal()" class="hidden px-4 py-2 bg-gradient-to-r from-sky-500/25 to-blue-600/25 hover:from-sky-500/35 border border-sky-500/40 rounded-2xl text-sky-300 font-bold text-xs flex items-center gap-2 transition shadow-inner">
                     <i class="fa-solid fa-industry text-sky-400"></i> İmalat Tüketimi
                 </button>
 
-                <!-- İMALAT MODU ÇIKIŞ YAP BUTONU -->
-                <button type="button" id="depot-logout-btn" onclick="logoutCurrentSession()" class="hidden px-4 py-2 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-bold text-xs flex items-center gap-2 transition shadow-inner">
+                <!-- ÇIKIŞ YAP BUTONU -->
+                <button type="button" id="logout-btn" onclick="logoutCurrentSession()" class="hidden px-4 py-2 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-bold text-xs flex items-center gap-2 transition shadow-inner">
                     <i class="fa-solid fa-right-from-bracket text-rose-400"></i> Çıkış Yap
                 </button>
 
-                <!-- KURLAR & İŞLEMLER MENÜSÜ BUTONU -->
-                <div id="header-rates-box" onclick="openRateModal()" class="hidden xl:flex items-center gap-4 bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-amber-500/50 px-5 py-2.5 rounded-2xl shadow-inner cursor-pointer transition group">
+                <!-- KURLAR & İŞLEMLER MENÜSÜ BUTONU (Sadece Yetkili Rolde) -->
+                <div id="header-rates-box" onclick="openRateModal()" class="hidden items-center gap-4 bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-amber-500/50 px-5 py-2.5 rounded-2xl shadow-inner cursor-pointer transition group">
                     <div class="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-wider group-hover:text-amber-400 transition">
                         <i class="fa-solid fa-chart-line text-amber-400"></i> Kurlar & İşlemler:
                     </div>
@@ -100,18 +99,18 @@
 
             <!-- Sağ Butonlar -->
             <div class="flex items-center gap-3">
-                <button type="button" id="mobile-rate-btn" onclick="openRateModal()" class="xl:hidden px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 font-medium text-sm transition flex items-center gap-2 border border-slate-700">
+                <button type="button" id="mobile-rate-btn" onclick="openRateModal()" class="hidden px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 font-medium text-sm transition flex items-center gap-2 border border-slate-700">
                     <i class="fa-solid fa-gear"></i>
-                    <span>Kurlar & Menü</span>
+                    <span>Kurlar</span>
                 </button>
 
-                <button type="button" id="header-orders-btn" onclick="openOrdersModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-sm transition flex items-center gap-2 border border-slate-700">
+                <button type="button" id="header-orders-btn" onclick="openOrdersModal()" class="hidden px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-sm transition flex items-center gap-2 border border-slate-700">
                     <i class="fa-solid fa-clock-rotate-left text-amber-400"></i>
                     <span class="hidden sm:inline">Satış Geçmişi</span>
                     <span id="orders-badge" class="bg-slate-700 text-amber-400 text-xs px-2 py-0.5 rounded-full font-bold">0</span>
                 </button>
 
-                <button type="button" id="header-cart-btn" onclick="openCartModal()" class="relative px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 text-white font-semibold text-sm shadow-lg shadow-amber-500/25 transition flex items-center gap-2">
+                <button type="button" id="header-cart-btn" onclick="openCartModal()" class="hidden relative px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 text-white font-semibold text-sm shadow-lg shadow-amber-500/25 transition flex items-center gap-2">
                     <i class="fa-solid fa-cart-shopping"></i>
                     <span>Sepet</span>
                     <span id="cart-badge" class="bg-slate-900 text-amber-400 text-xs px-2 py-0.5 rounded-full font-extrabold">0</span>
@@ -133,8 +132,8 @@
 
         <!-- ANA KATEGORİLER GÖRÜNÜMÜ -->
         <section id="categories-view">
-            <!-- SATIŞÇI PERFORMANS PANELİ (Sadece Tam Yetkili Girişte) -->
-            <div id="seller-performance-container" class="glass-card rounded-xl mb-6 border border-slate-700/80 shadow-md overflow-hidden">
+            <!-- SATIŞÇI PERFORMANS PANELİ (Yetkili ve Satış Rollerinde) -->
+            <div id="seller-performance-container" class="hidden glass-card rounded-xl mb-6 border border-slate-700/80 shadow-md overflow-hidden">
                 <div onclick="toggleSellerChartAccordion()" class="py-2.5 px-4 cursor-pointer bg-slate-800/80 hover:bg-slate-800 transition select-none flex items-center justify-between gap-3">
                     <div class="flex items-center gap-2.5">
                         <div class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
@@ -193,10 +192,10 @@
                     <h2 id="categories-section-title" class="text-2xl font-bold text-white flex items-center gap-2">
                         <i class="fa-solid fa-layer-group text-amber-500"></i> Ana Kategoriler
                     </h2>
-                    <p id="categories-section-desc" class="text-sm text-slate-400 mt-0.5">Ürün eklemek, stok takip etmek veya alt kategorilere girmek için kartları kullanın.</p>
+                    <p id="categories-section-desc" class="text-sm text-slate-400 mt-0.5">Ürünleri incelemek veya sepete eklemek için kategori seçin.</p>
                 </div>
                 <div class="flex items-center gap-3">
-                    <button type="button" id="btn-add-root-category" onclick="openAddCategoryModal(null)" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/20 transition flex items-center gap-2">
+                    <button type="button" id="btn-add-root-category" onclick="openAddCategoryModal(null)" class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/20 transition flex items-center gap-2">
                         <i class="fa-solid fa-plus"></i> Yeni Ana Kategori Ekle
                     </button>
                 </div>
@@ -228,9 +227,9 @@
                             <tr class="bg-slate-800/70 border-b border-slate-700 text-xs uppercase tracking-wider text-slate-400">
                                 <th class="py-3.5 px-4">Ürün Adı</th>
                                 <th class="py-3.5 px-4 text-center">Kategori</th>
-                                <th class="py-3.5 px-4 text-center">Güncel Stok</th>
-                                <th id="th-global-total-kdv" class="py-3.5 px-4 text-right">TOPLAM SATIŞ (KDV DAHİL)</th>
-                                <th id="th-global-actions" class="py-3.5 px-4 text-right">İşlemler</th>
+                                <th id="th-global-stock" class="py-3.5 px-4 text-center">Güncel Stok</th>
+                                <th class="py-3.5 px-4 text-right">TOPLAM SATIŞ (KDV DAHİL)</th>
+                                <th class="py-3.5 px-4 text-right">İşlemler</th>
                             </tr>
                         </thead>
                         <tbody id="global-search-tbody" class="divide-y divide-slate-800 text-sm"></tbody>
@@ -263,10 +262,10 @@
                         <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
                         <input type="text" id="product-search" oninput="renderProducts()" placeholder="Ürün ara..." class="pl-9 pr-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500 w-52">
                     </div>
-                    <button type="button" id="btn-add-subcategory" onclick="openAddSubcategoryModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg transition flex items-center gap-2">
+                    <button type="button" id="btn-add-subcategory" onclick="openAddSubcategoryModal()" class="hidden px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg transition flex items-center gap-2">
                         <i class="fa-solid fa-folder-plus"></i> Alt Kategori Ekle
                     </button>
-                    <button type="button" onclick="toggleAddProductCard()" id="toggle-add-btn" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm shadow-lg transition flex items-center gap-2">
+                    <button type="button" onclick="toggleAddProductCard()" id="toggle-add-btn" class="hidden px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm shadow-lg transition flex items-center gap-2">
                         <i class="fa-solid fa-plus"></i> Yeni Ürün Ekle
                     </button>
                 </div>
@@ -282,7 +281,7 @@
                 <div id="subcategories-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-9 gap-3.5"></div>
             </div>
 
-            <!-- ÜRÜN EKLEME PANELİ -->
+            <!-- ÜRÜN EKLEME PANELİ (Sadece Yetkili Rolde) -->
             <div id="add-product-card" class="glass-card p-5 rounded-2xl mb-8 hidden border border-amber-500/40 shadow-xl transition-all space-y-4">
                 <div class="flex justify-between items-center border-b border-slate-700 pb-3">
                     <h3 class="text-sm font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2">
@@ -405,7 +404,7 @@
                                 <th id="th-drag-col" class="py-4 px-3 w-10 text-center"></th>
                                 <th class="py-4 px-4">Ürün Adı</th>
                                 <th id="th-cat-col" class="py-4 px-4 text-center hidden">Kategori / Başlık</th>
-                                <th class="py-4 px-4 text-center">Güncel Stok</th>
+                                <th id="th-stock-col" class="py-4 px-4 text-center">Güncel Stok</th>
                                 <th id="th-ex-kdv" class="py-4 px-4 text-right hidden">$ SATIŞ FİYATI (KDV HARİÇ )</th>
                                 <th id="th-kdv-amt" class="py-4 px-4 text-right hidden">KDV (%20)</th>
                                 <th id="th-total-kdv" class="py-4 px-4 text-right">TOPLAM SATIŞ (KDV DAHİL)</th>
@@ -422,7 +421,31 @@
             </div>
         </section>
     </main>
-<!-- MODAL: YÖNETİCİ PANELİ -->
+<!-- MODAL: FİREBASE E-POSTA / ŞİFRE GİRİŞİ -->
+    <div id="firebase-login-modal" class="fixed inset-0 z-50 hidden bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center space-y-5">
+            <div class="w-16 h-16 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto text-2xl shadow-lg">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold text-white mb-1">Hesap Girişi</h3>
+                <p class="text-xs text-slate-400">Size tanımlanan e-posta ve şifre ile giriş yapın.</p>
+            </div>
+            <form onsubmit="verifyFirebaseLogin(event)" class="space-y-3.5 text-left">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">E-posta Adresi</label>
+                    <input type="email" id="login-email-input" required autocomplete="email" placeholder="ornek@hasircilar.com" class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Şifre</label>
+                    <input type="password" id="login-password-input" required autocomplete="current-password" placeholder="Şifrenizi girin" class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <button type="submit" id="login-submit-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 text-white font-bold text-sm shadow-lg transition mt-2">Sisteme Giriş Yap</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: YÖNETİCİ PANELİ -->
     <div id="admin-panel-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-emerald-500/50 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5">
             <div class="flex justify-between items-center border-b border-slate-800 pb-4">
@@ -432,7 +455,7 @@
                     </div>
                     <div>
                         <h3 class="text-lg font-bold text-white">Yönetici Paneli</h3>
-                        <p class="text-xs text-emerald-400 font-semibold">Yönetici Modu Aktif — Tüm işlemler şifresiz açık</p>
+                        <p class="text-xs text-emerald-400 font-semibold">Yetkili Hesap Aktif</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeModal('admin-panel-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
@@ -452,32 +475,9 @@
                 </button>
             </div>
 
-            <div class="pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
-                <button type="button" onclick="lockAdminMode()" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-400 text-xs font-bold flex items-center gap-1.5 transition">
-                    <i class="fa-solid fa-lock"></i> Yetkiyi Kilitle
-                </button>
+            <div class="pt-3 border-t border-slate-800 flex justify-end">
                 <button type="button" onclick="closeModal('admin-panel-modal')" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">Kapat</button>
             </div>
-        </div>
-    </div>
-
-    <!-- MODAL: ÜRÜN SİLME ŞİFRESİ (14151415) -->
-    <div id="delete-product-password-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-rose-500/50 rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center space-y-5">
-            <div class="w-14 h-14 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center mx-auto text-xl shadow-lg">
-                <i class="fa-solid fa-trash-can"></i>
-            </div>
-            <div>
-                <h3 class="text-lg font-bold text-white mb-1">Ürün Silme Onayı</h3>
-                <p id="delete-product-prompt-desc" class="text-xs text-slate-400">Bu ürünü kalıcı olarak silmek için silme şifresini girin.</p>
-            </div>
-            <form onsubmit="verifyDeleteProductPassword(event)" class="space-y-4">
-                <input type="password" id="delete-product-pass-input" required placeholder="Şifre" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-center text-lg tracking-widest text-white focus:outline-none focus:border-rose-500">
-                <div class="flex gap-2">
-                    <button type="button" onclick="closeModal('delete-product-password-modal')" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">İptal</button>
-                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-lg">Ürünü Sil</button>
-                </div>
-            </form>
         </div>
     </div>
 
@@ -711,43 +711,6 @@
         </div>
     </div>
 
-    <!-- MODAL: İLK AÇILIŞ ŞİFRESİ (14151415 TAM YETKİ / 1357 DEPO MODU) -->
-    <div id="first-login-modal" class="fixed inset-0 z-50 hidden bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center space-y-5">
-            <div class="w-16 h-16 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto text-2xl shadow-lg">
-                <i class="fa-solid fa-lock"></i>
-            </div>
-            <div>
-                <h3 class="text-xl font-bold text-white mb-1">Sistem Giriş Şifresi</h3>
-                <p class="text-xs text-slate-400">Lütfen giriş şifrenizi girin.</p>
-            </div>
-            <form onsubmit="verifyFirstLogin(event)" class="space-y-4">
-                <input type="password" id="first-login-pass" required placeholder="Şifrenizi girin" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-center text-lg tracking-widest text-white focus:outline-none">
-                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-sm shadow-lg">Sisteme Giriş Yap</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- MODAL: YÖNETİCİ ŞİFRESİ -->
-    <div id="security-prompt-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center space-y-5">
-            <div class="w-14 h-14 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto text-xl shadow-lg">
-                <i class="fa-solid fa-shield-halved"></i>
-            </div>
-            <div>
-                <h3 class="text-lg font-bold text-white mb-1">Yönetici Paneli Şifresi</h3>
-                <p id="security-prompt-desc" class="text-xs text-slate-400">Devam etmek için yönetici şifresini girin.</p>
-            </div>
-            <form onsubmit="verifySecurityPassword(event)" class="space-y-4">
-                <input type="password" id="security-pass-input" required placeholder="Şifre" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-center text-lg tracking-widest text-white focus:outline-none">
-                <div class="flex gap-2">
-                    <button type="button" onclick="closeModal('security-prompt-modal')" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">İptal</button>
-                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold shadow-lg">Giriş Yap</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
     <!-- MODAL: DÖVİZ KURLARI & EKSTRA İŞLEMLER MENÜSÜ -->
     <div id="rate-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5">
@@ -789,11 +752,11 @@
             <div class="space-y-2.5 pt-1">
                 <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Yönetici İşlemleri</span>
                 
-                <button type="button" onclick="closeModal('rate-modal'); openProfitAnalysisPasswordPrompt();" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600/30 to-teal-600/30 hover:from-emerald-600/40 border border-emerald-500/50 text-emerald-300 font-bold text-xs flex items-center justify-center gap-2 transition shadow-inner">
+                <button type="button" onclick="closeModal('rate-modal'); openProfitAnalysisModal();" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600/30 to-teal-600/30 hover:from-emerald-600/40 border border-emerald-500/50 text-emerald-300 font-bold text-xs flex items-center justify-center gap-2 transition shadow-inner">
                     <i class="fa-solid fa-calculator text-emerald-400"></i> Ürün Geliş & Kar Analizi
                 </button>
 
-                <button type="button" onclick="closeModal('rate-modal'); openStockPrintPasswordPrompt();" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-400 font-bold text-xs flex items-center justify-center gap-2 transition border border-slate-700 shadow-inner">
+                <button type="button" onclick="closeModal('rate-modal'); printAllStockList();" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-400 font-bold text-xs flex items-center justify-center gap-2 transition border border-slate-700 shadow-inner">
                     <i class="fa-solid fa-warehouse text-sky-400"></i> Tüm Stoğu Yazdır / Raporla
                 </button>
             </div>
@@ -855,10 +818,10 @@
                         <span class="text-xs text-slate-400 block">Birim Fiyat (KDV Dahil)</span>
                         <div class="flex items-center gap-2 mt-1">
                             <span id="modal-prod-unit-price" class="font-semibold text-slate-200">0.00</span>
-                            <button type="button" onclick="openPriceEditPasswordPrompt()" title="Fiyatı Değiştir" class="px-2 py-0.5 bg-amber-500/20 hover:bg-amber-500 text-amber-400 hover:text-slate-950 rounded text-[10px] font-bold transition">Değiştir</button>
+                            <button type="button" id="btn-inline-price-edit" onclick="toggleInlinePriceEditBox()" title="Fiyatı Değiştir" class="hidden px-2 py-0.5 bg-amber-500/20 hover:bg-amber-500 text-amber-400 hover:text-slate-950 rounded text-[10px] font-bold transition">Değiştir</button>
                         </div>
                     </div>
-                    <div>
+                    <div id="modal-stock-info-box">
                         <span class="text-xs text-slate-400 block">Stoktaki Miktar</span>
                         <span id="modal-prod-stock" class="font-bold text-emerald-400">0 Adet</span>
                     </div>
@@ -929,7 +892,7 @@
                         <label class="block text-xs font-semibold text-slate-300 mb-1.5">Satıcı Seçimi <span class="text-rose-500">*</span></label>
                         <div class="flex gap-2">
                             <select id="order-seller" required class="flex-1 px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white focus:outline-none"></select>
-                            <button type="button" onclick="addNewSeller()" class="px-3.5 py-2.5 bg-slate-700 hover:bg-slate-600 text-amber-400 rounded-xl text-sm font-bold transition">
+                            <button type="button" id="btn-add-seller" onclick="addNewSeller()" class="px-3.5 py-2.5 bg-slate-700 hover:bg-slate-600 text-amber-400 rounded-xl text-sm font-bold transition">
                                 <i class="fa-solid fa-user-plus"></i>
                             </button>
                         </div>
@@ -1036,7 +999,7 @@
                 <button type="button" onclick="printOrderReceiptFromVariable('seller')" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2">
                     <i class="fa-solid fa-print"></i> Satıcı / Müşteri İçin Yazdır (Fiyatlı)
                 </button>
-                <button type="button" onclick="printOrderReceiptFromVariable('depot')" class="w-full py-3.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-sm shadow-lg flex items-center justify-center gap-2">
+                <button type="button" id="btn-print-depot-receipt" onclick="printOrderReceiptFromVariable('depot')" class="w-full py-3.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-sm shadow-lg flex items-center justify-center gap-2">
                     <i class="fa-solid fa-warehouse"></i> Depo İçin Yazdır (Fiyatsız)
                 </button>
             </div>
@@ -1203,7 +1166,14 @@
             measurementId: "G-T9ZBW0VZFW"
         };
 
+        const ROLE_BY_UID = {
+            'zJCjkYmSGPYJrD5CvKDYlp7mknP2': 'admin',  // yetkili@hasircilar.com
+            'iY91NtR7AOga2H52z4gvu6d3yCz1': 'sales',  // satis@hasircilar.com
+            'MWqfz44oeUX1Dd553GcRmQwX2SA2': 'order'   // siparis@hasircilar.com
+        };
+
         firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
         const db = firebase.database();
         const dbRef = db.ref('stokVerileri');
 
@@ -1245,127 +1215,61 @@
         let selectedProductForCart = null;
         let lastCreatedOrder = null;
         let activeHistoryOrderIdForPrint = null;
-        let currentSecurityAction = null;
-        let pendingEditProductId = null;
-        let pendingDeleteCategoryId = null;
-        let pendingDeleteProductId = null;
         let draggedRowIndex = null;
         let activeCategoryEditProdId = null;
         let showAllKdvDetails = false;
         let expandedKdvProductIds = new Set();
-        let isAdminUnlocked = false;
         let currentDailyReportRows = [];
         let currentDailyReportDateLabel = '';
-        let userAccessRole = 'full'; // 'full' (14151415) veya 'depot' (1357)
+        let currentUserRole = null; // 'admin' | 'sales' | 'order' | null
+        let isDbListenerAttached = false;
 
-        function isDepotOnlyMode() {
-            return userAccessRole === 'depot';
+        function canManageCatalog() {
+            return currentUserRole === 'admin';
         }
 
-        function logoutCurrentSession() {
-            isAdminUnlocked = false;
-            userAccessRole = 'full';
-            currentCategoryId = null;
-            activeCategoryEditProdId = null;
-            localStorage.removeItem('hasircilar_authorized');
-            localStorage.removeItem('hasircilar_role');
-            document.getElementById('first-login-pass').value = '';
-            document.getElementById('first-login-modal').classList.remove('hidden');
-            showToast('Çıkış yapıldı.');
+        function canViewStock() {
+            return currentUserRole === 'admin' || currentUserRole === 'sales';
         }
 
-        function clearGlobalSearch() {
-            const input = document.getElementById('global-product-search');
-            if (input) input.value = '';
-            renderHomeGlobalSearch();
+        function canUseManufacturing() {
+            return currentUserRole === 'admin' || currentUserRole === 'sales';
         }
 
-        function renderHomeGlobalSearch() {
-            const input = document.getElementById('global-product-search');
-            const clearBtn = document.getElementById('clear-global-search-btn');
-            const resultsWrapper = document.getElementById('global-search-results-wrapper');
-            const categoriesGrid = document.getElementById('categories-grid');
-            const tbody = document.getElementById('global-search-tbody');
-            const emptyMsg = document.getElementById('empty-global-search-msg');
-            const countSpan = document.getElementById('global-search-count');
-            const thTotal = document.getElementById('th-global-total-kdv');
-            const thActions = document.getElementById('th-global-actions');
-            if (!input || !resultsWrapper || !categoriesGrid || !tbody) return;
+        function canAccessOrdersHistory() {
+            return currentUserRole === 'admin' || currentUserRole === 'sales';
+        }
 
-            const query = input.value.toLowerCase().trim();
-            const depot = isDepotOnlyMode();
+        function isAuthenticatedUser() {
+            return !!currentUserRole;
+        }
 
-            if (thTotal) thTotal.classList.toggle('hidden', depot);
-            if (thActions) thActions.classList.toggle('hidden', depot);
-
-            if (!query) {
-                if (clearBtn) clearBtn.classList.add('hidden');
-                resultsWrapper.classList.add('hidden');
-                categoriesGrid.classList.remove('hidden');
+        function updateRoleBadgeUI() {
+            const badge = document.getElementById('role-badge');
+            if (!badge) return;
+            if (!currentUserRole) {
+                badge.classList.add('hidden');
                 return;
             }
-
-            if (clearBtn) clearBtn.classList.remove('hidden');
-            categoriesGrid.classList.add('hidden');
-            resultsWrapper.classList.remove('hidden');
-
-            const matches = (appData.products || []).filter(p =>
-                (p.name || '').toLowerCase().includes(query)
-            );
-
-            if (countSpan) countSpan.innerText = matches.length;
-            tbody.innerHTML = '';
-
-            if (matches.length === 0) {
-                emptyMsg.classList.remove('hidden');
-                return;
+            badge.classList.remove('hidden');
+            if (currentUserRole === 'admin') {
+                badge.className = 'px-3.5 py-1.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center gap-2';
+                badge.innerHTML = `<i class="fa-solid fa-crown text-emerald-400"></i> Yetkili Mod`;
+            } else if (currentUserRole === 'sales') {
+                badge.className = 'px-3.5 py-1.5 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center gap-2';
+                badge.innerHTML = `<i class="fa-solid fa-user-check text-amber-400"></i> Satış Modu`;
+            } else {
+                badge.className = 'px-3.5 py-1.5 rounded-2xl bg-sky-500/15 border border-sky-500/40 text-sky-300 font-bold text-xs flex items-center gap-2';
+                badge.innerHTML = `<i class="fa-solid fa-bag-shopping text-sky-400"></i> Sipariş Modu`;
             }
-            emptyMsg.classList.add('hidden');
-
-            matches.forEach(prod => {
-                const tlPriceBase = calculateTLPrice(prod.price, prod.currency);
-                const totalWithKDV = tlPriceBase * 1.20;
-                const catPath = getCategoryDisplayPath(prod.categoryId);
-
-                const stockBadge = prod.stock > 5 
-                    ? `<span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 font-bold text-xs">${prod.stock} Adet</span>`
-                    : prod.stock > 0 
-                        ? `<span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 font-bold text-xs">Kritik: ${prod.stock} Adet</span>`
-                        : `<span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-400 font-bold text-xs">Tükendi</span>`;
-
-                const priceAndActionsHTML = depot ? '' : `
-                    <td class="py-3.5 px-4 text-right font-extrabold text-amber-400 text-lg">
-                        ${totalWithKDV.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ₺
-                    </td>
-                    <td class="py-3.5 px-4 text-right">
-                        <div class="inline-flex items-center justify-end gap-2">
-                            <button type="button" onclick="openAddToCartModal('${prod.id}')" ${prod.stock <= 0 ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:bg-slate-800 disabled:text-slate-600 text-slate-950 font-bold text-xs transition flex items-center gap-1.5 shadow-md">
-                                <i class="fa-solid fa-cart-plus"></i> Sepet
-                            </button>
-                            <button type="button" onclick="openEditProductModal('${prod.id}')" title="Ürünü Düzenle" class="p-2 text-slate-400 hover:text-amber-400 transition bg-slate-800 hover:bg-slate-700 rounded-lg"><i class="fa-solid fa-pen-to-square"></i></button>
-                            <button type="button" onclick="deleteProduct('${prod.id}')" title="Ürünü Sil" class="p-2 text-slate-500 hover:text-rose-500 transition bg-slate-800 hover:bg-slate-700 rounded-lg"><i class="fa-solid fa-trash"></i></button>
-                        </div>
-                    </td>
-                `;
-
-                const tr = document.createElement('tr');
-                tr.className = 'hover:bg-slate-800/40 transition';
-                tr.innerHTML = `
-                    <td class="py-3.5 px-4 font-semibold text-white">${prod.name}</td>
-                    <td class="py-3.5 px-4 text-center">
-                        <button type="button" onclick="openCategoryDetail('${prod.categoryId}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 hover:text-amber-400 font-medium transition">
-                            ${catPath}
-                        </button>
-                    </td>
-                    <td class="py-3.5 px-4 text-center">${stockBadge}</td>
-                    ${priceAndActionsHTML}
-                `;
-                tbody.appendChild(tr);
-            });
         }
 
         function applyRoleRestrictions() {
-            const depot = isDepotOnlyMode();
+            const isAdmin = canManageCatalog();
+            const showStock = canViewStock();
+            const showMfg = canUseManufacturing();
+            const showOrders = canAccessOrdersHistory();
+            const loggedIn = isAuthenticatedUser();
 
             const toggleHide = (id, shouldHide) => {
                 const el = document.getElementById(id);
@@ -1374,179 +1278,183 @@
                 else el.classList.remove('hidden');
             };
 
-            toggleHide('depot-mode-badge', !depot);
-            toggleHide('depot-logout-btn', !depot);
-            toggleHide('admin-panel-btn', depot);
-            toggleHide('header-orders-btn', depot);
-            toggleHide('header-cart-btn', depot);
-            toggleHide('mobile-rate-btn', depot);
-            toggleHide('seller-performance-container', depot);
-            toggleHide('btn-add-root-category', depot);
-            toggleHide('btn-add-subcategory', depot);
-            toggleHide('toggle-add-btn', depot);
-            toggleHide('table-kdv-toolbar', depot);
-            toggleHide('th-drag-col', depot);
-            toggleHide('th-total-kdv', depot);
-            toggleHide('th-actions-col', depot);
+            toggleHide('logout-btn', !loggedIn);
+            toggleHide('admin-panel-btn', !isAdmin);
+            toggleHide('mfg-btn', !showMfg);
+            toggleHide('mobile-rate-btn', !isAdmin);
+            toggleHide('header-orders-btn', !showOrders);
+            toggleHide('header-cart-btn', !loggedIn);
+            toggleHide('seller-performance-container', !showOrders);
+            toggleHide('btn-add-root-category', !isAdmin);
+            toggleHide('btn-add-subcategory', !isAdmin);
+            toggleHide('toggle-add-btn', !isAdmin);
+            toggleHide('table-kdv-toolbar', !isAdmin);
+            toggleHide('th-drag-col', !isAdmin);
+            toggleHide('th-stock-col', !showStock);
+            toggleHide('th-global-stock', !showStock);
+            toggleHide('th-actions-col', !loggedIn);
+            toggleHide('btn-inline-price-edit', !isAdmin);
+            toggleHide('modal-stock-info-box', !showStock);
+            toggleHide('btn-print-depot-receipt', !showStock);
 
             const ratesBox = document.getElementById('header-rates-box');
             if (ratesBox) {
-                if (depot) {
+                if (isAdmin) {
+                    ratesBox.classList.remove('hidden');
+                    ratesBox.classList.add('xl:flex');
+                } else {
                     ratesBox.classList.remove('xl:flex');
                     ratesBox.classList.add('hidden');
-                } else {
-                    ratesBox.classList.add('xl:flex');
                 }
+            }
+
+            if (!isAdmin) {
+                const addCard = document.getElementById('add-product-card');
+                if (addCard) addCard.classList.add('hidden');
             }
 
             const dragHint = document.getElementById('table-drag-hint');
             if (dragHint) {
-                if (depot) {
-                    dragHint.innerHTML = `<i class="fa-solid fa-boxes-stacked text-sky-400 mr-1.5"></i> İmalat / Depo görünümü: Stok müdahalesi kapalıdır, yalnızca stok adetleri görüntülenir ve imalat tüketimi yapılabilir.`;
-                } else {
+                if (isAdmin) {
                     dragHint.innerHTML = `<i class="fa-solid fa-arrows-up-down text-amber-400 mr-1.5"></i> Sol köşedeki tutamaçtan tutup ürünleri yukarı aşağı sürükleyerek sıralayabilirsiniz.`;
+                } else if (showStock) {
+                    dragHint.innerHTML = `<i class="fa-solid fa-boxes-stacked text-amber-400 mr-1.5"></i> Satış görünümü: Stok ve KDV dahil satış fiyatlarını inceleyip sepete ekleyebilirsiniz.`;
+                } else {
+                    dragHint.innerHTML = `<i class="fa-solid fa-bag-shopping text-sky-400 mr-1.5"></i> Sipariş görünümü: Ürünleri inceleyip sepete ekleyerek sipariş oluşturabilirsiniz.`;
                 }
             }
 
             const descEl = document.getElementById('categories-section-desc');
             if (descEl) {
-                descEl.innerText = depot
-                    ? 'Stok adetlerini görüntülemek veya imalat tüketimi girmek için kategori seçin.'
-                    : 'Ürün eklemek, stok takip etmek veya alt kategorilere girmek için kartları kullanın.';
+                if (isAdmin) {
+                    descEl.innerText = 'Ürün eklemek, fiyat/kur güncellemek veya alt kategorilere girmek için kartları kullanın.';
+                } else if (showStock) {
+                    descEl.innerText = 'Stok ve fiyatları incelemek veya sepete ürün eklemek için kategori seçin.';
+                } else {
+                    descEl.innerText = 'Ürünleri incelemek ve sepete ekleyip satın almak için kategori seçin.';
+                }
             }
+
+            updateRoleBadgeUI();
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            const isAuthorized = localStorage.getItem('hasircilar_authorized');
-            const savedRole = localStorage.getItem('hasircilar_role') || 'full';
+        function verifyFirebaseLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email-input').value.trim();
+            const password = document.getElementById('login-password-input').value;
+            const btn = document.getElementById('login-submit-btn');
 
-            if (isAuthorized === 'true') {
-                userAccessRole = savedRole;
+            btn.disabled = true;
+            btn.innerText = 'Giriş yapılıyor...';
+
+            auth.signInWithEmailAndPassword(email, password)
+                .catch((err) => {
+                    console.error('Giriş hatası:', err);
+                    showToast('E-posta veya şifre hatalı!', 'error');
+                })
+                .finally(() => {
+                    btn.disabled = false;
+                    btn.innerText = 'Sisteme Giriş Yap';
+                });
+        }
+
+        function logoutCurrentSession() {
+            cart = [];
+            currentCategoryId = null;
+            activeCategoryEditProdId = null;
+            updateBadges();
+            auth.signOut().then(() => {
+                showToast('Çıkış yapıldı.');
+            });
+        }
+
+        auth.onAuthStateChanged((user) => {
+            const statusEl = document.getElementById('sync-status');
+
+            if (user && ROLE_BY_UID[user.uid]) {
+                currentUserRole = ROLE_BY_UID[user.uid];
+                document.getElementById('firebase-login-modal').classList.add('hidden');
+                if (statusEl) {
+                    statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Bulut Senkronize Aktif`;
+                }
+                applyRoleRestrictions();
+                attachRealtimeDatabaseListener();
             } else {
-                document.getElementById('first-login-modal').classList.remove('hidden');
+                if (user) {
+                    auth.signOut();
+                }
+                currentUserRole = null;
+                currentCategoryId = null;
+                document.getElementById('login-password-input').value = '';
+                document.getElementById('firebase-login-modal').classList.remove('hidden');
+                if (statusEl) {
+                    statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> Giriş Bekleniyor`;
+                }
+                applyRoleRestrictions();
             }
-            applyRoleRestrictions();
-            updateAdminButtonUI();
         });
 
-        function verifyFirstLogin(e) {
-            e.preventDefault();
-            const pass = document.getElementById('first-login-pass').value.trim();
-            if (pass === '14151415') {
-                userAccessRole = 'full';
-                localStorage.setItem('hasircilar_authorized', 'true');
-                localStorage.setItem('hasircilar_role', 'full');
-                document.getElementById('first-login-modal').classList.add('hidden');
-                applyRoleRestrictions();
-                renderHomeCategories();
-                showToast('Tam yetkili giriş başarılı!');
-            } else if (pass === '1357') {
-                userAccessRole = 'depot';
-                localStorage.setItem('hasircilar_authorized', 'true');
-                localStorage.setItem('hasircilar_role', 'depot');
-                document.getElementById('first-login-modal').classList.add('hidden');
-                applyRoleRestrictions();
-                renderHomeCategories();
-                showToast('İmalat / Depo modu ile giriş yapıldı.');
-            } else {
-                showToast('Hatalı şifre!', 'error');
-            }
-        }
-
-        function updateAdminButtonUI() {
-            const btn = document.getElementById('admin-panel-btn');
-            const icon = document.getElementById('admin-panel-icon');
-            const label = document.getElementById('admin-panel-label');
-            if (!btn || !icon || !label) return;
-
-            if (isAdminUnlocked) {
-                btn.className = 'px-4 py-2 rounded-2xl border font-bold text-xs flex items-center gap-2 transition shadow-inner bg-emerald-500/20 hover:bg-emerald-500/30 border-emerald-500/50 text-emerald-300';
-                icon.className = 'fa-solid fa-unlock-keyhole text-emerald-400';
-                label.innerText = 'Yönetici Paneli (Açık)';
-            } else {
-                btn.className = 'px-4 py-2 rounded-2xl border font-bold text-xs flex items-center gap-2 transition shadow-inner bg-amber-500/15 hover:bg-amber-500/25 border-amber-500/40 text-amber-300';
-                icon.className = 'fa-solid fa-user-shield text-amber-400';
-                label.innerText = 'Yönetici Paneli';
-            }
-        }
-
-        function handleAdminPanelButtonClick() {
-            if (isDepotOnlyMode()) return;
-            if (isAdminUnlocked) {
-                document.getElementById('admin-panel-modal').classList.remove('hidden');
-            } else {
-                currentSecurityAction = 'open_admin_panel';
-                document.getElementById('security-prompt-desc').innerText = 'Yönetici panelini açmak için yetkili şifresini girin.';
-                document.getElementById('security-pass-input').value = '';
-                document.getElementById('security-prompt-modal').classList.remove('hidden');
-            }
-        }
-
-        function lockAdminMode() {
-            isAdminUnlocked = false;
-            updateAdminButtonUI();
-            closeModal('admin-panel-modal');
-            showToast('Yönetici modu kilitlendi.');
-        }
-
-        function runProtectedAction(actionType, onAuthorized) {
-            if (isDepotOnlyMode()) return;
-            if (isAdminUnlocked) {
-                onAuthorized();
+        function attachRealtimeDatabaseListener() {
+            if (isDbListenerAttached) {
+                if (currentCategoryId) renderCategoryDetail(currentCategoryId);
+                else {
+                    renderHomeCategories();
+                    renderHomeGlobalSearch();
+                }
+                updateBadges();
                 return;
             }
-            currentSecurityAction = actionType;
-            document.getElementById('security-prompt-desc').innerText = 'Bu işlemi yapmak için yetkili şifresini girin.';
-            document.getElementById('security-pass-input').value = '';
-            document.getElementById('security-prompt-modal').classList.remove('hidden');
+            isDbListenerAttached = true;
+
+            dbRef.on('value', (snapshot) => {
+                if (!isAuthenticatedUser()) return;
+                const data = snapshot.val();
+
+                if (data && data.categories) {
+                    appData = data;
+                    if (!appData.sellers) appData.sellers = defaultSellers;
+                    if (!appData.orders) appData.orders = [];
+                    if (!appData.deletedOrders) appData.deletedOrders = [];
+                    if (!appData.products) appData.products = [];
+                    if (!appData.rates) appData.rates = { usd: 34.00, eur: 37.00 };
+
+                    appData.categories.forEach(c => {
+                        if (c.parentId === undefined) c.parentId = null;
+                    });
+                } else if (canManageCatalog()) {
+                    dbRef.set(appData);
+                }
+
+                document.getElementById('display-usd').innerText = (appData.rates.usd || 0).toFixed(2);
+                document.getElementById('display-eur').innerText = (appData.rates.eur || 0).toFixed(2);
+
+                applyRoleRestrictions();
+
+                if (currentCategoryId) {
+                    renderCategoryDetail(currentCategoryId);
+                } else {
+                    renderHomeCategories();
+                    renderHomeGlobalSearch();
+                }
+                updateBadges();
+            }, (error) => {
+                console.error("Firebase hatası:", error);
+            });
         }
 
-        dbRef.on('value', (snapshot) => {
-            const data = snapshot.val();
-            const statusEl = document.getElementById('sync-status');
-            
-            if (data && data.categories) {
-                appData = data;
-                if (!appData.sellers) appData.sellers = defaultSellers;
-                if (!appData.orders) appData.orders = [];
-                if (!appData.deletedOrders) appData.deletedOrders = [];
-                if (!appData.products) appData.products = [];
-                if (!appData.rates) appData.rates = { usd: 34.00, eur: 37.00 };
-
-                appData.categories.forEach(c => {
-                    if (c.parentId === undefined) c.parentId = null;
-                });
-            } else {
-                dbRef.set(appData);
-            }
-
-            document.getElementById('display-usd').innerText = (appData.rates.usd || 0).toFixed(2);
-            document.getElementById('display-eur').innerText = (appData.rates.eur || 0).toFixed(2);
-
-            if (statusEl) {
-                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Bulut Senkronize Aktif`;
-            }
-
-            applyRoleRestrictions();
-
-            if (currentCategoryId) {
-                renderCategoryDetail(currentCategoryId);
-            } else {
-                renderHomeCategories();
-                renderHomeGlobalSearch();
-            }
-            updateBadges();
-        }, (error) => {
-            console.error("Firebase hatası:", error);
-        });
-
         function saveData() {
+            if (!isAuthenticatedUser()) return;
             dbRef.set(appData).then(() => {
                 updateBadges();
             }).catch((err) => {
                 console.error(err);
                 showToast('Buluta kayıt hatası!', 'error');
             });
+        }
+
+        function openAdminPanelModal() {
+            if (!canManageCatalog()) return;
+            document.getElementById('admin-panel-modal').classList.remove('hidden');
         }
 
         function getTodayLocalIso() {
@@ -1570,7 +1478,7 @@
         }
 
         function openDailySalesReportModal() {
-            if (isDepotOnlyMode()) return;
+            if (!canAccessOrdersHistory()) return;
             const selectedSeller = document.getElementById('filter-seller').value;
             const selectedDate = document.getElementById('filter-date').value;
             const searchCustomer = document.getElementById('filter-customer').value.toLowerCase().trim();
@@ -1659,7 +1567,7 @@
         }
 
         function updateReportOrderPayment(orderId, newPayment) {
-            if (isDepotOnlyMode()) return;
+            if (!canAccessOrdersHistory()) return;
             const viewTab = document.getElementById('order-view-tab').value;
             const targetList = viewTab === 'deleted' ? (appData.deletedOrders || []) : (appData.orders || []);
             const order = targetList.find(o => o.id === orderId);
@@ -1677,7 +1585,7 @@
         }
 
         function downloadDailySalesReportExcel() {
-            if (isDepotOnlyMode()) return;
+            if (!canAccessOrdersHistory()) return;
             let totalQty = 0;
             let grandTotal = 0;
 
@@ -1751,7 +1659,7 @@
         }
 
         function printDailySalesReportList() {
-            if (isDepotOnlyMode()) return;
+            if (!canAccessOrdersHistory()) return;
             const printArea = document.getElementById('print-area');
             let rowsHTML = '';
             let totalQty = 0;
@@ -1817,7 +1725,7 @@
         }
 
         function toggleAllKdvDetails() {
-            if (isDepotOnlyMode()) return;
+            if (!canManageCatalog()) return;
             showAllKdvDetails = !showAllKdvDetails;
             expandedKdvProductIds.clear();
             if (!showAllKdvDetails) {
@@ -1828,7 +1736,7 @@
         }
 
         function toggleRowKdvDetail(prodId) {
-            if (isDepotOnlyMode()) return;
+            if (!canManageCatalog()) return;
             if (expandedKdvProductIds.has(prodId)) {
                 expandedKdvProductIds.delete(prodId);
             } else {
@@ -1839,15 +1747,15 @@
         }
 
         function syncKdvColumnHeaders() {
-            const depot = isDepotOnlyMode();
-            const anyVisible = !depot && (showAllKdvDetails || expandedKdvProductIds.size > 0);
+            const isAdmin = canManageCatalog();
+            const anyVisible = isAdmin && (showAllKdvDetails || expandedKdvProductIds.size > 0);
             const thCat = document.getElementById('th-cat-col');
             const thEx = document.getElementById('th-ex-kdv');
             const thKdv = document.getElementById('th-kdv-amt');
             const btnLabel = document.getElementById('toggle-all-kdv-label');
             const btnIcon = document.querySelector('#toggle-all-kdv-btn i');
 
-            if (!depot && showAllKdvDetails) {
+            if (isAdmin && showAllKdvDetails) {
                 thCat.classList.remove('hidden');
             } else {
                 thCat.classList.add('hidden');
@@ -1884,7 +1792,7 @@
         }
 
         function toggleInlineCategorySelect(prodId) {
-            if (isDepotOnlyMode()) return;
+            if (!canManageCatalog()) return;
             activeCategoryEditProdId = (activeCategoryEditProdId === prodId) ? null : prodId;
             renderProducts();
             if (activeCategoryEditProdId) {
@@ -1896,7 +1804,7 @@
         }
 
         function updateProductCategoryQuick(prodId, newCatId) {
-            if (isDepotOnlyMode()) return;
+            if (!canManageCatalog()) return;
             const prod = (appData.products || []).find(p => p.id === prodId);
             if (prod) {
                 prod.categoryId = newCatId;
@@ -1907,6 +1815,99 @@
             }
         }
 
+        function clearGlobalSearch() {
+            const input = document.getElementById('global-product-search');
+            if (input) input.value = '';
+            renderHomeGlobalSearch();
+        }
+
+        function renderHomeGlobalSearch() {
+            const input = document.getElementById('global-product-search');
+            const clearBtn = document.getElementById('clear-global-search-btn');
+            const resultsWrapper = document.getElementById('global-search-results-wrapper');
+            const categoriesGrid = document.getElementById('categories-grid');
+            const tbody = document.getElementById('global-search-tbody');
+            const emptyMsg = document.getElementById('empty-global-search-msg');
+            const countSpan = document.getElementById('global-search-count');
+            const thStock = document.getElementById('th-global-stock');
+            if (!input || !resultsWrapper || !categoriesGrid || !tbody) return;
+
+            const query = input.value.toLowerCase().trim();
+            const showStock = canViewStock();
+            const isAdmin = canManageCatalog();
+
+            if (thStock) thStock.classList.toggle('hidden', !showStock);
+
+            if (!query) {
+                if (clearBtn) clearBtn.classList.add('hidden');
+                resultsWrapper.classList.add('hidden');
+                categoriesGrid.classList.remove('hidden');
+                return;
+            }
+
+            if (clearBtn) clearBtn.classList.remove('hidden');
+            categoriesGrid.classList.add('hidden');
+            resultsWrapper.classList.remove('hidden');
+
+            const matches = (appData.products || []).filter(p =>
+                (p.name || '').toLowerCase().includes(query)
+            );
+
+            if (countSpan) countSpan.innerText = matches.length;
+            tbody.innerHTML = '';
+
+            if (matches.length === 0) {
+                emptyMsg.classList.remove('hidden');
+                return;
+            }
+            emptyMsg.classList.add('hidden');
+
+            matches.forEach(prod => {
+                const tlPriceBase = calculateTLPrice(prod.price, prod.currency);
+                const totalWithKDV = tlPriceBase * 1.20;
+                const catPath = getCategoryDisplayPath(prod.categoryId);
+
+                const stockBadge = prod.stock > 5 
+                    ? `<span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 font-bold text-xs">${prod.stock} Adet</span>`
+                    : prod.stock > 0 
+                        ? `<span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 font-bold text-xs">Kritik: ${prod.stock} Adet</span>`
+                        : `<span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-400 font-bold text-xs">Tükendi</span>`;
+
+                const stockCellHTML = showStock
+                    ? `<td class="py-3.5 px-4 text-center">${stockBadge}</td>`
+                    : '';
+
+                const adminBtnsHTML = isAdmin ? `
+                    <button type="button" onclick="openEditProductModal('${prod.id}')" title="Ürünü Düzenle" class="p-2 text-slate-400 hover:text-amber-400 transition bg-slate-800 hover:bg-slate-700 rounded-lg"><i class="fa-solid fa-pen-to-square"></i></button>
+                    <button type="button" onclick="deleteProduct('${prod.id}')" title="Ürünü Sil" class="p-2 text-slate-500 hover:text-rose-500 transition bg-slate-800 hover:bg-slate-700 rounded-lg"><i class="fa-solid fa-trash"></i></button>
+                ` : '';
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-800/40 transition';
+                tr.innerHTML = `
+                    <td class="py-3.5 px-4 font-semibold text-white">${prod.name}</td>
+                    <td class="py-3.5 px-4 text-center">
+                        <button type="button" onclick="openCategoryDetail('${prod.categoryId}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 hover:text-amber-400 font-medium transition">
+                            ${catPath}
+                        </button>
+                    </td>
+                    ${stockCellHTML}
+                    <td class="py-3.5 px-4 text-right font-extrabold text-amber-400 text-lg">
+                        ${totalWithKDV.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ₺
+                    </td>
+                    <td class="py-3.5 px-4 text-right">
+                        <div class="inline-flex items-center justify-end gap-2">
+                            <button type="button" onclick="openAddToCartModal('${prod.id}')" ${prod.stock <= 0 ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:bg-slate-800 disabled:text-slate-600 text-slate-950 font-bold text-xs transition flex items-center gap-1.5 shadow-md">
+                                <i class="fa-solid fa-cart-plus"></i> Sepet
+                            </button>
+                            ${adminBtnsHTML}
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
         // --- HİBRİT NAVİGASYON ---
         function navigateHome() {
             currentCategoryId = null;
@@ -1915,7 +1916,7 @@
             document.getElementById('categories-view').classList.remove('hidden');
             document.getElementById('breadcrumb-nav').classList.add('hidden');
             applyRoleRestrictions();
-            if (!isDepotOnlyMode()) renderSellerShareChart();
+            if (canAccessOrdersHistory()) renderSellerShareChart();
             renderHomeCategories();
             renderHomeGlobalSearch();
         }
@@ -1953,7 +1954,7 @@
             if (!grid) return;
             grid.innerHTML = '';
 
-            const depot = isDepotOnlyMode();
+            const isAdmin = canManageCatalog();
             const rootCategories = (appData.categories || []).filter(c => !c.parentId);
 
             rootCategories.forEach((cat, index) => {
@@ -1972,7 +1973,7 @@
                     ? `<span class="absolute bottom-1.5 left-1.5 bg-amber-500/90 text-slate-950 text-[8px] font-extrabold px-1.5 py-0.5 rounded">${subCats.length} Alt Başlık</span>` 
                     : '';
 
-                const adminControlsHTML = depot ? '' : `
+                const adminControlsHTML = !isAdmin ? '' : `
                     <div class="absolute top-1.5 right-1.5 flex items-center gap-1 z-10" onclick="event.stopPropagation()">
                         <button type="button" onclick="triggerImageUpload(event, '${cat.id}')" title="Görsel Seç" class="w-6 h-6 rounded-lg bg-slate-900/90 hover:bg-amber-500 text-slate-300 hover:text-slate-900 border border-slate-700 flex items-center justify-center transition shadow-md">
                             <i class="fa-solid fa-camera text-[9px]"></i>
@@ -1980,7 +1981,7 @@
                         <button type="button" onclick="openEditCategoryModal('${cat.id}')" title="Kategori Adını Düzenle" class="w-6 h-6 rounded-lg bg-slate-900/90 hover:bg-sky-500 text-slate-300 hover:text-slate-900 border border-slate-700 flex items-center justify-center transition shadow-md">
                             <i class="fa-solid fa-pen text-[9px]"></i>
                         </button>
-                        <button type="button" onclick="requestDeleteCategory('${cat.id}')" title="Kategoriyi Sil" class="w-6 h-6 rounded-lg bg-slate-900/90 hover:bg-rose-500 text-slate-300 hover:text-white border border-slate-700 flex items-center justify-center transition shadow-md">
+                        <button type="button" onclick="deleteCategory('${cat.id}')" title="Kategoriyi Sil" class="w-6 h-6 rounded-lg bg-slate-900/90 hover:bg-rose-500 text-slate-300 hover:text-white border border-slate-700 flex items-center justify-center transition shadow-md">
                             <i class="fa-solid fa-trash text-[9px]"></i>
                         </button>
                     </div>
@@ -2014,7 +2015,7 @@
             const cat = (appData.categories || []).find(c => c.id === catId);
             if (!cat) return;
 
-            const depot = isDepotOnlyMode();
+            const isAdmin = canManageCatalog();
             const nav = document.getElementById('breadcrumb-nav');
             const sep1 = document.getElementById('bc-sep-1');
             const parentCatEl = document.getElementById('bc-parent-cat');
@@ -2040,7 +2041,7 @@
                 currentCatEl.innerText = cat.name;
 
                 document.getElementById('detail-parent-badge').innerText = 'Ana Kategori';
-                if (!depot) {
+                if (isAdmin) {
                     document.getElementById('btn-add-subcategory').classList.remove('hidden');
                 }
             }
@@ -2055,7 +2056,7 @@
                 subWrapper.classList.remove('hidden');
                 subGrid.innerHTML = '';
 
-                subCats.forEach((sub, idx) => {
+                subCats.forEach((sub) => {
                     const subProdCount = (appData.products || []).filter(p => p.categoryId === sub.id).length;
                     const imageHTML = sub.image 
                         ? `<img src="${sub.image}" alt="${sub.name}" class="category-img w-full h-full object-cover transition-transform duration-500">`
@@ -2064,7 +2065,7 @@
                                <span class="text-[8px] uppercase tracking-widest text-slate-500">Alt Başlık</span>
                            </div>`;
 
-                    const subAdminControlsHTML = depot ? '' : `
+                    const subAdminControlsHTML = !isAdmin ? '' : `
                         <div class="absolute top-1.5 right-1.5 flex items-center gap-1 z-10" onclick="event.stopPropagation()">
                             <button type="button" onclick="triggerImageUpload(event, '${sub.id}')" title="Görsel Seç" class="w-6 h-6 rounded-lg bg-slate-900/90 hover:bg-amber-500 text-slate-300 hover:text-slate-900 border border-slate-700 flex items-center justify-center transition shadow-md">
                                 <i class="fa-solid fa-camera text-[9px]"></i>
@@ -2072,7 +2073,7 @@
                             <button type="button" onclick="openEditCategoryModal('${sub.id}')" title="Adını Düzenle" class="w-6 h-6 rounded-lg bg-slate-900/90 hover:bg-sky-500 text-slate-300 hover:text-slate-900 border border-slate-700 flex items-center justify-center transition shadow-md">
                                 <i class="fa-solid fa-pen text-[9px]"></i>
                             </button>
-                            <button type="button" onclick="requestDeleteCategory('${sub.id}')" title="Sil" class="w-6 h-6 rounded-lg bg-slate-900/90 hover:bg-rose-500 text-slate-300 hover:text-white border border-slate-700 flex items-center justify-center transition shadow-md">
+                            <button type="button" onclick="deleteCategory('${sub.id}')" title="Sil" class="w-6 h-6 rounded-lg bg-slate-900/90 hover:bg-rose-500 text-slate-300 hover:text-white border border-slate-700 flex items-center justify-center transition shadow-md">
                                 <i class="fa-solid fa-trash text-[9px]"></i>
                             </button>
                         </div>
@@ -2104,7 +2105,7 @@
         }
 
         function openAddCategoryModal(parentId) {
-            if (isDepotOnlyMode()) return;
+            if (!canManageCatalog()) return;
             document.getElementById('new-cat-name').value = '';
             document.getElementById('new-cat-img').value = '';
             document.getElementById('new-cat-parent-id').value = parentId || '';
@@ -2120,14 +2121,13 @@
         }
 
         function openAddSubcategoryModal() {
-            if (isDepotOnlyMode()) return;
-            if (!currentCategoryId) return;
+            if (!canManageCatalog() || !currentCategoryId) return;
             openAddCategoryModal(currentCategoryId);
         }
 
         function createNewCategory(e) {
             e.preventDefault();
-            if (isDepotOnlyMode()) return;
+            if (!canManageCatalog()) return;
             const nameInput = document.getElementById('new-cat-name').value.trim().toUpperCase();
             const parentIdVal = document.getElementById('new-cat-parent-id').value || null;
             const imgInput = document.getElementById('new-cat-img').files[0];
@@ -2154,13 +2154,13 @@
 
         function triggerImageUpload(event, catId) {
             event.stopPropagation();
-            if (isDepotOnlyMode()) return;
+            if (!canManageCatalog()) return;
             uploadingCategoryId = catId;
             document.getElementById('hidden-cat-image-input').click();
         }
 
         function handleCategoryImageChange(event) {
-            if (isDepotOnlyMode()) return;
+            if (!canManageCatalog()) return;
             const file = event.target.files[0];
             if (!file || !uploadingCategoryId) return;
             compressImage(file, 400, 0.75, (base64Img) => {
@@ -2200,7 +2200,7 @@
         }
 
         function openEditCategoryModal(catId) {
-            if (isDepotOnlyMode()) return;
+            if (!canManageCatalog()) return;
             const cat = (appData.categories || []).find(c => c.id === catId);
             if (!cat) return;
             document.getElementById('edit-cat-id').value = cat.id;
@@ -2210,7 +2210,7 @@
 
         function saveEditedCategoryName(e) {
             e.preventDefault();
-            if (isDepotOnlyMode()) return;
+            if (!canManageCatalog()) return;
             const catId = document.getElementById('edit-cat-id').value;
             const newName = document.getElementById('edit-cat-name').value.trim().toUpperCase();
             if (!newName) return;
@@ -2226,16 +2226,8 @@
             }
         }
 
-        function requestDeleteCategory(catId) {
-            if (isDepotOnlyMode()) return;
-            runProtectedAction('delete_category_auth', () => {
-                deleteCategoryConfirmed(catId);
-            });
-            pendingDeleteCategoryId = catId;
-        }
-
-        function deleteCategoryConfirmed(catId) {
-            if (isDepotOnlyMode()) return;
+        function deleteCategory(catId) {
+            if (!canManageCatalog()) return;
             const cat = (appData.categories || []).find(c => c.id === catId);
             if (!cat) return;
 
@@ -2259,6 +2251,7 @@
         }
 
         function openManufacturingModal() {
+            if (!canUseManufacturing()) return;
             const select = document.getElementById('mfg-product-select');
             select.innerHTML = '<option value="">-- Ürün Seçiniz --</option>';
             
@@ -2287,6 +2280,7 @@
         }
 
         function confirmManufacturingDeduction() {
+            if (!canUseManufacturing()) return;
             const prodId = document.getElementById('mfg-product-select').value;
             const qty = parseInt(document.getElementById('mfg-qty').value) || 0;
             const note = document.getElementById('mfg-note').value.trim() || 'İmalat / Sarfiyet Tüketimi';
@@ -2547,17 +2541,15 @@
         }
 
         function openRateModal() {
-            if (isDepotOnlyMode()) return;
-            runProtectedAction('update_rates', () => {
-                document.getElementById('modal-rate-usd').value = appData.rates.usd || 34;
-                document.getElementById('modal-rate-eur').value = appData.rates.eur || 37;
-                document.getElementById('rate-modal').classList.remove('hidden');
-            });
+            if (!canManageCatalog()) return;
+            document.getElementById('modal-rate-usd').value = appData.rates.usd || 34;
+            document.getElementById('modal-rate-eur').value = appData.rates.eur || 37;
+            document.getElementById('rate-modal').classList.remove('hidden');
         }
 
         function saveRatesFromModal(e) {
             e.preventDefault();
-            if (isDepotOnlyMode()) return;
+            if (!canManageCatalog()) return;
             const usdVal = parseFloat(document.getElementById('modal-rate-usd').value) || 0;
             const eurVal = parseFloat(document.getElementById('modal-rate-eur').value) || 0;
 
@@ -2569,72 +2561,22 @@
             if (currentCategoryId) renderProducts();
         }
 
-        function openProfitAnalysisPasswordPrompt() {
-            if (isDepotOnlyMode()) return;
-            runProtectedAction('open_profit_analysis', () => {
-                openProfitAnalysisModal();
-            });
-        }
-
-        function openStockPrintPasswordPrompt() {
-            if (isDepotOnlyMode()) return;
-            runProtectedAction('print_all_stock', () => {
-                printAllStockList();
-            });
-        }
-
-        function openPriceEditPasswordPrompt() {
-            if (isDepotOnlyMode()) return;
-            runProtectedAction('update_price', () => {
-                document.getElementById('price-edit-box').classList.remove('hidden');
-                document.getElementById('new-custom-price').value = selectedProductForCart.price;
-                showToast('Yeni fiyatı girebilirsiniz.');
-            });
-        }
-
-        function verifySecurityPassword(e) {
-            e.preventDefault();
-            if (isDepotOnlyMode()) return;
-            const pass = document.getElementById('security-pass-input').value.trim();
-            if (pass === '25') {
-                isAdminUnlocked = true;
-                updateAdminButtonUI();
-                closeModal('security-prompt-modal');
-                showToast('Yönetici modu açıldı! Tüm işlemler şifresiz aktif.');
-
-                if (currentSecurityAction === 'open_admin_panel') {
-                    document.getElementById('admin-panel-modal').classList.remove('hidden');
-                } else if (currentSecurityAction === 'open_profit_analysis') {
-                    openProfitAnalysisModal();
-                } else if (currentSecurityAction === 'print_all_stock') {
-                    printAllStockList();
-                } else if (currentSecurityAction === 'update_rates') {
-                    document.getElementById('modal-rate-usd').value = appData.rates.usd || 34;
-                    document.getElementById('modal-rate-eur').value = appData.rates.eur || 37;
-                    document.getElementById('rate-modal').classList.remove('hidden');
-                } else if (currentSecurityAction === 'update_price') {
-                    document.getElementById('price-edit-box').classList.remove('hidden');
-                    document.getElementById('new-custom-price').value = selectedProductForCart.price;
-                } else if (currentSecurityAction === 'edit_product_auth') {
-                    openEditProductModalConfirmed(pendingEditProductId);
-                } else if (currentSecurityAction === 'delete_category_auth') {
-                    deleteCategoryConfirmed(pendingDeleteCategoryId);
-                }
-                currentSecurityAction = null;
-            } else {
-                showToast('Hatalı şifre!', 'error');
-            }
+        function toggleInlinePriceEditBox() {
+            if (!canManageCatalog() || !selectedProductForCart) return;
+            const box = document.getElementById('price-edit-box');
+            box.classList.toggle('hidden');
+            document.getElementById('new-custom-price').value = selectedProductForCart.price;
         }
 
         function openProfitAnalysisModal() {
-            if (isDepotOnlyMode()) return;
+            if (!canManageCatalog()) return;
             document.getElementById('profit-modal-search').value = '';
             renderProfitAnalysisTable();
             document.getElementById('profit-analysis-modal').classList.remove('hidden');
         }
 
         function renderProfitAnalysisTable() {
-            if (isDepotOnlyMode()) return;
+            if (!canManageCatalog()) return;
             const tbody = document.getElementById('profit-analysis-tbody');
             const emptyMsg = document.getElementById('empty-profit-msg');
             const searchTerm = document.getElementById('profit-modal-search').value.toLowerCase().trim();
@@ -2695,7 +2637,7 @@
         }
 
         function renderSellerShareChart() {
-            if (isDepotOnlyMode()) return;
+            if (!canAccessOrdersHistory()) return;
             const svg = document.getElementById('seller-donut-svg');
             const headerMiniBar = document.getElementById('header-mini-bar');
             const listContainer = document.getElementById('seller-share-list');
@@ -2814,7 +2756,7 @@
         }
 
         function saveNewProductPrice() {
-            if (isDepotOnlyMode() || !selectedProductForCart) return;
+            if (!canManageCatalog() || !selectedProductForCart) return;
             const newPrice = parseFloat(document.getElementById('new-custom-price').value);
             if (isNaN(newPrice) || newPrice < 0) {
                 showToast('Geçerli bir fiyat girin!', 'error');
@@ -2857,7 +2799,7 @@
         }
 
         function printAllStockList() {
-            if (isDepotOnlyMode()) return;
+            if (!canManageCatalog()) return;
             const printArea = document.getElementById('print-area');
             const products = appData.products || [];
             const categories = appData.categories || [];
@@ -2967,7 +2909,7 @@
 
         function addProduct(e) {
             e.preventDefault();
-            if (isDepotOnlyMode() || !currentCategoryId) return;
+            if (!canManageCatalog() || !currentCategoryId) return;
             const name = document.getElementById('prod-name').value.trim();
             const stock = parseInt(document.getElementById('prod-stock').value);
             const currency = document.getElementById('prod-currency').value;
@@ -3030,7 +2972,7 @@
         }
 
         function toggleAddProductCard() {
-            if (isDepotOnlyMode()) return;
+            if (!canManageCatalog()) return;
             const card = document.getElementById('add-product-card');
             if (card.classList.contains('hidden')) {
                 document.querySelector('input[name="add-price-mode"][value="direct"]').checked = true;
@@ -3052,7 +2994,9 @@
             const searchTerm = document.getElementById('product-search').value.toLowerCase();
             const products = appData.products || [];
             const categories = appData.categories || [];
-            const depot = isDepotOnlyMode();
+            const isAdmin = canManageCatalog();
+            const showStock = canViewStock();
+            const loggedIn = isAuthenticatedUser();
 
             syncKdvColumnHeaders();
 
@@ -3071,14 +3015,14 @@
             }
             emptyMsg.classList.add('hidden');
 
-            const anyKdvVisible = !depot && (showAllKdvDetails || expandedKdvProductIds.size > 0);
+            const anyKdvVisible = isAdmin && (showAllKdvDetails || expandedKdvProductIds.size > 0);
 
             filtered.forEach((prod, index) => {
                 const sym = getCurrencySymbol(prod.currency);
                 const tlPriceBase = calculateTLPrice(prod.price, prod.currency);
                 const kdvTL = tlPriceBase * 0.20;
                 const totalWithKDV = tlPriceBase * 1.20;
-                const rowKdvVisible = !depot && (showAllKdvDetails || expandedKdvProductIds.has(prod.id));
+                const rowKdvVisible = isAdmin && (showAllKdvDetails || expandedKdvProductIds.has(prod.id));
 
                 const stockBadge = prod.stock > 5 
                     ? `<span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 font-bold text-xs">${prod.stock} Adet</span>`
@@ -3086,8 +3030,12 @@
                         ? `<span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 font-bold text-xs">Kritik: ${prod.stock} Adet</span>`
                         : `<span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-400 font-bold text-xs">Tükendi</span>`;
 
+                const stockCellHTML = showStock
+                    ? `<td class="py-4 px-4 text-center">${stockBadge}</td>`
+                    : '';
+
                 let categoryCellHTML = '';
-                if (!depot && showAllKdvDetails) {
+                if (isAdmin && showAllKdvDetails) {
                     if (activeCategoryEditProdId === prod.id) {
                         let categoryOptionsHTML = '';
                         categories.forEach(cat => {
@@ -3130,7 +3078,7 @@
                     ? `<td class="py-4 px-4 text-right font-semibold text-sky-400">${rowKdvVisible ? `+${kdvTL.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ₺` : '<span class="text-slate-600 text-xs">—</span>'}</td>`
                     : '';
 
-                const dragCellHTML = depot ? '' : `
+                const dragCellHTML = !isAdmin ? '' : `
                     <td class="py-4 px-3 text-center">
                         <div class="drag-handle text-slate-500 hover:text-amber-400 cursor-grab active:cursor-grabbing p-1" title="Tut ve Sürükle">
                             <i class="fa-solid fa-grip-vertical"></i>
@@ -3138,30 +3086,35 @@
                     </td>
                 `;
 
-                const priceAndActionsHTML = depot ? '' : `
-                    <td class="py-4 px-4 text-right">
-                        <button type="button" onclick="toggleRowKdvDetail('${prod.id}')" title="KDV Hariç ve KDV (%20) detayını aç/kapat" class="inline-flex items-center justify-end gap-1.5 font-extrabold text-amber-400 hover:text-amber-300 text-xl transition cursor-pointer">
-                            <span>${totalWithKDV.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ₺</span>
-                            <i class="fa-solid ${rowKdvVisible ? 'fa-chevron-up' : 'fa-chevron-down'} text-xs text-sky-400"></i>
-                        </button>
-                    </td>
+                const priceTextHTML = isAdmin
+                    ? `<button type="button" onclick="toggleRowKdvDetail('${prod.id}')" title="KDV Hariç ve KDV (%20) detayını aç/kapat" class="inline-flex items-center justify-end gap-1.5 font-extrabold text-amber-400 hover:text-amber-300 text-xl transition cursor-pointer">
+                           <span>${totalWithKDV.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ₺</span>
+                           <i class="fa-solid ${rowKdvVisible ? 'fa-chevron-up' : 'fa-chevron-down'} text-xs text-sky-400"></i>
+                       </button>`
+                    : `<span class="inline-flex items-center justify-end font-extrabold text-amber-400 text-xl">${totalWithKDV.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ₺</span>`;
+
+                const adminActionBtnsHTML = isAdmin ? `
+                    <button type="button" onclick="openEditProductModal('${prod.id}')" title="Ürünü Düzenle" class="p-2 text-slate-400 hover:text-amber-400 transition bg-slate-800 hover:bg-slate-700 rounded-lg"><i class="fa-solid fa-pen-to-square"></i></button>
+                    <button type="button" onclick="deleteProduct('${prod.id}')" title="Ürünü Sil" class="p-2 text-slate-500 hover:text-rose-500 transition bg-slate-800 hover:bg-slate-700 rounded-lg"><i class="fa-solid fa-trash"></i></button>
+                ` : '';
+
+                const actionsCellHTML = !loggedIn ? '' : `
                     <td class="py-4 px-4 text-right">
                         <div class="inline-flex items-center justify-end gap-2">
                             <button type="button" onclick="openAddToCartModal('${prod.id}')" ${prod.stock <= 0 ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:bg-slate-800 disabled:text-slate-600 text-slate-950 font-bold text-xs transition flex items-center gap-1.5 shadow-md">
                                 <i class="fa-solid fa-cart-plus"></i> Sepet
                             </button>
-                            <button type="button" onclick="openEditProductModal('${prod.id}')" title="Ürünü Düzenle" class="p-2 text-slate-400 hover:text-amber-400 transition bg-slate-800 hover:bg-slate-700 rounded-lg"><i class="fa-solid fa-pen-to-square"></i></button>
-                            <button type="button" onclick="deleteProduct('${prod.id}')" title="Ürünü Sil" class="p-2 text-slate-500 hover:text-rose-500 transition bg-slate-800 hover:bg-slate-700 rounded-lg"><i class="fa-solid fa-trash"></i></button>
+                            ${adminActionBtnsHTML}
                         </div>
                     </td>
                 `;
 
                 const tr = document.createElement('tr');
                 tr.className = 'draggable-row hover:bg-slate-800/40 transition';
-                tr.setAttribute('draggable', !depot && searchTerm === '');
+                tr.setAttribute('draggable', isAdmin && searchTerm === '');
                 tr.setAttribute('data-id', prod.id);
 
-                if (!depot) {
+                if (isAdmin) {
                     tr.addEventListener('dragstart', () => { draggedRowIndex = index; tr.classList.add('dragging'); });
                     tr.addEventListener('dragend', () => { tr.classList.remove('dragging'); });
                     tr.addEventListener('dragover', (e) => { e.preventDefault(); });
@@ -3190,25 +3143,18 @@
                     ${dragCellHTML}
                     <td class="py-4 px-4 font-semibold text-white">${prod.name}</td>
                     ${categoryCellHTML}
-                    <td class="py-4 px-4 text-center">${stockBadge}</td>
+                    ${stockCellHTML}
                     ${exKdvCellHTML}
                     ${kdvAmtCellHTML}
-                    ${priceAndActionsHTML}
+                    <td class="py-4 px-4 text-right">${priceTextHTML}</td>
+                    ${actionsCellHTML}
                 `;
                 tbody.appendChild(tr);
             });
         }
 
         function openEditProductModal(prodId) {
-            if (isDepotOnlyMode()) return;
-            pendingEditProductId = prodId;
-            runProtectedAction('edit_product_auth', () => {
-                openEditProductModalConfirmed(prodId);
-            });
-        }
-
-        function openEditProductModalConfirmed(prodId) {
-            if (isDepotOnlyMode()) return;
+            if (!canManageCatalog()) return;
             const prod = (appData.products || []).find(p => p.id === prodId);
             if (!prod) return;
 
@@ -3244,7 +3190,7 @@
 
         function saveEditedProduct(e) {
             e.preventDefault();
-            if (isDepotOnlyMode()) return;
+            if (!canManageCatalog()) return;
             const prodId = document.getElementById('edit-prod-id').value;
             const name = document.getElementById('edit-prod-name').value.trim();
             const stock = parseInt(document.getElementById('edit-prod-stock').value);
@@ -3292,43 +3238,25 @@
                 saveData();
                 closeModal('edit-product-modal');
                 showToast('Ürün başarıyla güncellendi!');
-                renderProducts();
+                if (currentCategoryId) renderProducts();
+                renderHomeGlobalSearch();
             }
         }
 
         function deleteProduct(prodId) {
-            if (isDepotOnlyMode()) return;
+            if (!canManageCatalog()) return;
             const prod = (appData.products || []).find(p => p.id === prodId);
             if (!prod) return;
-            pendingDeleteProductId = prodId;
-            document.getElementById('delete-product-prompt-desc').innerText = `"${prod.name}" ürününü silmek için şifreyi girin.`;
-            document.getElementById('delete-product-pass-input').value = '';
-            document.getElementById('delete-product-password-modal').classList.remove('hidden');
-            setTimeout(() => {
-                document.getElementById('delete-product-pass-input').focus();
-            }, 50);
-        }
-
-        function verifyDeleteProductPassword(e) {
-            e.preventDefault();
-            if (isDepotOnlyMode()) return;
-            const pass = document.getElementById('delete-product-pass-input').value.trim();
-            if (pass === '14151415') {
-                closeModal('delete-product-password-modal');
-                if (pendingDeleteProductId) {
-                    appData.products = appData.products.filter(p => p.id !== pendingDeleteProductId);
-                    saveData();
-                    showToast('Ürün silindi.');
-                    renderProducts();
-                    pendingDeleteProductId = null;
-                }
-            } else {
-                showToast('Hatalı şifre!', 'error');
-            }
+            if (!confirm(`"${prod.name}" ürününü kalıcı olarak silmek istiyor musunuz?`)) return;
+            appData.products = appData.products.filter(p => p.id !== prodId);
+            saveData();
+            showToast('Ürün silindi.');
+            if (currentCategoryId) renderProducts();
+            renderHomeGlobalSearch();
         }
 
         function openAddToCartModal(prodId) {
-            if (isDepotOnlyMode()) return;
+            if (!isAuthenticatedUser()) return;
             const prod = appData.products.find(p => p.id === prodId);
             if (!prod || prod.stock <= 0) return;
 
@@ -3366,7 +3294,7 @@
         }
 
         function confirmAddToCart() {
-            if (isDepotOnlyMode() || !selectedProductForCart) return;
+            if (!isAuthenticatedUser() || !selectedProductForCart) return;
             const qty = parseInt(document.getElementById('modal-prod-qty').value) || 1;
             
             const existing = cart.find(item => item.productId === selectedProductForCart.id);
@@ -3399,7 +3327,7 @@
         }
 
         function openCartModal() {
-            if (isDepotOnlyMode()) return;
+            if (!isAuthenticatedUser()) return;
             renderCart();
             renderSellersDropdown();
             document.getElementById('cart-modal').classList.remove('hidden');
@@ -3407,6 +3335,7 @@
 
         function renderSellersDropdown() {
             const select = document.getElementById('order-seller');
+            const addBtn = document.getElementById('btn-add-seller');
             const currentVal = select.value;
             select.innerHTML = '<option value="">-- Satıcı Seçiniz --</option>';
             (appData.sellers || []).forEach(seller => {
@@ -3416,10 +3345,15 @@
                 select.appendChild(opt);
             });
             if (currentVal) select.value = currentVal;
+
+            if (addBtn) {
+                if (canManageCatalog()) addBtn.classList.remove('hidden');
+                else addBtn.classList.add('hidden');
+            }
         }
 
         function addNewSeller() {
-            if (isDepotOnlyMode()) return;
+            if (!canManageCatalog()) return;
             const newName = prompt('Yeni Satıcı Adı Soyadı:');
             if (!newName || !newName.trim()) return;
             const formatted = newName.trim().toUpperCase();
@@ -3501,7 +3435,7 @@
 
         function openOrderSummary(e) {
             e.preventDefault();
-            if (isDepotOnlyMode()) return;
+            if (!isAuthenticatedUser()) return;
             if (cart.length === 0) {
                 showToast('Sepet boş!', 'error');
                 return;
@@ -3546,7 +3480,7 @@
         }
 
         function confirmAndExecuteOrder() {
-            if (isDepotOnlyMode() || !pendingOrderData) return;
+            if (!isAuthenticatedUser() || !pendingOrderData) return;
 
             cart.forEach(item => {
                 const prod = appData.products.find(p => p.id === item.productId);
@@ -3591,18 +3525,19 @@
         }
 
         function printOrderReceiptFromVariable(type) {
-            if (isDepotOnlyMode() || !lastCreatedOrder) return;
+            if (!isAuthenticatedUser() || !lastCreatedOrder) return;
+            if (type === 'depot' && !canViewStock()) return;
             executePrintOrder(lastCreatedOrder, type);
         }
 
         function openHistoryPrintModal(orderId) {
-            if (isDepotOnlyMode()) return;
+            if (!canAccessOrdersHistory()) return;
             activeHistoryOrderIdForPrint = orderId;
             document.getElementById('history-print-modal').classList.remove('hidden');
         }
 
         function printSelectedHistoryOrder(type) {
-            if (isDepotOnlyMode() || !activeHistoryOrderIdForPrint) return;
+            if (!canAccessOrdersHistory() || !activeHistoryOrderIdForPrint) return;
             const order = (appData.orders || []).find(o => o.id === activeHistoryOrderIdForPrint);
             if (order) {
                 executePrintOrder(order, type);
@@ -3696,7 +3631,7 @@
         }
 
         function openOrdersModal() {
-            if (isDepotOnlyMode()) return;
+            if (!canAccessOrdersHistory()) return;
             const filterSellerSelect = document.getElementById('filter-seller');
             const currentFilterSeller = filterSellerSelect.value;
             filterSellerSelect.innerHTML = '<option value="">Tüm Satıcılar</option>';
@@ -3733,7 +3668,7 @@
         }
 
         function renderOrdersList() {
-            if (isDepotOnlyMode()) return;
+            if (!canAccessOrdersHistory()) return;
             const container = document.getElementById('orders-list-container');
             container.innerHTML = '';
 
@@ -3757,7 +3692,7 @@
             }
 
             filteredOrders.forEach(order => {
-                const itemsHTML = (order.items || []).map((i, iIdx) => 
+                const itemsHTML = (order.items || []).map((i) => 
                     `<li class="flex justify-between items-center text-xs text-slate-300 py-1.5 border-b border-slate-800 last:border-0">
                         <span>${i.qty}x ${i.name} (${(i.totalTL / i.qty).toLocaleString('tr-TR', {maximumFractionDigits: 2})} ₺ KDV Dahil)</span>
                         <div class="flex items-center gap-3">
@@ -3773,11 +3708,14 @@
                 
                 let actionButtonsHTML = '';
                 if (viewTab === 'active') {
+                    const deleteBtnHTML = canManageCatalog()
+                        ? `<button type="button" onclick="deleteOrder('${order.id}')" title="Siparişi Sil ve Çöp Kutusuna Gönder" class="p-2.5 bg-slate-700 hover:bg-rose-500/20 text-rose-400 rounded-xl transition"><i class="fa-solid fa-trash text-sm"></i></button>`
+                        : '';
                     actionButtonsHTML = `
                         <button type="button" onclick="openHistoryPrintModal('${order.id}')" title="Siparişi Yazdır" class="px-3 py-2 bg-slate-700 hover:bg-amber-500 hover:text-slate-950 text-amber-400 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
                             <i class="fa-solid fa-print"></i> Yazdır
                         </button>
-                        <button type="button" onclick="deleteOrder('${order.id}')" title="Siparişi Sil ve Çöp Kutusuna Gönder" class="p-2.5 bg-slate-700 hover:bg-rose-500/20 text-rose-400 rounded-xl transition"><i class="fa-solid fa-trash text-sm"></i></button>
+                        ${deleteBtnHTML}
                     `;
                 } else {
                     actionButtonsHTML = `
@@ -3824,7 +3762,7 @@
         }
 
         function deleteOrder(orderId) {
-            if (isDepotOnlyMode()) return;
+            if (!canManageCatalog()) return;
             if (!confirm('Bu kaydı silmek ve iade ederek stoklara geri eklemek istediğinize emin misiniz?')) return;
             const orderIndex = (appData.orders || []).findIndex(o => o.id === orderId);
             if (orderIndex === -1) return;
