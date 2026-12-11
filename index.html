@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Otomasyon Stok & Satış Yönetim Sistemi (Pro + Ana Sayfa Ürün Arama)</title>
+    <title>Otomasyon Stok & Satış Yönetim Sistemi (Pro + Excel Rapor)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1109,6 +1109,9 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
+                    <button type="button" onclick="downloadDailySalesReportExcel()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg flex items-center gap-2 transition">
+                        <i class="fa-solid fa-file-excel"></i> Excel İndir
+                    </button>
                     <button type="button" onclick="printDailySalesReportList()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 text-slate-950 font-bold text-xs shadow-lg flex items-center gap-2 transition">
                         <i class="fa-solid fa-print"></i> Yazdır
                     </button>
@@ -1666,6 +1669,85 @@
                 renderOrdersList();
                 showToast(`Ödeme yöntemi "${newPayment}" olarak güncellendi.`);
             }
+        }
+
+        function escapeExcelCell(val) {
+            const str = String(val ?? '');
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function downloadDailySalesReportExcel() {
+            if (isDepotOnlyMode()) return;
+            let totalQty = 0;
+            let grandTotal = 0;
+
+            const rowsHTML = currentDailyReportRows.map((r, idx) => {
+                totalQty += r.qty;
+                grandTotal += r.totalTL;
+                return `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td>${escapeExcelCell(r.productName)}</td>
+                        <td style="text-align:center;">${r.qty}</td>
+                        <td>${escapeExcelCell(r.seller)}</td>
+                        <td>${escapeExcelCell(r.customer)}</td>
+                        <td style="text-align:center;">${escapeExcelCell(r.payment)}</td>
+                        <td style="text-align:right;">${Number(r.totalTL || 0).toFixed(2).replace('.', ',')}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            const excelContent = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+                <head>
+                    <meta charset="UTF-8">
+                    <style>
+                        table { border-collapse: collapse; font-family: Arial, sans-serif; font-size: 12px; }
+                        th, td { border: 1px solid #cbd5e1; padding: 6px 10px; }
+                        th { background-color: #f1f5f9; font-weight: bold; }
+                    </style>
+                </head>
+                <body>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th colspan="7" style="font-size:14px; text-align:left;">GUNLUK SATIS RAPORU (${escapeExcelCell(currentDailyReportDateLabel)})</th>
+                            </tr>
+                            <tr>
+                                <th>#</th>
+                                <th>Satilan Urun</th>
+                                <th>Adet</th>
+                                <th>Satan Kisi</th>
+                                <th>Musteri / Kayit</th>
+                                <th>Odeme Sekli</th>
+                                <th>Toplam Tutar (TL)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rowsHTML || '<tr><td colspan="7" style="text-align:center;">Kayit bulunamadi</td></tr>'}
+                            <tr>
+                                <td colspan="2" style="font-weight:bold;">GENEL TOPLAM</td>
+                                <td style="text-align:center; font-weight:bold;">${totalQty}</td>
+                                <td colspan="3"></td>
+                                <td style="text-align:right; font-weight:bold;">${grandTotal.toFixed(2).replace('.', ',')}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(['\ufeff', excelContent], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            const safeDate = currentDailyReportDateLabel || getTodayLocalIso();
+            link.href = url;
+            link.download = `gunluk-satis-raporu-${safeDate}.xls`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('Excel raporu indirildi.');
         }
 
         function printDailySalesReportList() {
