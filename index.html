@@ -48,98 +48,98 @@
 
     <!-- ÜST MENÜ -->
     <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-xl">
-        <div class="max-w-[1700px] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+        <div class="max-w-[1780px] mx-auto px-3 sm:px-5 min-h-20 py-2 flex items-center justify-between gap-2.5">
             <!-- Logo & Durum -->
-            <div class="flex items-center gap-3 cursor-pointer" onclick="navigateHome()">
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20">
-                    <i class="fa-solid fa-coins text-white text-xl"></i>
+            <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="navigateHome()">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0">
+                    <i class="fa-solid fa-coins text-white text-lg"></i>
                 </div>
-                <div>
-                    <h1 class="text-xl font-bold tracking-tight text-white">STOK & SATIŞ <span class="text-amber-500">PRO</span></h1>
-                    <p id="sync-status" class="text-xs text-slate-400 flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-amber-400"></span> Giriş Bekleniyor
+                <div class="leading-tight">
+                    <h1 id="brand-header-title" class="text-base xl:text-lg font-bold tracking-tight text-white whitespace-nowrap">HASIRCILAR</h1>
+                    <p id="sync-status" class="text-[11px] text-slate-400 flex items-center gap-1.5 whitespace-nowrap">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span> Giriş Bekleniyor
                     </p>
                 </div>
             </div>
 
             <!-- ORTA KISIM -->
-            <div class="flex items-center gap-2.5 flex-wrap">
+            <div class="flex items-center gap-1.5 xl:gap-2 flex-wrap justify-center">
                 <!-- ROL ROZETİ -->
-                <span id="role-badge" class="hidden px-3.5 py-1.5 rounded-2xl border font-bold text-xs flex items-center gap-2"></span>
+                <span id="role-badge" class="hidden px-2.5 py-1.5 rounded-xl border font-bold text-[11px] flex items-center gap-1.5 whitespace-nowrap"></span>
 
                 <!-- SAC STOK BUTONU (Sadece Yetkili Rolde) -->
-                <button type="button" id="external-sac-stock-btn" onclick="openExternalModule('sac_stock')" class="hidden px-3.5 py-2 rounded-2xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/40 text-teal-300 font-bold text-xs flex items-center gap-2 transition shadow-inner">
+                <button type="button" id="external-sac-stock-btn" onclick="openExternalModule('sac_stock')" class="hidden px-2.5 py-1.5 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/40 text-teal-300 font-bold text-[11px] flex items-center gap-1.5 transition shadow-inner whitespace-nowrap">
                     <i class="fa-solid fa-qrcode text-teal-400"></i>
                     <span>SAC STOK</span>
                 </button>
 
                 <!-- YÜKLEME SEVKİYAT BUTONU (Sadece Yetkili ve Satış Rollerinde) -->
-                <button type="button" id="external-shipment-btn" onclick="openExternalModule('shipment')" class="hidden px-3.5 py-2 rounded-2xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/40 text-indigo-300 font-bold text-xs flex items-center gap-2 transition shadow-inner">
+                <button type="button" id="external-shipment-btn" onclick="openExternalModule('shipment')" class="hidden px-2.5 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/40 text-indigo-300 font-bold text-[11px] flex items-center gap-1.5 transition shadow-inner whitespace-nowrap">
                     <i class="fa-solid fa-truck-fast text-indigo-400"></i>
                     <span>YÜKLEME SEVKİYAT</span>
                 </button>
 
                 <!-- YENİ SİPARİŞ BUTONU (Sadece Yetkili ve Satış Rollerinde) -->
-                <button type="button" id="external-new-order-btn" onclick="openExternalModule('new_order')" class="hidden px-3.5 py-2 rounded-2xl bg-violet-500/15 hover:bg-violet-500/25 border border-violet-500/40 text-violet-300 font-bold text-xs flex items-center gap-2 transition shadow-inner">
+                <button type="button" id="external-new-order-btn" onclick="openExternalModule('new_order')" class="hidden px-2.5 py-1.5 rounded-xl bg-violet-500/15 hover:bg-violet-500/25 border border-violet-500/40 text-violet-300 font-bold text-[11px] flex items-center gap-1.5 transition shadow-inner whitespace-nowrap">
                     <i class="fa-solid fa-file-circle-plus text-violet-400"></i>
                     <span>YENİ SİPARİŞ</span>
                 </button>
 
                 <!-- YÖNETİCİ PANELİ BUTONU (Sadece Yetkili Rolde) -->
-                <button type="button" onclick="openAdminPanelModal()" id="admin-panel-btn" class="hidden px-4 py-2 rounded-2xl border font-bold text-xs flex items-center gap-2 transition shadow-inner bg-emerald-500/20 hover:bg-emerald-500/30 border-emerald-500/50 text-emerald-300">
+                <button type="button" onclick="openAdminPanelModal()" id="admin-panel-btn" class="hidden px-2.5 py-1.5 rounded-xl border font-bold text-[11px] flex items-center gap-1.5 transition shadow-inner bg-emerald-500/20 hover:bg-emerald-500/30 border-emerald-500/50 text-emerald-300 whitespace-nowrap">
                     <i class="fa-solid fa-user-shield text-emerald-400"></i>
                     <span>Yönetici Paneli</span>
                 </button>
 
                 <!-- İMALAT TÜKETİMİ BUTONU (Yetkili ve Satış Rollerinde) -->
-                <button type="button" id="mfg-btn" onclick="openManufacturingModal()" class="hidden px-4 py-2 bg-gradient-to-r from-sky-500/25 to-blue-600/25 hover:from-sky-500/35 border border-sky-500/40 rounded-2xl text-sky-300 font-bold text-xs flex items-center gap-2 transition shadow-inner">
+                <button type="button" id="mfg-btn" onclick="openManufacturingModal()" class="hidden px-2.5 py-1.5 bg-gradient-to-r from-sky-500/25 to-blue-600/25 hover:from-sky-500/35 border border-sky-500/40 rounded-xl text-sky-300 font-bold text-[11px] flex items-center gap-1.5 transition shadow-inner whitespace-nowrap">
                     <i class="fa-solid fa-industry text-sky-400"></i> İmalat Tüketimi
                 </button>
 
+                <!-- KURLAR & İŞLEMLER MENÜSÜ BUTONU (Sadece Yetkili Rolde) -->
+                <div id="header-rates-box" onclick="openRateModal()" class="hidden items-center gap-2.5 bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-amber-500/50 px-3 py-1.5 rounded-xl shadow-inner cursor-pointer transition group whitespace-nowrap">
+                    <div class="flex items-center gap-1.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider group-hover:text-amber-400 transition">
+                        <i class="fa-solid fa-chart-line text-amber-400"></i> Kurlar:
+                    </div>
+                    <div class="flex items-center gap-2 text-xs font-extrabold text-white">
+                        <span class="text-sky-400">$ <span id="display-usd" class="text-white">34.00</span> ₺</span>
+                        <span class="text-slate-600">|</span>
+                        <span class="text-emerald-400">€ <span id="display-eur" class="text-white">37.00</span> ₺</span>
+                    </div>
+                    <i class="fa-solid fa-gear text-[10px] text-slate-500 group-hover:text-amber-400 transition"></i>
+                </div>
+
                 <!-- ÇIKIŞ YAP BUTONU -->
-                <button type="button" id="logout-btn" onclick="logoutCurrentSession()" class="hidden px-4 py-2 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-bold text-xs flex items-center gap-2 transition shadow-inner">
+                <button type="button" id="logout-btn" onclick="logoutCurrentSession()" class="hidden px-2.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-bold text-[11px] flex items-center gap-1.5 transition shadow-inner whitespace-nowrap">
                     <i class="fa-solid fa-right-from-bracket text-rose-400"></i> Çıkış Yap
                 </button>
-
-                <!-- KURLAR & İŞLEMLER MENÜSÜ BUTONU (Sadece Yetkili Rolde) -->
-                <div id="header-rates-box" onclick="openRateModal()" class="hidden items-center gap-4 bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-amber-500/50 px-5 py-2.5 rounded-2xl shadow-inner cursor-pointer transition group">
-                    <div class="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-wider group-hover:text-amber-400 transition">
-                        <i class="fa-solid fa-chart-line text-amber-400"></i> Kurlar & İşlemler:
-                    </div>
-                    <div class="flex items-center gap-3 text-sm font-extrabold text-white">
-                        <span class="text-sky-400">$ USD: <span id="display-usd" class="text-white">34.00</span> ₺</span>
-                        <span class="text-slate-600">|</span>
-                        <span class="text-emerald-400">€ EUR: <span id="display-eur" class="text-white">37.00</span> ₺</span>
-                    </div>
-                    <i class="fa-solid fa-gear text-xs text-slate-500 group-hover:text-amber-400 transition"></i>
-                </div>
             </div>
 
             <!-- Sağ Butonlar -->
-            <div class="flex items-center gap-3">
-                <button type="button" id="mobile-rate-btn" onclick="openRateModal()" class="hidden px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 font-medium text-sm transition flex items-center gap-2 border border-slate-700">
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="mobile-rate-btn" onclick="openRateModal()" class="hidden px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 font-medium text-xs transition flex items-center gap-1.5 border border-slate-700 whitespace-nowrap">
                     <i class="fa-solid fa-gear"></i>
                     <span>Kurlar</span>
                 </button>
 
                 <!-- SİPARİŞ GEÇMİŞİ BUTONU (Sipariş Modu İçin) -->
-                <button type="button" id="order-mode-history-btn" onclick="openOrderModeHistoryModal()" class="hidden px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 font-medium text-sm transition flex items-center gap-2 border border-sky-500/40">
+                <button type="button" id="order-mode-history-btn" onclick="openOrderModeHistoryModal()" class="hidden px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 font-medium text-xs transition flex items-center gap-1.5 border border-sky-500/40 whitespace-nowrap">
                     <i class="fa-solid fa-clock-rotate-left text-sky-400"></i>
                     <span>Sipariş Geçmişi</span>
-                    <span id="order-mode-badge" class="bg-slate-900 text-sky-400 text-xs px-2 py-0.5 rounded-full font-bold">0</span>
+                    <span id="order-mode-badge" class="bg-slate-900 text-sky-400 text-[11px] px-1.5 py-0.5 rounded-full font-bold">0</span>
                 </button>
 
                 <!-- SATIŞ GEÇMİŞİ BUTONU (Yetkili ve Satış Modları İçin) -->
-                <button type="button" id="header-orders-btn" onclick="openOrdersModal()" class="hidden px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-sm transition flex items-center gap-2 border border-slate-700">
+                <button type="button" id="header-orders-btn" onclick="openOrdersModal()" class="hidden px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs transition flex items-center gap-1.5 border border-slate-700 whitespace-nowrap">
                     <i class="fa-solid fa-clock-rotate-left text-amber-400"></i>
                     <span class="hidden sm:inline">Satış Geçmişi</span>
-                    <span id="orders-badge" class="bg-slate-700 text-amber-400 text-xs px-2 py-0.5 rounded-full font-bold">0</span>
+                    <span id="orders-badge" class="bg-slate-700 text-amber-400 text-[11px] px-1.5 py-0.5 rounded-full font-bold">0</span>
                 </button>
 
-                <button type="button" id="header-cart-btn" onclick="openCartModal()" class="hidden relative px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 text-white font-semibold text-sm shadow-lg shadow-amber-500/25 transition flex items-center gap-2">
+                <button type="button" id="header-cart-btn" onclick="openCartModal()" class="hidden relative px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 text-white font-semibold text-xs shadow-lg shadow-amber-500/25 transition flex items-center gap-1.5 whitespace-nowrap">
                     <i class="fa-solid fa-cart-shopping"></i>
                     <span>Sepet</span>
-                    <span id="cart-badge" class="bg-slate-900 text-amber-400 text-xs px-2 py-0.5 rounded-full font-extrabold">0</span>
+                    <span id="cart-badge" class="bg-slate-900 text-amber-400 text-[11px] px-1.5 py-0.5 rounded-full font-extrabold">0</span>
                 </button>
             </div>
         </div>
@@ -1344,6 +1344,16 @@
             window.open(targetUrl, '_blank', 'noopener,noreferrer');
         }
 
+        function updateBrandHeaderUI() {
+            const titleEl = document.getElementById('brand-header-title');
+            if (!titleEl) return;
+            if (isOrderMode()) {
+                titleEl.innerText = 'HASIRCILAR BAYİ PLATFORMU';
+            } else {
+                titleEl.innerText = 'HASIRCILAR';
+            }
+        }
+
         function updateRoleBadgeUI() {
             const badge = document.getElementById('role-badge');
             if (!badge) return;
@@ -1353,13 +1363,13 @@
             }
             badge.classList.remove('hidden');
             if (currentUserRole === 'admin') {
-                badge.className = 'px-3.5 py-1.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center gap-2';
+                badge.className = 'px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-[11px] flex items-center gap-1.5 whitespace-nowrap';
                 badge.innerHTML = `<i class="fa-solid fa-crown text-emerald-400"></i> Yetkili Mod`;
             } else if (currentUserRole === 'sales') {
-                badge.className = 'px-3.5 py-1.5 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center gap-2';
+                badge.className = 'px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold text-[11px] flex items-center gap-1.5 whitespace-nowrap';
                 badge.innerHTML = `<i class="fa-solid fa-user-check text-amber-400"></i> Satış Modu`;
             } else {
-                badge.className = 'px-3.5 py-1.5 rounded-2xl bg-sky-500/15 border border-sky-500/40 text-sky-300 font-bold text-xs flex items-center gap-2';
+                badge.className = 'px-2.5 py-1.5 rounded-xl bg-sky-500/15 border border-sky-500/40 text-sky-300 font-bold text-[11px] flex items-center gap-1.5 whitespace-nowrap';
                 badge.innerHTML = `<i class="fa-solid fa-bag-shopping text-sky-400"></i> Sipariş Modu`;
             }
         }
@@ -1445,6 +1455,7 @@
                 }
             }
 
+            updateBrandHeaderUI();
             updateRoleBadgeUI();
         }
 
@@ -1802,7 +1813,7 @@
                 <div style="font-family: Arial, sans-serif; max-width: 950px; margin: 0 auto; color: black; background: white; padding: 20px;">
                     <div style="display: flex; justify-content: space-between; border-bottom: 2px solid #333; padding-bottom: 12px; margin-bottom: 18px;">
                         <div>
-                            <h2 style="margin: 0; font-size: 22px; color: #111;">STOK & SATIŞ PRO</h2>
+                            <h2 style="margin: 0; font-size: 22px; color: #111;">HASIRCILAR</h2>
                             <p style="margin: 4px 0 0 0; font-size: 14px; color: #555;">GÜNLÜK SATIŞ LİSTE RAPORU</p>
                         </div>
                         <div style="text-align: right; font-size: 13px;">
@@ -2998,7 +3009,7 @@
                 <div style="font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; color: black; background: white; padding: 20px;">
                     <div style="display: flex; justify-content: space-between; border-bottom: 2px solid #333; padding-bottom: 15px; margin-bottom: 20px;">
                         <div>
-                            <h2 style="margin: 0; font-size: 22px; color: #111;">STOK & SATIŞ PRO</h2>
+                            <h2 style="margin: 0; font-size: 22px; color: #111;">HASIRCILAR</h2>
                             <p style="margin: 5px 0 0 0; font-size: 14px; color: #555;">GENEL STOK RAPORU VE LİSTESİ (%20 KDV DAHİL)</p>
                         </div>
                         <div style="text-align: right; font-size: 13px;">
@@ -3023,7 +3034,7 @@
 
                     <div style="display: flex; justify-content: space-between; align-items: center; border-top: 2px solid #333; padding-top: 15px; font-size: 15px;">
                         <div><b>Genel Toplam Stok Miktarı:</b> <span style="color: #047857; font-weight: bold;">${globalTotalStock} Adet</span></div>
-                        <div><b>Rapor Oluşturan:</b> Hasırcılar Otomasyon</div>
+                        <div><b>Rapor Oluşturan:</b> Hasırcılar</div>
                     </div>
                 </div>
             `;
@@ -3779,7 +3790,7 @@
                 <div style="font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; color: black; background: white; padding: 20px;">
                     <div style="display: flex; justify-content: space-between; border-bottom: 2px solid #333; padding-bottom: 15px; margin-bottom: 20px;">
                         <div>
-                            <h2 style="margin: 0; font-size: 22px; color: #111;">STOK & SATIŞ PRO</h2>
+                            <h2 style="margin: 0; font-size: 22px; color: #111;">HASIRCILAR</h2>
                             <p style="margin: 5px 0 0 0; font-size: 14px; color: #555;">${titleText}</p>
                         </div>
                         <div style="text-align: right; font-size: 13px;">
