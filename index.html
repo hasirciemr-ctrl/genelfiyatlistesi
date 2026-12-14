@@ -1074,7 +1074,7 @@
         </div>
     </div>
 
-    <!-- MODAL: SATIŞ GEÇMİŞİ (YETKİLİ & SATIŞ MODU + OGİTEK BUTONU) -->
+    <!-- MODAL: SATIŞ GEÇMİŞİ (YETKİLİ & SATIŞ MODU + OGİTEK + İPTAL EDİLDİ SEKMESİ) -->
     <div id="orders-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl">
             <div class="p-6 border-b border-slate-800 flex flex-wrap justify-between items-center gap-3">
@@ -1110,7 +1110,7 @@
                         <div class="flex items-center gap-2">
                             <select id="order-view-tab" onchange="renderOrdersList()" class="px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-amber-400 font-bold focus:outline-none">
                                 <option value="active">Aktif Satışlar</option>
-                                <option value="deleted">Silinenler (Çöp Kutusu)</option>
+                                <option value="cancelled">İptal Edildi</option>
                             </select>
                             <button type="button" id="btn-orders-report" onclick="openDailySalesReportModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow transition flex items-center gap-1.5">
                                 <i class="fa-solid fa-file-lines"></i> Raporla
@@ -1610,7 +1610,8 @@
             const reportDate = selectedDate || getTodayLocalIso();
             currentDailyReportDateLabel = reportDate;
 
-            const rawList = viewTab === 'deleted' ? (appData.deletedOrders || []) : (appData.orders || []);
+            // İptal Edildi sekmesi ve Ogitek kayıtları günlük satış raporuna karışmaz
+            const rawList = viewTab === 'cancelled' ? [] : (appData.orders || []);
             const targetList = rawList.filter(order => !isOgitekOrder(order));
 
             const matchingOrders = targetList.filter(order => {
@@ -1638,9 +1639,8 @@
 
             currentDailyReportRows = rows;
 
-            const statusLabel = viewTab === 'deleted' ? 'Silinenler' : 'Aktif Satışlar';
             const dayNote = selectedDate ? 'Seçili Gün' : 'Bugün';
-            document.getElementById('report-date-subtitle').innerText = `Tarih: ${reportDate} (${dayNote} • ${statusLabel} • Satış & Yetkili)${selectedSeller ? ` • Satıcı: ${selectedSeller}` : ''}`;
+            document.getElementById('report-date-subtitle').innerText = `Tarih: ${reportDate} (${dayNote} • Aktif Satışlar • Satış & Yetkili)${selectedSeller ? ` • Satıcı: ${selectedSeller}` : ''}`;
 
             const tbody = document.getElementById('daily-report-tbody');
             const emptyMsg = document.getElementById('empty-daily-report-msg');
@@ -1692,9 +1692,7 @@
 
         function updateReportOrderPayment(orderId, newPayment) {
             if (!canAccessOrdersHistory()) return;
-            const viewTab = document.getElementById('order-view-tab').value;
-            const targetList = viewTab === 'deleted' ? (appData.deletedOrders || []) : (appData.orders || []);
-            const order = targetList.find(o => o.id === orderId);
+            const order = (appData.orders || []).find(o => o.id === orderId);
             if (order) {
                 order.payment = newPayment;
                 saveData();
@@ -3693,7 +3691,8 @@
                 if (prod) prod.stock = Math.max(0, prod.stock - item.qty);
             });
 
-            const finalizedItems = cart.map(i => ({
+            const finalizedItems = cart.map((i, idx) => ({
+                itemId: 'itm_' + Date.now() + '_' + idx,
                 productId: i.productId,
                 name: i.name,
                 price: i.price,
@@ -3763,10 +3762,10 @@
             let itemsHTML = '';
             let grandTotalTL = 0;
 
-            order.items.forEach((i, idx) => {
+            (order.items || []).forEach((i, idx) => {
                 const lineTotal = i.totalTL || 0;
                 grandTotalTL += lineTotal;
-                const unitWithKDV = (i.totalTL / i.qty);
+                const unitWithKDV = i.qty > 0 ? (i.totalTL / i.qty) : 0;
                 itemsHTML += `
                     <tr style="border-bottom: 1px solid #ddd;">
                         <td style="padding: 10px; text-align: center;">${idx + 1}</td>
@@ -3938,6 +3937,7 @@
             const btn = document.getElementById('btn-toggle-ogitek');
             const titleEl = document.getElementById('orders-modal-title');
             const reportBtn = document.getElementById('btn-orders-report');
+            const viewTab = document.getElementById('order-view-tab');
             if (!btn) return;
 
             if (isOgitekViewActive) {
@@ -3948,7 +3948,11 @@
             } else {
                 btn.className = 'px-3.5 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-xs font-bold transition flex items-center gap-1.5';
                 btn.innerHTML = `<i class="fa-solid fa-layer-group text-sky-400"></i> <span>Ogitek</span>`;
-                if (titleEl) titleEl.innerText = 'Tamamlanan Satışlar Geçmişi';
+                if (titleEl) {
+                    titleEl.innerText = viewTab && viewTab.value === 'cancelled'
+                        ? 'İptal Edilen Ürünler & Kayıtlar'
+                        : 'Tamamlanan Satışlar Geçmişi';
+                }
                 if (reportBtn) reportBtn.classList.remove('hidden');
             }
         }
@@ -3993,6 +3997,68 @@
             }
         }
 
+        function restoreStockForItem(item) {
+            if (!item || !item.productId) return;
+            const prod = (appData.products || []).find(p => p.id === item.productId);
+            if (prod) {
+                prod.stock += (parseInt(item.qty) || 0);
+            }
+        }
+
+        function archiveCancelledRecord(entry) {
+            if (!appData.deletedOrders) appData.deletedOrders = [];
+            appData.deletedOrders.unshift({
+                ...entry,
+                status: 'cancelled',
+                cancelledAt: new Date().toLocaleString('tr-TR'),
+                cancelledRawDate: getTodayLocalIso()
+            });
+        }
+
+        function cancelSingleOrderItem(orderId, itemIndex) {
+            if (!canManageCatalog()) return;
+            const order = (appData.orders || []).find(o => o.id === orderId);
+            if (!order || !Array.isArray(order.items)) return;
+
+            const targetItem = order.items[itemIndex];
+            if (!targetItem) return;
+
+            if (!confirm(`"${targetItem.name}" (${targetItem.qty} Adet) ürününü iptal edip "İptal Edildi" sekmesine taşımak istiyor musunuz?`)) {
+                return;
+            }
+
+            restoreStockForItem(targetItem);
+            order.items.splice(itemIndex, 1);
+
+            const now = new Date();
+            archiveCancelledRecord({
+                id: `${order.id}-IPT-${Math.floor(100 + Math.random() * 900)}`,
+                originalOrderId: order.id,
+                rawDate: getTodayLocalIso(),
+                date: now.toLocaleString('tr-TR'),
+                customer: order.customer || 'BELİRTİLMEDİ',
+                seller: order.seller || 'BELİRTİLMEMİŞ',
+                delivery: order.delivery || '-',
+                payment: order.payment || '-',
+                isSpecialPrice: !!order.isSpecialPrice,
+                channel: order.channel || (isOgitekOrder(order) ? 'order_mode' : 'sales_mode'),
+                sourceRole: order.sourceRole || (isOgitekOrder(order) ? 'order' : 'sales'),
+                hideLogistics: !!order.hideLogistics,
+                items: [{
+                    ...targetItem,
+                    itemId: targetItem.itemId || ('itm_' + Date.now())
+                }]
+            });
+
+            if (order.items.length === 0) {
+                appData.orders = (appData.orders || []).filter(o => o.id !== orderId);
+            }
+
+            saveData();
+            renderOrdersList();
+            showToast(`"${targetItem.name}" iptal edilerek İptal Edildi sekmesine alındı.`);
+        }
+
         function renderOrdersList() {
             if (!canAccessOrdersHistory()) return;
             const container = document.getElementById('orders-list-container');
@@ -4003,9 +4069,15 @@
             const searchCustomer = document.getElementById('filter-customer').value.toLowerCase();
             const viewTab = document.getElementById('order-view-tab').value;
 
-            const rawList = viewTab === 'deleted' ? (appData.deletedOrders || []) : (appData.orders || []);
+            syncOgitekButtonUI();
+
+            const rawList = viewTab === 'cancelled' ? (appData.deletedOrders || []) : (appData.orders || []);
 
             const targetList = rawList.filter(order => {
+                if (viewTab === 'cancelled') {
+                    if (!isOgitekViewActive) return true;
+                    return canManageCatalog() && isOgitekOrder(order);
+                }
                 if (isOgitekViewActive) {
                     return canManageCatalog() && isOgitekOrder(order);
                 }
@@ -4014,25 +4086,41 @@
 
             const filteredOrders = targetList.filter(order => {
                 const matchesSeller = !selectedSeller || order.seller === selectedSeller;
-                const matchesDate = !selectedDate || (order.rawDate && order.rawDate === selectedDate) || (order.date && order.date.includes(selectedDate));
+                const orderIso = getOrderIsoDate(order);
+                const cancelledIso = order.cancelledRawDate || '';
+                const matchesDate = !selectedDate ||
+                    orderIso === selectedDate ||
+                    cancelledIso === selectedDate ||
+                    (order.date && order.date.includes(selectedDate));
                 const matchesCustomer = !searchCustomer || (order.customer || '').toLowerCase().includes(searchCustomer);
                 return matchesSeller && matchesDate && matchesCustomer;
             });
 
             if (filteredOrders.length === 0) {
-                container.innerHTML = `<div class="text-center py-12 text-slate-500">${viewTab === 'deleted' ? 'Çöp kutusunda silinen kayıt bulunmuyor.' : 'Filtreye uygun kayıt bulunamadı.'}</div>`;
+                container.innerHTML = `<div class="text-center py-12 text-slate-500">${viewTab === 'cancelled' ? 'İptal Edildi sekmesinde kayıt bulunmuyor.' : 'Filtreye uygun kayıt bulunamadı.'}</div>`;
                 return;
             }
 
             filteredOrders.forEach(order => {
-                const itemsHTML = (order.items || []).map((i) => 
-                    `<li class="flex justify-between items-center text-xs text-slate-300 py-1.5 border-b border-slate-800 last:border-0">
-                        <span>${i.qty}x ${i.name} (${(i.totalTL / i.qty).toLocaleString('tr-TR', {maximumFractionDigits: 2})} ₺ KDV Dahil)</span>
-                        <div class="flex items-center gap-3">
-                            <span class="font-semibold text-amber-400">${(i.totalTL || 0).toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</span>
-                        </div>
-                    </li>`
-                ).join('');
+                const itemsHTML = (order.items || []).map((i, itemIdx) => {
+                    const unitPriceText = i.qty > 0
+                        ? ` (${(i.totalTL / i.qty).toLocaleString('tr-TR', {maximumFractionDigits: 2})} ₺ KDV Dahil)`
+                        : '';
+
+                    const cancelItemBtnHTML = (viewTab === 'active' && canManageCatalog())
+                        ? `<button type="button" onclick="cancelSingleOrderItem('${order.id}', ${itemIdx})" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-[11px] font-bold transition">İptal Edildi</button>`
+                        : '';
+
+                    return `
+                        <li class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300 py-1.5 border-b border-slate-800 last:border-0">
+                            <span>${i.qty}x ${i.name}${unitPriceText}</span>
+                            <div class="flex items-center gap-3">
+                                <span class="font-semibold text-amber-400">${(i.totalTL || 0).toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</span>
+                                ${cancelItemBtnHTML}
+                            </div>
+                        </li>
+                    `;
+                }).join('');
 
                 const orderTotalTL = (order.items || []).reduce((sum, i) => sum + (i.totalTL || 0), 0);
 
@@ -4041,18 +4129,19 @@
                 
                 let actionButtonsHTML = '';
                 if (viewTab === 'active') {
-                    const deleteBtnHTML = canManageCatalog()
-                        ? `<button type="button" onclick="deleteOrder('${order.id}')" title="Kaydı Sil ve Çöp Kutusuna Gönder" class="p-2.5 bg-slate-700 hover:bg-rose-500/20 text-rose-400 rounded-xl transition"><i class="fa-solid fa-trash text-sm"></i></button>`
+                    const cancelOrderBtnHTML = canManageCatalog()
+                        ? `<button type="button" onclick="deleteOrder('${order.id}')" title="İptal Edildi Sekmesine Taşı ve Stokları İade Et" class="px-2.5 py-2 bg-slate-700 hover:bg-rose-500/20 text-rose-400 rounded-xl text-xs font-bold transition flex items-center gap-1"><i class="fa-solid fa-ban"></i> <span>İptal Edildi</span></button>`
                         : '';
                     actionButtonsHTML = `
                         <button type="button" onclick="openHistoryPrintModal('${order.id}')" title="Yazdır" class="px-3 py-2 bg-slate-700 hover:bg-amber-500 hover:text-slate-950 text-amber-400 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
                             <i class="fa-solid fa-print"></i> Yazdır
                         </button>
-                        ${deleteBtnHTML}
+                        ${cancelOrderBtnHTML}
                     `;
                 } else {
+                    const sourceBadge = isOgitekOrder(order) ? ' • Ogitek' : '';
                     actionButtonsHTML = `
-                        <span class="px-3 py-1.5 bg-rose-500/20 text-rose-400 rounded-xl text-xs font-bold">Silindi</span>
+                        <span class="px-3 py-1.5 bg-rose-500/20 border border-rose-500/40 text-rose-300 rounded-xl text-xs font-bold">İptal Edildi${sourceBadge}</span>
                     `;
                 }
 
@@ -4071,7 +4160,7 @@
                             <div>
                                 <div class="flex flex-wrap items-center gap-2">
                                     <span class="text-xs font-bold text-amber-400">${order.id}</span>
-                                    <span class="text-xs text-slate-400">(${order.date})</span>
+                                    <span class="text-xs text-slate-400">(${order.cancelledAt || order.date})</span>
                                 </div>
                                 <h4 class="font-bold text-white text-base mt-0.5">${order.customer || 'BELİRTİLMEDİ'}</h4>
                             </div>
@@ -4101,26 +4190,22 @@
 
         function deleteOrder(orderId) {
             if (!canManageCatalog()) return;
-            if (!confirm('Bu kaydı silmek ve iade ederek stoklara geri eklemek istediğinize emin misiniz?')) return;
+            if (!confirm('Bu kaydı "İptal Edildi" sekmesine taşımak ve stokları geri eklemek istediğinize emin misiniz?')) return;
             const orderIndex = (appData.orders || []).findIndex(o => o.id === orderId);
             if (orderIndex === -1) return;
 
             const order = appData.orders[orderIndex];
 
             if (order.items) {
-                order.items.forEach(item => {
-                    const prod = appData.products.find(p => p.id === item.productId);
-                    if (prod) prod.stock += item.qty;
-                });
+                order.items.forEach(item => restoreStockForItem(item));
             }
 
             appData.orders.splice(orderIndex, 1);
-            if(!appData.deletedOrders) appData.deletedOrders = [];
-            appData.deletedOrders.unshift(order);
+            archiveCancelledRecord(order);
 
             saveData();
             renderOrdersList();
-            showToast('Kayıt silindi ve stoklar iade edildi.');
+            showToast('Kayıt İptal Edildi sekmesine alındı ve stoklar iade edildi.');
         }
 
         function closeModal(modalId) {
