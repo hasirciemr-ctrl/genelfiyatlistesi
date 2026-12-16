@@ -1245,7 +1245,7 @@
     </div>
 
     <input type="file" id="hidden-cat-image-input" accept="image/*" class="hidden" onchange="handleCategoryImageChange(event)">
-<!-- UYGULAMA MANTIĞI -->
+    <!-- UYGULAMA MANTIĞI -->
     <script>
         const firebaseConfig = {
             apiKey: "AIzaSyCgTLVv4K6DTjfNDudDDXkfA-bS7gxR4Ik",
@@ -1269,6 +1269,9 @@
             shipment: 'https://hasirci52-crypto.github.io/TAKIP-/',
             new_order: 'https://hasirciemr-ctrl.github.io/sipari-/'
         };
+
+        const OFFLINE_QUEUE_KEY = 'hasircilar_offline_sync_queue_v1';
+        const OFFLINE_CACHE_KEY = 'hasircilar_offline_data_cache_v1';
 
         firebase.initializeApp(firebaseConfig);
         const auth = firebase.auth();
@@ -1307,6 +1310,8 @@
             rates: { usd: 34.00, eur: 37.00 }
         };
 
+        let offlineQueue = [];
+        let isFlushingOfflineQueue = false;
         let cart = [];
         let currentCategoryId = null;
         let uploadingCategoryId = null;
@@ -1322,6 +1327,256 @@
         let currentUserRole = null; // 'admin' | 'sales' | 'order' | null
         let isDbListenerAttached = false;
         let isOgitekViewActive = false;
+
+        function loadOfflineQueueFromStorage() {
+            try {
+                const raw = localStorage.getItem(OFFLINE_QUEUE_KEY);
+                offlineQueue = raw ? JSON.parse(raw) : [];
+                if (!Array.isArray(offlineQueue)) offlineQueue = [];
+            } catch (_) {
+                offlineQueue = [];
+            }
+        }
+
+        function persistOfflineQueueToStorage() {
+            try {
+                localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(offlineQueue));
+            } catch (_) {}
+        }
+
+        function saveOfflineCacheSnapshot() {
+            try {
+                localStorage.setItem(OFFLINE_CACHE_KEY, JSON.stringify(appData));
+            } catch (_) {}
+        }
+
+        function loadOfflineCacheSnapshot() {
+            try {
+                const raw = localStorage.getItem(OFFLINE_CACHE_KEY);
+                if (!raw) return false;
+                const parsed = JSON.parse(raw);
+                if (parsed && parsed.categories) {
+                    appData = parsed;
+                    if (!appData.sellers) appData.sellers = defaultSellers;
+                    if (!appData.orders) appData.orders = [];
+                    if (!appData.deletedOrders) appData.deletedOrders = [];
+                    if (!appData.products) appData.products = [];
+                    if (!appData.rates) appData.rates = { usd: 34.00, eur: 37.00 };
+                    return true;
+                }
+            } catch (_) {}
+            return false;
+        }
+
+        function updateSyncStatusUI() {
+            const statusEl = document.getElementById('sync-status');
+            if (!statusEl) return;
+
+            if (!isAuthenticatedUser()) {
+                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span> Giriş Bekleniyor`;
+                return;
+            }
+
+            const pendingCount = offlineQueue.length;
+            const online = navigator.onLine;
+
+            if (pendingCount > 0 && !online) {
+                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span> Çevrimdışı (${pendingCount} Bekleyen)`;
+            } else if (pendingCount > 0 && online) {
+                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse shrink-0"></span> Aktarılıyor (${pendingCount})`;
+            } else if (!online) {
+                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span> Çevrimdışı Mod`;
+            } else {
+                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span> Bulut Senkronize Aktif`;
+            }
+        }
+
+        function enqueueOfflineOperation(op) {
+            offlineQueue.push({
+                ...op,
+                queuedAt: Date.now()
+            });
+            persistOfflineQueueToStorage();
+            saveOfflineCacheSnapshot();
+            updateSyncStatusUI();
+        }
+
+        function applyOperationToState(op) {
+            if (!op || !op.type) return;
+            if (!appData.orders) appData.orders = [];
+            if (!appData.deletedOrders) appData.deletedOrders = [];
+            if (!appData.products) appData.products = [];
+
+            if (op.type === 'CREATE_ORDER' && op.order) {
+                const exists = appData.orders.some(o => o.id === op.order.id);
+                if (!exists) {
+                    appData.orders.unshift(op.order);
+                }
+                (op.order.items || []).forEach(item => {
+                    const prod = appData.products.find(p => p.id === item.productId);
+                    if (prod) {
+                        prod.stock = Math.max(0, (parseInt(prod.stock) || 0) - (parseInt(item.qty) || 0));
+                    }
+                });
+            } else if (op.type === 'CANCEL_ITEM') {
+                const order = appData.orders.find(o => o.id === op.orderId);
+                if (order && Array.isArray(order.items)) {
+                    const idx = order.items.findIndex(i =>
+                        (op.itemId && i.itemId === op.itemId) || i.name === op.itemName
+                    );
+                    if (idx !== -1) {
+                        const removed = order.items.splice(idx, 1)[0];
+                        restoreStockForItem(removed);
+                        if (order.items.length === 0) {
+                            appData.orders = appData.orders.filter(o => o.id !== op.orderId);
+                        }
+                    }
+                }
+                if (op.cancelledRecord) {
+                    const alreadyArchived = appData.deletedOrders.some(d => d.id === op.cancelledRecord.id);
+                    if (!alreadyArchived) {
+                        appData.deletedOrders.unshift(op.cancelledRecord);
+                    }
+                }
+            } else if (op.type === 'CANCEL_ORDER') {
+                const idx = appData.orders.findIndex(o => o.id === op.orderId);
+                if (idx !== -1) {
+                    const ord = appData.orders[idx];
+                    (ord.items || []).forEach(item => restoreStockForItem(item));
+                    appData.orders.splice(idx, 1);
+                }
+                if (op.cancelledRecord) {
+                    const alreadyArchived = appData.deletedOrders.some(d => d.id === op.cancelledRecord.id);
+                    if (!alreadyArchived) {
+                        appData.deletedOrders.unshift(op.cancelledRecord);
+                    }
+                }
+            } else if (op.type === 'FULL_SNAPSHOT' && op.snapshot) {
+                appData = op.snapshot;
+            }
+        }
+
+        function writeSnapshotToFirebaseWithTimeout(snapshotObj, timeoutMs = 4500) {
+            return new Promise((resolve, reject) => {
+                let settled = false;
+                const timer = setTimeout(() => {
+                    if (!settled) {
+                        settled = true;
+                        reject(new Error('Firebase yazma zaman aşımı'));
+                    }
+                }, timeoutMs);
+
+                dbRef.set(snapshotObj).then(() => {
+                    if (!settled) {
+                        settled = true;
+                        clearTimeout(timer);
+                        resolve();
+                    }
+                }).catch((err) => {
+                    if (!settled) {
+                        settled = true;
+                        clearTimeout(timer);
+                        reject(err);
+                    }
+                });
+            });
+        }
+
+        async function flushOfflineQueue() {
+            if (!isAuthenticatedUser() || !navigator.onLine || isFlushingOfflineQueue) return;
+            if (!offlineQueue || offlineQueue.length === 0) {
+                updateSyncStatusUI();
+                return;
+            }
+
+            isFlushingOfflineQueue = true;
+            updateSyncStatusUI();
+
+            try {
+                const snap = await dbRef.once('value');
+                const remoteData = snap.val();
+                let baseData = (remoteData && remoteData.categories)
+                    ? remoteData
+                    : JSON.parse(JSON.stringify(appData));
+
+                if (!baseData.sellers) baseData.sellers = defaultSellers;
+                if (!baseData.orders) baseData.orders = [];
+                if (!baseData.deletedOrders) baseData.deletedOrders = [];
+                if (!baseData.products) baseData.products = [];
+                if (!baseData.rates) baseData.rates = { usd: 34.00, eur: 37.00 };
+
+                const prevAppData = appData;
+                appData = baseData;
+
+                const remaining = [];
+                for (let i = 0; i < offlineQueue.length; i++) {
+                    const op = offlineQueue[i];
+                    try {
+                        applyOperationToState(op);
+                        await writeSnapshotToFirebaseWithTimeout(appData);
+                    } catch (_) {
+                        remaining.push(offlineQueue[i]);
+                        break;
+                    }
+                }
+
+                if (remaining.length > 0) {
+                    const failedIdx = offlineQueue.findIndex(item => item === remaining[0]);
+                    if (failedIdx !== -1) {
+                        remaining.push(...offlineQueue.slice(failedIdx + 1));
+                    }
+                    offlineQueue = remaining;
+                    appData = prevAppData;
+                } else {
+                    offlineQueue = [];
+                }
+
+                persistOfflineQueueToStorage();
+                saveOfflineCacheSnapshot();
+                refreshActiveViews();
+                updateBadges();
+                updateSyncStatusUI();
+
+                if (offlineQueue.length === 0) {
+                    showToast('İnternet bağlantısı geldi; bekleyen kayıtlar buluta aktarıldı.');
+                }
+            } catch (_) {
+                updateSyncStatusUI();
+            } finally {
+                isFlushingOfflineQueue = false;
+                updateSyncStatusUI();
+            }
+        }
+
+        function refreshActiveViews() {
+            document.getElementById('display-usd').innerText = (appData.rates.usd || 0).toFixed(2);
+            document.getElementById('display-eur').innerText = (appData.rates.eur || 0).toFixed(2);
+            if (currentCategoryId) {
+                renderCategoryDetail(currentCategoryId);
+            } else {
+                renderHomeCategories();
+                renderHomeGlobalSearch();
+            }
+        }
+
+        loadOfflineQueueFromStorage();
+        loadOfflineCacheSnapshot();
+
+        window.addEventListener('online', () => {
+            updateSyncStatusUI();
+            flushOfflineQueue();
+        });
+
+        window.addEventListener('offline', () => {
+            updateSyncStatusUI();
+            showToast('İnternet bağlantısı koptu; işlemler cihazda tutuluyor.', 'error');
+        });
+
+        setInterval(() => {
+            if (isAuthenticatedUser() && navigator.onLine && offlineQueue.length > 0) {
+                flushOfflineQueue();
+            }
+        }, 5000);
 
         function canManageCatalog() {
             return currentUserRole === 'admin';
@@ -1488,6 +1743,7 @@
 
             updateBrandHeaderUI();
             updateRoleBadgeUI();
+            updateSyncStatusUI();
         }
 
         function verifyFirebaseLogin(e) {
@@ -1522,16 +1778,14 @@
         }
 
         auth.onAuthStateChanged((user) => {
-            const statusEl = document.getElementById('sync-status');
-
             if (user && ROLE_BY_UID[user.uid]) {
                 currentUserRole = ROLE_BY_UID[user.uid];
                 document.getElementById('firebase-login-modal').classList.add('hidden');
-                if (statusEl) {
-                    statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Bulut Senkronize Aktif`;
-                }
                 applyRoleRestrictions();
                 attachRealtimeDatabaseListener();
+                if (navigator.onLine && offlineQueue.length > 0) {
+                    flushOfflineQueue();
+                }
             } else {
                 if (user) {
                     auth.signOut();
@@ -1541,20 +1795,13 @@
                 isOgitekViewActive = false;
                 document.getElementById('login-password-input').value = '';
                 document.getElementById('firebase-login-modal').classList.remove('hidden');
-                if (statusEl) {
-                    statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> Giriş Bekleniyor`;
-                }
                 applyRoleRestrictions();
             }
         });
 
         function attachRealtimeDatabaseListener() {
             if (isDbListenerAttached) {
-                if (currentCategoryId) renderCategoryDetail(currentCategoryId);
-                else {
-                    renderHomeCategories();
-                    renderHomeGlobalSearch();
-                }
+                refreshActiveViews();
                 updateBadges();
                 return;
             }
@@ -1562,47 +1809,65 @@
 
             dbRef.on('value', (snapshot) => {
                 if (!isAuthenticatedUser()) return;
+                if (isFlushingOfflineQueue) return;
+
                 const data = snapshot.val();
 
                 if (data && data.categories) {
-                    appData = data;
-                    if (!appData.sellers) appData.sellers = defaultSellers;
-                    if (!appData.orders) appData.orders = [];
-                    if (!appData.deletedOrders) appData.deletedOrders = [];
-                    if (!appData.products) appData.products = [];
-                    if (!appData.rates) appData.rates = { usd: 34.00, eur: 37.00 };
-
-                    appData.categories.forEach(c => {
+                    const incoming = data;
+                    if (!incoming.sellers) incoming.sellers = defaultSellers;
+                    if (!incoming.orders) incoming.orders = [];
+                    if (!incoming.deletedOrders) incoming.deletedOrders = [];
+                    if (!incoming.products) incoming.products = [];
+                    if (!incoming.rates) incoming.rates = { usd: 34.00, eur: 37.00 };
+                    incoming.categories.forEach(c => {
                         if (c.parentId === undefined) c.parentId = null;
                     });
-                } else if (canManageCatalog()) {
-                    dbRef.set(appData);
-                }
 
-                document.getElementById('display-usd').innerText = (appData.rates.usd || 0).toFixed(2);
-                document.getElementById('display-eur').innerText = (appData.rates.eur || 0).toFixed(2);
+                    if (offlineQueue.length > 0) {
+                        const prev = appData;
+                        appData = incoming;
+                        offlineQueue.forEach(op => applyOperationToState(op));
+                        if (!appData.orders && prev.orders) appData.orders = prev.orders;
+                    } else {
+                        appData = incoming;
+                    }
+                    saveOfflineCacheSnapshot();
+                } else if (canManageCatalog() && navigator.onLine) {
+                    dbRef.set(appData).catch(() => {});
+                }
 
                 applyRoleRestrictions();
-
-                if (currentCategoryId) {
-                    renderCategoryDetail(currentCategoryId);
-                } else {
-                    renderHomeCategories();
-                    renderHomeGlobalSearch();
-                }
+                refreshActiveViews();
                 updateBadges();
-            }, (error) => {
-                console.error("Firebase hatası:", error);
+            }, () => {
+                updateSyncStatusUI();
             });
         }
 
-        function saveData() {
+        function saveData(offlineOp = null) {
             if (!isAuthenticatedUser()) return;
-            dbRef.set(appData).then(() => {
-                updateBadges();
-            }).catch((err) => {
-                console.error(err);
-                showToast('Buluta kayıt hatası!', 'error');
+            saveOfflineCacheSnapshot();
+            updateBadges();
+            updateSyncStatusUI();
+
+            if (!navigator.onLine) {
+                if (offlineOp) {
+                    enqueueOfflineOperation(offlineOp);
+                } else {
+                    enqueueOfflineOperation({ type: 'FULL_SNAPSHOT', snapshot: JSON.parse(JSON.stringify(appData)) });
+                }
+                return;
+            }
+
+            writeSnapshotToFirebaseWithTimeout(appData).then(() => {
+                updateSyncStatusUI();
+            }).catch(() => {
+                if (offlineOp) {
+                    enqueueOfflineOperation(offlineOp);
+                } else {
+                    enqueueOfflineOperation({ type: 'FULL_SNAPSHOT', snapshot: JSON.parse(JSON.stringify(appData)) });
+                }
             });
         }
 
@@ -2497,7 +2762,7 @@
             if(!appData.orders) appData.orders = [];
             appData.orders.unshift(newOrder);
 
-            saveData();
+            saveData({ type: 'CREATE_ORDER', order: JSON.parse(JSON.stringify(newOrder)) });
             closeModal('manufacturing-modal');
             showToast(`İmalat tüketimi işlendi: ${qty} adet "${prod.name}" stoktan düşüldü.`);
         }
@@ -3846,7 +4111,7 @@
             lastCreatedOrder = newOrder;
 
             cart = [];
-            saveData();
+            saveData({ type: 'CREATE_ORDER', order: JSON.parse(JSON.stringify(newOrder)) });
 
             document.getElementById('order-customer').value = '';
             document.getElementById('order-seller-manual').value = '';
@@ -3855,7 +4120,7 @@
             pendingOrderData = null;
 
             document.getElementById('print-options-modal').classList.remove('hidden');
-            showToast('Sipariş başarıyla tamamlandı!');
+            showToast(navigator.onLine ? 'Sipariş başarıyla tamamlandı!' : 'İnternet yok; sipariş cihazda tutuldu, bağlantı gelince buluta yazılacak.');
         }
 
         function printOrderReceiptFromVariable(type) {
@@ -3979,12 +4244,14 @@
 
         function archiveCancelledRecord(entry) {
             if (!appData.deletedOrders) appData.deletedOrders = [];
-            appData.deletedOrders.unshift({
+            const record = {
                 ...entry,
                 status: 'cancelled',
                 cancelledAt: new Date().toLocaleString('tr-TR'),
                 cancelledRawDate: getTodayLocalIso()
-            });
+            };
+            appData.deletedOrders.unshift(record);
+            return record;
         }
 
         function cancelSingleOrderItem(orderId, itemIndex) {
@@ -4003,7 +4270,7 @@
             order.items.splice(itemIndex, 1);
 
             const now = new Date();
-            archiveCancelledRecord({
+            const cancelledRecord = archiveCancelledRecord({
                 id: `${order.id}-IPT-${Math.floor(100 + Math.random() * 900)}`,
                 originalOrderId: order.id,
                 rawDate: getTodayLocalIso(),
@@ -4026,10 +4293,16 @@
                 appData.orders = (appData.orders || []).filter(o => o.id !== orderId);
             }
 
-            saveData();
+            saveData({
+                type: 'CANCEL_ITEM',
+                orderId,
+                itemId: targetItem.itemId,
+                itemName: targetItem.name,
+                cancelledRecord: JSON.parse(JSON.stringify(cancelledRecord))
+            });
             if (isOrderMode()) renderOrderModeHistoryList();
             else renderOrdersList();
-            showToast(`"${targetItem.name}" iptal edilerek İptal Edildi sekmesine alındı.`);
+            showToast(navigator.onLine ? `"${targetItem.name}" iptal edilerek İptal Edildi sekmesine alındı.` : 'İnternet yok; iptal cihazda tutuldu, bağlantı gelince buluta yazılacak.');
         }
 
         function openOrderModeHistoryModal() {
@@ -4351,12 +4624,16 @@
             }
 
             appData.orders.splice(orderIndex, 1);
-            archiveCancelledRecord(order);
+            const cancelledRecord = archiveCancelledRecord(order);
 
-            saveData();
+            saveData({
+                type: 'CANCEL_ORDER',
+                orderId,
+                cancelledRecord: JSON.parse(JSON.stringify(cancelledRecord))
+            });
             if (isOrderMode()) renderOrderModeHistoryList();
             else renderOrdersList();
-            showToast('Kayıt İptal Edildi sekmesine alındı ve stoklar iade edildi.');
+            showToast(navigator.onLine ? 'Kayıt İptal Edildi sekmesine alındı ve stoklar iade edildi.' : 'İnternet yok; iptal cihazda tutuldu, bağlantı gelince buluta yazılacak.');
         }
 
         function closeModal(modalId) {
