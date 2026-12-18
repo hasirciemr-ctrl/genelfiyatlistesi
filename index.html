@@ -67,36 +67,36 @@
                 <!-- ROL ROZETİ -->
                 <span id="role-badge" class="hidden px-2.5 py-1.5 rounded-xl border font-bold text-[11px] flex items-center gap-1.5 whitespace-nowrap"></span>
 
-                <!-- SAC STOK BUTONU (Sadece Yetkili Rolde) -->
+                <!-- SAC STOK BUTONU -->
                 <button type="button" id="external-sac-stock-btn" onclick="openExternalModule('sac_stock')" class="hidden px-2.5 py-1.5 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/40 text-teal-300 font-bold text-[11px] flex items-center gap-1.5 transition shadow-inner whitespace-nowrap">
                     <i class="fa-solid fa-qrcode text-teal-400"></i>
                     <span>SAC STOK</span>
                 </button>
 
-                <!-- YÜKLEME SEVKİYAT BUTONU (Sadece Yetkili ve Satış Rollerinde) -->
+                <!-- YÜKLEME SEVKİYAT BUTONU -->
                 <button type="button" id="external-shipment-btn" onclick="openExternalModule('shipment')" class="hidden px-2.5 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/40 text-indigo-300 font-bold text-[11px] flex items-center gap-1.5 transition shadow-inner whitespace-nowrap">
                     <i class="fa-solid fa-truck-fast text-indigo-400"></i>
                     <span>YÜKLEME SEVKİYAT</span>
                 </button>
 
-                <!-- YENİ SİPARİŞ BUTONU (Sadece Yetkili ve Satış Rollerinde) -->
+                <!-- YENİ SİPARİŞ BUTONU -->
                 <button type="button" id="external-new-order-btn" onclick="openExternalModule('new_order')" class="hidden px-2.5 py-1.5 rounded-xl bg-violet-500/15 hover:bg-violet-500/25 border border-violet-500/40 text-violet-300 font-bold text-[11px] flex items-center gap-1.5 transition shadow-inner whitespace-nowrap">
                     <i class="fa-solid fa-file-circle-plus text-violet-400"></i>
                     <span>YENİ SİPARİŞ</span>
                 </button>
 
-                <!-- YÖNETİCİ PANELİ BUTONU (Sadece Yetkili Rolde) -->
+                <!-- YÖNETİCİ PANELİ BUTONU -->
                 <button type="button" onclick="openAdminPanelModal()" id="admin-panel-btn" class="hidden px-2.5 py-1.5 rounded-xl border font-bold text-[11px] flex items-center gap-1.5 transition shadow-inner bg-emerald-500/20 hover:bg-emerald-500/30 border-emerald-500/50 text-emerald-300 whitespace-nowrap">
                     <i class="fa-solid fa-user-shield text-emerald-400"></i>
                     <span>Yönetici Paneli</span>
                 </button>
 
-                <!-- İMALAT TÜKETİMİ BUTONU (Yetkili, Satış ve İmalat Rollerinde) -->
+                <!-- İMALAT TÜKETİMİ BUTONU -->
                 <button type="button" id="mfg-btn" onclick="openManufacturingModal()" class="hidden px-2.5 py-1.5 bg-gradient-to-r from-sky-500/25 to-blue-600/25 hover:from-sky-500/35 border border-sky-500/40 rounded-xl text-sky-300 font-bold text-[11px] flex items-center gap-1.5 transition shadow-inner whitespace-nowrap">
                     <i class="fa-solid fa-industry text-sky-400"></i> İmalat Tüketimi
                 </button>
 
-                <!-- KURLAR & İŞLEMLER MENÜSÜ BUTONU (Sadece Yetkili Rolde) -->
+                <!-- KURLAR & İŞLEMLER MENÜSÜ BUTONU -->
                 <div id="header-rates-box" onclick="openRateModal()" class="hidden items-center gap-2.5 bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-amber-500/50 px-3 py-1.5 rounded-xl shadow-inner cursor-pointer transition group whitespace-nowrap">
                     <div class="flex items-center gap-1.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider group-hover:text-amber-400 transition">
                         <i class="fa-solid fa-chart-line text-amber-400"></i> Kurlar:
@@ -122,14 +122,14 @@
                     <span>Kurlar</span>
                 </button>
 
-                <!-- SİPARİŞ GEÇMİŞİ BUTONU (Sipariş Modu İçin) -->
+                <!-- SİPARİŞ GEÇMİŞİ BUTONU (Sipariş/Bayi Modu İçin) -->
                 <button type="button" id="order-mode-history-btn" onclick="openOrderModeHistoryModal()" class="hidden px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 font-medium text-xs transition flex items-center gap-1.5 border border-sky-500/40 whitespace-nowrap">
                     <i class="fa-solid fa-clock-rotate-left text-sky-400"></i>
                     <span>Sipariş Geçmişi</span>
                     <span id="order-mode-badge" class="bg-slate-900 text-sky-400 text-[11px] px-1.5 py-0.5 rounded-full font-bold">0</span>
                 </button>
 
-                <!-- SATIŞ GEÇMİŞİ BUTONU (Yetkili, Satış ve İmalat Modları İçin) -->
+                <!-- SATIŞ GEÇMİŞİ BUTONU -->
                 <button type="button" id="header-orders-btn" onclick="openOrdersModal()" class="hidden px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs transition flex items-center gap-1.5 border border-slate-700 whitespace-nowrap">
                     <i class="fa-solid fa-clock-rotate-left text-amber-400"></i>
                     <span class="hidden sm:inline">Satış Geçmişi</span>
@@ -158,7 +158,7 @@
 
         <!-- ANA KATEGORİLER GÖRÜNÜMÜ -->
         <section id="categories-view">
-            <!-- SATIŞÇI PERFORMANS PANELİ (Yetkili ve Satış Rollerinde) -->
+            <!-- SATIŞÇI PERFORMANS PANELİ -->
             <div id="seller-performance-container" class="hidden glass-card rounded-xl mb-6 border border-slate-700/80 shadow-md overflow-hidden">
                 <div onclick="toggleSellerChartAccordion()" class="py-2.5 px-4 cursor-pointer bg-slate-800/80 hover:bg-slate-800 transition select-none flex items-center justify-between gap-3">
                     <div class="flex items-center gap-2.5">
@@ -307,7 +307,7 @@
                 <div id="subcategories-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-9 gap-3.5"></div>
             </div>
 
-            <!-- ÜRÜN EKLEME PANELİ (Sadece Yetkili Rolde) -->
+            <!-- ÜRÜN EKLEME PANELİ -->
             <div id="add-product-card" class="glass-card p-5 rounded-2xl mb-8 hidden border border-amber-500/40 shadow-xl transition-all space-y-4">
                 <div class="flex justify-between items-center border-b border-slate-700 pb-3">
                     <h3 class="text-sm font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2">
@@ -489,6 +489,10 @@
             </div>
 
             <div class="space-y-2.5">
+                <button type="button" onclick="closeModal('admin-panel-modal'); openUserPermissionsModal();" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-600/35 to-violet-600/35 hover:from-indigo-600/50 border border-indigo-500/50 text-indigo-200 font-bold text-xs flex items-center justify-center gap-2 transition">
+                    <i class="fa-solid fa-users-gear text-indigo-400"></i> Kullanıcı Yetkileri (UID & İzinler)
+                </button>
+
                 <button type="button" onclick="closeModal('admin-panel-modal'); openRateModal();" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 font-bold text-xs flex items-center justify-center gap-2 transition">
                     <i class="fa-solid fa-chart-line text-amber-400"></i> Döviz Kurlarını Güncelle ($ / €)
                 </button>
@@ -504,6 +508,65 @@
 
             <div class="pt-3 border-t border-slate-800 flex justify-end">
                 <button type="button" onclick="closeModal('admin-panel-modal')" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: KULLANICI YETKİLERİ (UID & İZİNLER) -->
+    <div id="user-permissions-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-slate-900 border border-indigo-500/50 rounded-2xl max-w-5xl w-full my-auto max-h-[92vh] flex flex-col shadow-2xl">
+            <div class="p-6 border-b border-slate-800 flex justify-between items-center bg-gradient-to-r from-indigo-950/50 to-slate-900 rounded-t-2xl">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+                        <i class="fa-solid fa-users-gear text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Kullanıcı Yetkileri (UID & İzin Yönetimi)</h3>
+                        <p class="text-xs text-indigo-300">Firebase Authentication'da açtığınız kullanıcının UID bilgisini girip neleri görebileceğini seçin.</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('user-permissions-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            </div>
+
+            <div class="p-6 overflow-y-auto flex-1 space-y-6">
+                <!-- Yeni Kullanıcı Ekleme Formu -->
+                <form onsubmit="addNewPermissionUser(event)" class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 space-y-4">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-300 flex items-center gap-2">
+                        <i class="fa-solid fa-user-plus"></i> Yeni Kullanıcı Ekle
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                        <div class="md:col-span-5">
+                            <label class="block text-[11px] text-slate-300 mb-1">Firebase UID *</label>
+                            <input type="text" id="perm-new-uid" required placeholder="Örn: KGEJqKCKiEcbrwLItjFut5v5QuW2" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <div class="md:col-span-4">
+                            <label class="block text-[11px] text-slate-300 mb-1">İsim / E-posta Notu *</label>
+                            <input type="text" id="perm-new-label" required placeholder="Örn: imalat@hasircilar.com" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <div class="md:col-span-3">
+                            <label class="block text-[11px] text-slate-300 mb-1">Şablon Rol</label>
+                            <select id="perm-new-role" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white font-semibold focus:outline-none focus:border-indigo-500">
+                                <option value="sales">Satış Modu</option>
+                                <option value="mfg">İmalat Modu (Fiyatsız)</option>
+                                <option value="order">Sipariş / Bayi Modu</option>
+                                <option value="admin">Yetkili Mod (Tam Yetki)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow transition flex items-center gap-2">
+                            <i class="fa-solid fa-plus"></i> Kullanıcıyı Listeye Ekle
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Mevcut Kullanıcılar Listesi -->
+                <div id="user-permissions-list" class="space-y-4"></div>
+            </div>
+
+            <div class="p-4 border-t border-slate-800 flex justify-between items-center bg-slate-900/95 rounded-b-2xl">
+                <span class="text-[11px] text-slate-400">Değişiklikler anında Firebase'e ve tüm cihazlara yansır.</span>
+                <button type="button" onclick="closeModal('user-permissions-modal')" class="px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold">Kapat</button>
             </div>
         </div>
     </div>
@@ -962,7 +1025,7 @@
                         </div>
                     </div>
 
-                    <!-- İLERİ TARİHLİ SATIŞ SEÇENEĞİ (Yetkili & Satış Modlarında) -->
+                    <!-- İLERİ TARİHLİ SATIŞ SEÇENEĞİ -->
                     <div id="future-sale-box" class="md:col-span-2 bg-slate-800/80 border border-amber-500/40 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <label class="flex items-center gap-3 cursor-pointer select-none">
                             <input type="checkbox" id="future-sale-toggle" onchange="toggleFutureSaleDateInput()" class="w-5 h-5 accent-amber-500 rounded cursor-pointer">
@@ -1054,7 +1117,7 @@
     <!-- GİZLİ YAZDIRMA ALANI -->
     <div id="print-area" class="hidden"></div>
 
-    <!-- MODAL: SİPARİŞ GEÇMİŞİ (SİPARİŞ MODU İÇİN - AKTİF & İPTAL ET SEKMELİ) -->
+    <!-- MODAL: SİPARİŞ GEÇMİŞİ (SİPARİŞ MODU İÇİN) -->
     <div id="order-mode-history-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-slate-900 border border-sky-500/40 rounded-2xl max-w-4xl w-full my-auto max-h-[90vh] flex flex-col shadow-2xl">
             <div class="p-6 border-b border-slate-800 flex justify-between items-center">
@@ -1097,7 +1160,7 @@
         </div>
     </div>
 
-    <!-- MODAL: SATIŞ GEÇMİŞİ (YETKİLİ & SATIŞ & İMALAT MODU) -->
+    <!-- MODAL: SATIŞ GEÇMİŞİ -->
     <div id="orders-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-5xl w-full my-auto max-h-[90vh] flex flex-col shadow-2xl">
             <div class="p-6 border-b border-slate-800 flex flex-wrap justify-between items-center gap-3">
@@ -1245,7 +1308,7 @@
     </div>
 
     <input type="file" id="hidden-cat-image-input" accept="image/*" class="hidden" onchange="handleCategoryImageChange(event)">
-    <!-- UYGULAMA MANTIĞI -->
+<!-- UYGULAMA MANTIĞI -->
     <script>
         const firebaseConfig = {
             apiKey: "AIzaSyCgTLVv4K6DTjfNDudDDXkfA-bS7gxR4Ik",
@@ -1258,11 +1321,73 @@
             measurementId: "G-T9ZBW0VZFW"
         };
 
-        const ROLE_BY_UID = {
-            'zJCjkYmSGPYJrD5CvKDYlp7mknP2': 'admin',  // yetkili@hasircilar.com
-            'iY91NtR7AOga2H52z4gvu6d3yCz1': 'sales',  // satis@hasircilar.com
-            'l5JwEgMGcRXRVMX7AASfagMFGrJ3': 'order',  // ogitek@hasircilar.com
-            'KGEJqKCKiEcbrwLItjFut5v5QuW2': 'mfg'     // imalat@hasircilar.com
+        const MASTER_ADMIN_UID = 'zJCjkYmSGPYJrD5CvKDYlp7mknP2';
+
+        const PERMISSION_LABELS = [
+            { key: 'viewPrices', label: 'Fiyat / KDV' },
+            { key: 'viewStock', label: 'Stok' },
+            { key: 'viewRates', label: 'Döviz Kuru' },
+            { key: 'viewOrders', label: 'Geçmiş Siparişler' },
+            { key: 'useMfg', label: 'İmalat Tüketimi' },
+            { key: 'cancelOrders', label: 'İptal / İade' },
+            { key: 'viewReports', label: 'Raporla' },
+            { key: 'externalShortcuts', label: 'Sevkiyat / Sipariş Link' },
+            { key: 'sacStock', label: 'SAC STOK Link' },
+            { key: 'useCart', label: 'Sepet / Satış' },
+            { key: 'futureSale', label: 'İleri Tarihli Satış' },
+            { key: 'manageCatalog', label: 'Yönetici / Katalog' }
+        ];
+
+        function getTemplatePermissions(roleType) {
+            if (roleType === 'admin') {
+                return {
+                    viewPrices: true, viewStock: true, viewRates: true, viewOrders: true,
+                    useMfg: true, cancelOrders: true, viewReports: true, externalShortcuts: true,
+                    sacStock: true, useCart: true, futureSale: true, manageCatalog: true
+                };
+            }
+            if (roleType === 'sales') {
+                return {
+                    viewPrices: true, viewStock: true, viewRates: false, viewOrders: true,
+                    useMfg: true, cancelOrders: true, viewReports: true, externalShortcuts: true,
+                    sacStock: false, useCart: true, futureSale: true, manageCatalog: false
+                };
+            }
+            if (roleType === 'mfg') {
+                return {
+                    viewPrices: false, viewStock: true, viewRates: false, viewOrders: true,
+                    useMfg: true, cancelOrders: false, viewReports: false, externalShortcuts: false,
+                    sacStock: false, useCart: false, futureSale: false, manageCatalog: false
+                };
+            }
+            return {
+                viewPrices: true, viewStock: false, viewRates: false, viewOrders: false,
+                useMfg: false, cancelOrders: true, viewReports: false, externalShortcuts: false,
+                sacStock: false, useCart: true, futureSale: false, manageCatalog: false
+            };
+        }
+
+        const DEFAULT_USER_PERMISSIONS = {
+            'zJCjkYmSGPYJrD5CvKDYlp7mknP2': {
+                label: 'yetkili@hasircilar.com',
+                role: 'admin',
+                perms: getTemplatePermissions('admin')
+            },
+            'iY91NtR7AOga2H52z4gvu6d3yCz1': {
+                label: 'satis@hasircilar.com',
+                role: 'sales',
+                perms: getTemplatePermissions('sales')
+            },
+            'l5JwEgMGcRXRVMX7AASfagMFGrJ3': {
+                label: 'ogitek@hasircilar.com',
+                role: 'order',
+                perms: getTemplatePermissions('order')
+            },
+            'KGEJqKCKiEcbrwLItjFut5v5QuW2': {
+                label: 'imalat@hasircilar.com',
+                role: 'mfg',
+                perms: getTemplatePermissions('mfg')
+            }
         };
 
         const EXTERNAL_URLS = {
@@ -1308,7 +1433,8 @@
             sellers: defaultSellers,
             orders: [],
             deletedOrders: [],
-            rates: { usd: 34.00, eur: 37.00 }
+            rates: { usd: 34.00, eur: 37.00 },
+            userPermissions: JSON.parse(JSON.stringify(DEFAULT_USER_PERMISSIONS))
         };
 
         let offlineQueue = [];
@@ -1325,66 +1451,204 @@
         let expandedKdvProductIds = new Set();
         let currentDailyReportRows = [];
         let currentDailyReportDateLabel = '';
-        let currentUserRole = null; // 'admin' | 'sales' | 'order' | 'mfg' | null
+        let currentUserUid = null;
+        let currentUserRole = null;
         let isDbListenerAttached = false;
         let isOgitekViewActive = false;
 
-        function canManageCatalog() {
-            return currentUserRole === 'admin';
+        function ensureUserPermissionsMap() {
+            if (!appData.userPermissions || typeof appData.userPermissions !== 'object') {
+                appData.userPermissions = JSON.parse(JSON.stringify(DEFAULT_USER_PERMISSIONS));
+            }
+            if (!appData.userPermissions[MASTER_ADMIN_UID]) {
+                appData.userPermissions[MASTER_ADMIN_UID] = JSON.parse(JSON.stringify(DEFAULT_USER_PERMISSIONS[MASTER_ADMIN_UID]));
+            }
         }
 
-        function canViewStock() {
-            return currentUserRole === 'admin' || currentUserRole === 'sales' || currentUserRole === 'mfg';
+        function getCurrentUserEntry() {
+            if (!currentUserUid) return null;
+            ensureUserPermissionsMap();
+            return appData.userPermissions[currentUserUid] || DEFAULT_USER_PERMISSIONS[currentUserUid] || null;
         }
 
-        function canViewPrices() {
-            return currentUserRole === 'admin' || currentUserRole === 'sales' || currentUserRole === 'order';
+        function hasPerm(permKey) {
+            if (!currentUserUid) return false;
+            if (currentUserUid === MASTER_ADMIN_UID) return true;
+            const entry = getCurrentUserEntry();
+            if (!entry) return false;
+            if (entry.perms && typeof entry.perms[permKey] === 'boolean') {
+                return entry.perms[permKey];
+            }
+            const fallback = getTemplatePermissions(entry.role || 'order');
+            return !!fallback[permKey];
         }
 
-        function canUseManufacturing() {
-            return currentUserRole === 'admin' || currentUserRole === 'sales' || currentUserRole === 'mfg';
-        }
-
-        function canAccessOrdersHistory() {
-            return currentUserRole === 'admin' || currentUserRole === 'sales' || currentUserRole === 'mfg';
-        }
-
-        function canUseCart() {
-            return currentUserRole === 'admin' || currentUserRole === 'sales' || currentUserRole === 'order';
-        }
-
-        function canUseFutureSale() {
-            return currentUserRole === 'admin' || currentUserRole === 'sales';
-        }
-
-        function canUseExternalShortcuts() {
-            return currentUserRole === 'admin' || currentUserRole === 'sales';
-        }
-
-        function canUseSacStockShortcut() {
-            return currentUserRole === 'admin';
-        }
-
-        function canCancelOrderItems() {
-            return currentUserRole === 'admin' || currentUserRole === 'sales' || currentUserRole === 'order';
-        }
-
-        function isOrderMode() {
-            return currentUserRole === 'order';
-        }
-
-        function isMfgOnlyMode() {
-            return currentUserRole === 'mfg';
-        }
-
-        function isAuthenticatedUser() {
-            return !!currentUserRole;
-        }
+        function canManageCatalog() { return hasPerm('manageCatalog'); }
+        function canViewStock() { return hasPerm('viewStock'); }
+        function canViewPrices() { return hasPerm('viewPrices'); }
+        function canViewRates() { return hasPerm('viewRates'); }
+        function canUseManufacturing() { return hasPerm('useMfg'); }
+        function canAccessOrdersHistory() { return hasPerm('viewOrders'); }
+        function canUseCart() { return hasPerm('useCart'); }
+        function canUseFutureSale() { return hasPerm('futureSale'); }
+        function canViewReports() { return hasPerm('viewReports'); }
+        function canUseExternalShortcuts() { return hasPerm('externalShortcuts'); }
+        function canUseSacStockShortcut() { return hasPerm('sacStock'); }
+        function canCancelOrderItems() { return hasPerm('cancelOrders'); }
+        function isOrderMode() { return currentUserRole === 'order'; }
+        function isMfgOnlyMode() { return currentUserRole === 'mfg' && !hasPerm('viewPrices'); }
+        function isAuthenticatedUser() { return !!currentUserUid && !!currentUserRole; }
 
         function isOgitekOrder(order) {
             return !!(order && (order.channel === 'order_mode' || order.sourceRole === 'order'));
         }
 
+        // --- KULLANICI YETKİLERİ YÖNETİM PANELİ ---
+        function openUserPermissionsModal() {
+            if (!canManageCatalog()) return;
+            ensureUserPermissionsMap();
+            renderUserPermissionsList();
+            document.getElementById('user-permissions-modal').classList.remove('hidden');
+        }
+
+        function addNewPermissionUser(e) {
+            e.preventDefault();
+            if (!canManageCatalog()) return;
+            const uid = document.getElementById('perm-new-uid').value.trim();
+            const label = document.getElementById('perm-new-label').value.trim();
+            const role = document.getElementById('perm-new-role').value;
+
+            if (!uid || !label) {
+                showToast('UID ve isim/e-posta alanı zorunludur!', 'error');
+                return;
+            }
+
+            ensureUserPermissionsMap();
+            appData.userPermissions[uid] = {
+                label,
+                role,
+                perms: getTemplatePermissions(role)
+            };
+
+            saveData();
+            document.getElementById('perm-new-uid').value = '';
+            document.getElementById('perm-new-label').value = '';
+            renderUserPermissionsList();
+            showToast(`"${label}" kullanıcısı eklendi.`);
+        }
+
+        function toggleUserPermission(uid, permKey, isChecked) {
+            if (!canManageCatalog()) return;
+            if (uid === MASTER_ADMIN_UID && permKey === 'manageCatalog' && !isChecked) {
+                showToast('Ana yönetici hesabının yönetici yetkisi kapatılamaz.', 'error');
+                renderUserPermissionsList();
+                return;
+            }
+            ensureUserPermissionsMap();
+            if (!appData.userPermissions[uid]) return;
+            if (!appData.userPermissions[uid].perms) {
+                appData.userPermissions[uid].perms = getTemplatePermissions(appData.userPermissions[uid].role || 'order');
+            }
+            appData.userPermissions[uid].perms[permKey] = !!isChecked;
+            saveData();
+            if (uid === currentUserUid) applyRoleRestrictions();
+            showToast('Yetki güncellendi.');
+        }
+
+        function changeUserRoleTemplate(uid, newRole) {
+            if (!canManageCatalog()) return;
+            if (uid === MASTER_ADMIN_UID && newRole !== 'admin') {
+                showToast('Ana yönetici hesabının rolü değiştirilemez.', 'error');
+                renderUserPermissionsList();
+                return;
+            }
+            ensureUserPermissionsMap();
+            if (!appData.userPermissions[uid]) return;
+            appData.userPermissions[uid].role = newRole;
+            appData.userPermissions[uid].perms = getTemplatePermissions(newRole);
+            saveData();
+            renderUserPermissionsList();
+            if (uid === currentUserUid) {
+                currentUserRole = newRole;
+                applyRoleRestrictions();
+            }
+            showToast('Rol şablonu uygulandı.');
+        }
+
+        function deletePermissionUser(uid) {
+            if (!canManageCatalog()) return;
+            if (uid === MASTER_ADMIN_UID) {
+                showToast('Ana yönetici hesabı silinemez.', 'error');
+                return;
+            }
+            ensureUserPermissionsMap();
+            const entry = appData.userPermissions[uid];
+            if (!entry) return;
+            if (!confirm(`"${entry.label}" (${uid}) kaydını yetki listesinden silmek istiyor musunuz?`)) return;
+            delete appData.userPermissions[uid];
+            saveData();
+            renderUserPermissionsList();
+            showToast('Kullanıcı yetki listesinden silindi.');
+        }
+
+        function renderUserPermissionsList() {
+            const container = document.getElementById('user-permissions-list');
+            if (!container) return;
+            ensureUserPermissionsMap();
+            container.innerHTML = '';
+
+            const entries = Object.entries(appData.userPermissions);
+            if (entries.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">Henüz kayıtlı kullanıcı bulunmuyor.</div>`;
+                return;
+            }
+
+            entries.forEach(([uid, userObj]) => {
+                const perms = userObj.perms || getTemplatePermissions(userObj.role || 'order');
+                const isMaster = uid === MASTER_ADMIN_UID;
+                const safeRole = userObj.role || 'order';
+
+                const checkboxesHTML = PERMISSION_LABELS.map(p => {
+                    const checked = perms[p.key] ? 'checked' : '';
+                    const disabled = (isMaster && p.key === 'manageCatalog') ? 'disabled' : '';
+                    return `
+                        <label class="flex items-center gap-2 bg-slate-900/80 border border-slate-700/80 px-2.5 py-2 rounded-xl cursor-pointer hover:border-indigo-500/50 transition text-xs select-none">
+                            <input type="checkbox" ${checked} ${disabled} onchange="toggleUserPermission('${uid}', '${p.key}', this.checked)" class="w-4 h-4 accent-indigo-500 rounded cursor-pointer">
+                            <span class="text-slate-200 font-medium">${p.label}</span>
+                        </label>
+                    `;
+                }).join('');
+
+                const card = document.createElement('div');
+                card.className = 'bg-slate-800/60 border border-slate-700 rounded-2xl p-4 space-y-3';
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-700/80">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-white text-sm">${userObj.label || 'İsimsiz Kullanıcı'}</span>
+                                ${isMaster ? '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold border border-emerald-500/40">Ana Yönetici</span>' : ''}
+                            </div>
+                            <span class="text-[11px] text-slate-400 font-mono">UID: ${uid}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <select onchange="changeUserRoleTemplate('${uid}', this.value)" ${isMaster ? 'disabled' : ''} class="px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-indigo-300 font-bold focus:outline-none">
+                                <option value="admin" ${safeRole === 'admin' ? 'selected' : ''}>Yetkili Mod</option>
+                                <option value="sales" ${safeRole === 'sales' ? 'selected' : ''}>Satış Modu</option>
+                                <option value="mfg" ${safeRole === 'mfg' ? 'selected' : ''}>İmalat Modu</option>
+                                <option value="order" ${safeRole === 'order' ? 'selected' : ''}>Sipariş / Bayi Modu</option>
+                            </select>
+                            ${!isMaster ? `<button type="button" onclick="deletePermissionUser('${uid}')" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-xs font-bold transition"><i class="fa-solid fa-trash"></i></button>` : ''}
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+                        ${checkboxesHTML}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // --- ÇEVRİMDIŞI KUYRUK VE SENKRONİZASYON ---
         function loadOfflineQueueFromStorage() {
             try {
                 const raw = localStorage.getItem(OFFLINE_QUEUE_KEY);
@@ -1419,6 +1683,7 @@
                     if (!appData.deletedOrders) appData.deletedOrders = [];
                     if (!appData.products) appData.products = [];
                     if (!appData.rates) appData.rates = { usd: 34.00, eur: 37.00 };
+                    ensureUserPermissionsMap();
                     return true;
                 }
             } catch (_) {}
@@ -1449,10 +1714,7 @@
         }
 
         function enqueueOfflineOperation(op) {
-            offlineQueue.push({
-                ...op,
-                queuedAt: Date.now()
-            });
+            offlineQueue.push({ ...op, queuedAt: Date.now() });
             persistOfflineQueueToStorage();
             saveOfflineCacheSnapshot();
             updateSyncStatusUI();
@@ -1466,9 +1728,7 @@
 
             if (op.type === 'CREATE_ORDER' && op.order) {
                 const exists = appData.orders.some(o => o.id === op.order.id);
-                if (!exists) {
-                    appData.orders.unshift(op.order);
-                }
+                if (!exists) appData.orders.unshift(op.order);
                 (op.order.items || []).forEach(item => {
                     const prod = appData.products.find(p => p.id === item.productId);
                     if (prod) {
@@ -1489,11 +1749,8 @@
                         }
                     }
                 }
-                if (op.cancelledRecord) {
-                    const alreadyArchived = appData.deletedOrders.some(d => d.id === op.cancelledRecord.id);
-                    if (!alreadyArchived) {
-                        appData.deletedOrders.unshift(op.cancelledRecord);
-                    }
+                if (op.cancelledRecord && !appData.deletedOrders.some(d => d.id === op.cancelledRecord.id)) {
+                    appData.deletedOrders.unshift(op.cancelledRecord);
                 }
             } else if (op.type === 'CANCEL_ORDER') {
                 const idx = appData.orders.findIndex(o => o.id === op.orderId);
@@ -1502,11 +1759,8 @@
                     (ord.items || []).forEach(item => restoreStockForItem(item));
                     appData.orders.splice(idx, 1);
                 }
-                if (op.cancelledRecord) {
-                    const alreadyArchived = appData.deletedOrders.some(d => d.id === op.cancelledRecord.id);
-                    if (!alreadyArchived) {
-                        appData.deletedOrders.unshift(op.cancelledRecord);
-                    }
+                if (op.cancelledRecord && !appData.deletedOrders.some(d => d.id === op.cancelledRecord.id)) {
+                    appData.deletedOrders.unshift(op.cancelledRecord);
                 }
             } else if (op.type === 'FULL_SNAPSHOT' && op.snapshot) {
                 appData = op.snapshot;
@@ -1561,6 +1815,7 @@
                 if (!baseData.deletedOrders) baseData.deletedOrders = [];
                 if (!baseData.products) baseData.products = [];
                 if (!baseData.rates) baseData.rates = { usd: 34.00, eur: 37.00 };
+                if (!baseData.userPermissions) baseData.userPermissions = JSON.parse(JSON.stringify(DEFAULT_USER_PERMISSIONS));
 
                 const prevAppData = appData;
                 appData = baseData;
@@ -1680,8 +1935,10 @@
             const isAdmin = canManageCatalog();
             const showStock = canViewStock();
             const showPrices = canViewPrices();
+            const showRates = canViewRates();
             const showMfg = canUseManufacturing();
             const showOrders = canAccessOrdersHistory();
+            const showReports = canViewReports();
             const showCart = canUseCart();
             const showExt = canUseExternalShortcuts();
             const showSacStock = canUseSacStockShortcut();
@@ -1701,11 +1958,11 @@
             toggleHide('external-new-order-btn', !showExt);
             toggleHide('admin-panel-btn', !isAdmin);
             toggleHide('mfg-btn', !showMfg);
-            toggleHide('mobile-rate-btn', !isAdmin);
+            toggleHide('mobile-rate-btn', !showRates);
             toggleHide('order-mode-history-btn', !orderOnly);
             toggleHide('header-orders-btn', !showOrders);
             toggleHide('header-cart-btn', !showCart);
-            toggleHide('seller-performance-container', !isAdmin && currentUserRole !== 'sales');
+            toggleHide('seller-performance-container', !showReports);
             toggleHide('btn-add-root-category', !isAdmin);
             toggleHide('btn-add-subcategory', !isAdmin);
             toggleHide('toggle-add-btn', !isAdmin);
@@ -1725,11 +1982,11 @@
             toggleHide('btn-print-depot-receipt', !showStock);
             toggleHide('btn-history-print-depot', !showStock);
             toggleHide('btn-toggle-ogitek', !isAdmin);
-            toggleHide('btn-orders-report', !isAdmin && currentUserRole !== 'sales');
+            toggleHide('btn-orders-report', !showReports);
 
             const ratesBox = document.getElementById('header-rates-box');
             if (ratesBox) {
-                if (isAdmin) {
+                if (showRates) {
                     ratesBox.classList.remove('hidden');
                     ratesBox.classList.add('xl:flex');
                 } else {
@@ -1807,8 +2064,23 @@
         }
 
         auth.onAuthStateChanged((user) => {
-            if (user && ROLE_BY_UID[user.uid]) {
-                currentUserRole = ROLE_BY_UID[user.uid];
+            if (!user) {
+                currentUserUid = null;
+                currentUserRole = null;
+                currentCategoryId = null;
+                isOgitekViewActive = false;
+                document.getElementById('login-password-input').value = '';
+                document.getElementById('firebase-login-modal').classList.remove('hidden');
+                applyRoleRestrictions();
+                return;
+            }
+
+            currentUserUid = user.uid;
+            ensureUserPermissionsMap();
+            const userEntry = appData.userPermissions[user.uid] || DEFAULT_USER_PERMISSIONS[user.uid];
+
+            if (userEntry) {
+                currentUserRole = userEntry.role || 'order';
                 document.getElementById('firebase-login-modal').classList.add('hidden');
                 applyRoleRestrictions();
                 attachRealtimeDatabaseListener();
@@ -1816,15 +2088,23 @@
                     flushOfflineQueue();
                 }
             } else {
-                if (user) {
+                // Veritabanından yeni eklenen UID'leri bir kez kontrol et
+                dbRef.child('userPermissions/' + user.uid).once('value').then((snap) => {
+                    const remoteEntry = snap.val();
+                    if (remoteEntry) {
+                        appData.userPermissions[user.uid] = remoteEntry;
+                        currentUserRole = remoteEntry.role || 'order';
+                        document.getElementById('firebase-login-modal').classList.add('hidden');
+                        applyRoleRestrictions();
+                        attachRealtimeDatabaseListener();
+                    } else {
+                        showToast('Bu hesabın yetki kaydı bulunamadı. Yöneticiden UID eklemesini isteyin.', 'error');
+                        auth.signOut();
+                    }
+                }).catch(() => {
+                    showToast('Yetki kontrolü yapılamadı. İnternet bağlantısını kontrol edin.', 'error');
                     auth.signOut();
-                }
-                currentUserRole = null;
-                currentCategoryId = null;
-                isOgitekViewActive = false;
-                document.getElementById('login-password-input').value = '';
-                document.getElementById('firebase-login-modal').classList.remove('hidden');
-                applyRoleRestrictions();
+                });
             }
         });
 
@@ -1849,6 +2129,7 @@
                     if (!incoming.deletedOrders) incoming.deletedOrders = [];
                     if (!incoming.products) incoming.products = [];
                     if (!incoming.rates) incoming.rates = { usd: 34.00, eur: 37.00 };
+                    if (!incoming.userPermissions) incoming.userPermissions = JSON.parse(JSON.stringify(DEFAULT_USER_PERMISSIONS));
                     incoming.categories.forEach(c => {
                         if (c.parentId === undefined) c.parentId = null;
                     });
@@ -1860,6 +2141,11 @@
                         if (!appData.orders && prev.orders) appData.orders = prev.orders;
                     } else {
                         appData = incoming;
+                    }
+
+                    const updatedEntry = getCurrentUserEntry();
+                    if (updatedEntry && updatedEntry.role) {
+                        currentUserRole = updatedEntry.role;
                     }
                     saveOfflineCacheSnapshot();
                 } else if (canManageCatalog() && navigator.onLine) {
@@ -1941,7 +2227,7 @@
         }
 
         function openDailySalesReportModal() {
-            if (!canAccessOrdersHistory() || isMfgOnlyMode()) return;
+            if (!canViewReports()) return;
             const selectedSeller = document.getElementById('filter-seller').value;
             const selectedDate = document.getElementById('filter-date').value;
             const searchCustomer = document.getElementById('filter-customer').value.toLowerCase().trim();
@@ -2029,7 +2315,7 @@
         }
 
         function updateReportOrderPayment(orderId, newPayment) {
-            if (!canAccessOrdersHistory() || isMfgOnlyMode()) return;
+            if (!canViewReports()) return;
             const order = (appData.orders || []).find(o => o.id === orderId);
             if (order) {
                 order.payment = newPayment;
@@ -2045,7 +2331,7 @@
         }
 
         function downloadDailySalesReportExcel() {
-            if (!canAccessOrdersHistory() || isMfgOnlyMode()) return;
+            if (!canViewReports()) return;
             let totalQty = 0;
             let grandTotal = 0;
 
@@ -2119,7 +2405,7 @@
         }
 
         function printDailySalesReportList() {
-            if (!canAccessOrdersHistory() || isMfgOnlyMode()) return;
+            if (!canViewReports()) return;
             const printArea = document.getElementById('print-area');
             let rowsHTML = '';
             let totalQty = 0;
@@ -2215,11 +2501,8 @@
             const btnLabel = document.getElementById('toggle-all-kdv-label');
             const btnIcon = document.querySelector('#toggle-all-kdv-btn i');
 
-            if (isAdmin && showAllKdvDetails) {
-                thCat.classList.remove('hidden');
-            } else {
-                thCat.classList.add('hidden');
-            }
+            if (isAdmin && showAllKdvDetails) thCat.classList.remove('hidden');
+            else thCat.classList.add('hidden');
 
             if (anyVisible) {
                 thEx.classList.remove('hidden');
@@ -2337,10 +2620,7 @@
                         ? `<span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 font-bold text-xs">Kritik: ${prod.stock} Adet</span>`
                         : `<span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-400 font-bold text-xs">Tükendi</span>`;
 
-                const stockCellHTML = showStock
-                    ? `<td class="py-3.5 px-4 text-center">${stockBadge}</td>`
-                    : '';
-
+                const stockCellHTML = showStock ? `<td class="py-3.5 px-4 text-center">${stockBadge}</td>` : '';
                 const priceCellHTML = showPrices
                     ? `<td class="py-3.5 px-4 text-right font-extrabold text-amber-400 text-lg">${totalWithKDV.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ₺</td>`
                     : '';
@@ -2383,7 +2663,7 @@
             document.getElementById('categories-view').classList.remove('hidden');
             document.getElementById('breadcrumb-nav').classList.add('hidden');
             applyRoleRestrictions();
-            if (canAccessOrdersHistory() && !isMfgOnlyMode()) renderSellerShareChart();
+            if (canViewReports()) renderSellerShareChart();
             renderHomeCategories();
             renderHomeGlobalSearch();
         }
@@ -2409,11 +2689,8 @@
 
         function goBackFromDetail() {
             const cat = (appData.categories || []).find(c => c.id === currentCategoryId);
-            if (cat && cat.parentId) {
-                openCategoryDetail(cat.parentId);
-            } else {
-                navigateHome();
-            }
+            if (cat && cat.parentId) openCategoryDetail(cat.parentId);
+            else navigateHome();
         }
 
         function renderHomeCategories() {
@@ -2508,9 +2785,7 @@
                 currentCatEl.innerText = cat.name;
 
                 document.getElementById('detail-parent-badge').innerText = 'Ana Kategori';
-                if (isAdmin) {
-                    document.getElementById('btn-add-subcategory').classList.remove('hidden');
-                }
+                if (isAdmin) document.getElementById('btn-add-subcategory').classList.remove('hidden');
             }
 
             document.getElementById('detail-category-title').innerText = cat.name;
@@ -2578,9 +2853,8 @@
             document.getElementById('new-cat-parent-id').value = parentId || '';
             const titleEl = document.getElementById('modal-cat-title');
 
-            if (!parentId) {
-                titleEl.innerText = 'Yeni Ana Kategori Ekle';
-            } else {
+            if (!parentId) titleEl.innerText = 'Yeni Ana Kategori Ekle';
+            else {
                 const parentCat = (appData.categories || []).find(c => c.id === parentId);
                 titleEl.innerText = `"${parentCat ? parentCat.name : ''}" İçin Alt Kategori Ekle`;
             }
@@ -2602,12 +2876,7 @@
 
             const finalize = (imgData) => {
                 if(!appData.categories) appData.categories = [];
-                appData.categories.push({
-                    id: 'cat_' + Date.now(),
-                    name: nameInput,
-                    parentId: parentIdVal,
-                    image: imgData || ''
-                });
+                appData.categories.push({ id: 'cat_' + Date.now(), name: nameInput, parentId: parentIdVal, image: imgData || '' });
                 saveData();
                 closeModal('add-category-modal');
                 showToast(`"${nameInput}" eklendi.`);
@@ -2703,9 +2972,7 @@
 
             const hasProducts = (appData.products || []).some(p => subCatIds.includes(p.categoryId));
             if (hasProducts) {
-                if (!confirm(`Bu kategoride veya alt başlıklarında ürünler var. Yine de silmek istiyor musunuz? (Bağlı tüm ürünler silinecek)`)) {
-                    return;
-                }
+                if (!confirm(`Bu kategoride veya alt başlıklarında ürünler var. Yine de silmek istiyor musunuz? (Bağlı tüm ürünler silinecek)`)) return;
                 appData.products = (appData.products || []).filter(p => !subCatIds.includes(p.categoryId));
             }
 
@@ -2732,12 +2999,7 @@
             select.onchange = function() {
                 const prodId = this.value;
                 const prod = (appData.products || []).find(p => p.id === prodId);
-                const stockSpan = document.getElementById('mfg-current-stock');
-                if (prod) {
-                    stockSpan.innerText = `${prod.stock} Adet`;
-                } else {
-                    stockSpan.innerText = '--';
-                }
+                document.getElementById('mfg-current-stock').innerText = prod ? `${prod.stock} Adet` : '--';
             };
 
             document.getElementById('mfg-current-stock').innerText = '--';
@@ -2752,25 +3014,12 @@
             const qty = parseInt(document.getElementById('mfg-qty').value) || 0;
             const note = document.getElementById('mfg-note').value.trim() || 'İmalat / Sarfiyet Tüketimi';
 
-            if (!prodId) {
-                showToast('Lütfen bir ürün seçin!', 'error');
-                return;
-            }
-            if (qty <= 0) {
-                showToast('Geçerli bir miktar girin!', 'error');
-                return;
-            }
+            if (!prodId) { showToast('Lütfen bir ürün seçin!', 'error'); return; }
+            if (qty <= 0) { showToast('Geçerli bir miktar girin!', 'error'); return; }
 
             const prod = (appData.products || []).find(p => p.id === prodId);
-            if (!prod) {
-                showToast('Ürün bulunamadı!', 'error');
-                return;
-            }
-
-            if (prod.stock < qty) {
-                showToast(`Yetersiz stok! (Mevcut: ${prod.stock})`, 'error');
-                return;
-            }
+            if (!prod) { showToast('Ürün bulunamadı!', 'error'); return; }
+            if (prod.stock < qty) { showToast(`Yetersiz stok! (Mevcut: ${prod.stock})`, 'error'); return; }
 
             prod.stock -= qty;
 
@@ -2786,14 +3035,7 @@
                 isSpecialPrice: false,
                 channel: currentUserRole === 'admin' ? 'admin_mode' : (currentUserRole === 'mfg' ? 'mfg_mode' : 'sales_mode'),
                 sourceRole: currentUserRole,
-                items: [{
-                    productId: prod.id,
-                    name: prod.name,
-                    price: prod.price,
-                    currency: prod.currency,
-                    qty: qty,
-                    totalTL: 0
-                }]
+                items: [{ productId: prod.id, name: prod.name, price: prod.price, currency: prod.currency, qty: qty, totalTL: 0 }]
             };
 
             if(!appData.orders) appData.orders = [];
@@ -2817,22 +3059,16 @@
                 boxDirect.classList.remove('border', 'border-slate-700', 'bg-slate-800/40', 'opacity-70');
                 boxAuto.classList.remove('border-2', 'border-emerald-500', 'bg-slate-800/90');
                 boxAuto.classList.add('border', 'border-slate-700', 'bg-slate-800/40', 'opacity-70');
-
-                directBuyInput.disabled = false;
-                directPriceInput.disabled = false;
-                buyInput.disabled = true;
-                rateInput.disabled = true;
+                directBuyInput.disabled = false; directPriceInput.disabled = false;
+                buyInput.disabled = true; rateInput.disabled = true;
                 calculateDirectProfit();
             } else {
                 boxAuto.classList.add('border-2', 'border-emerald-500', 'bg-slate-800/90');
                 boxAuto.classList.remove('border', 'border-slate-700', 'bg-slate-800/40', 'opacity-70');
                 boxDirect.classList.remove('border-2', 'border-amber-500', 'bg-slate-800/90');
                 boxDirect.classList.add('border', 'border-slate-700', 'bg-slate-800/40', 'opacity-70');
-
-                directBuyInput.disabled = true;
-                directPriceInput.disabled = true;
-                buyInput.disabled = false;
-                rateInput.disabled = false;
+                directBuyInput.disabled = true; directPriceInput.disabled = true;
+                buyInput.disabled = false; rateInput.disabled = false;
                 calculateProductSellPrice();
             }
         }
@@ -2857,19 +3093,14 @@
             const sym = getCurrencySymbol(currency);
             const profitValEl = document.getElementById('add-direct-profit-val');
             const finalPreviewEl = document.getElementById('add-direct-final-preview');
-
             updateKdvBadgeUI(isKdvInc, 'add-kdv-status-badge');
-
             const finalKdvPrice = isKdvInc ? priceVal : (priceVal * 1.20);
             finalPreviewEl.innerText = `${finalKdvPrice.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${sym}`;
-
             if (buyVal > 0 && priceVal > 0) {
                 const profit = priceVal - buyVal;
-                if (profit >= 0) {
-                    profitValEl.innerHTML = `<span class="text-emerald-400 font-extrabold">+${profit.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${sym}</span>`;
-                } else {
-                    profitValEl.innerHTML = `<span class="text-rose-400 font-extrabold">${profit.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${sym}</span>`;
-                }
+                profitValEl.innerHTML = profit >= 0
+                    ? `<span class="text-emerald-400 font-extrabold">+${profit.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${sym}</span>`
+                    : `<span class="text-rose-400 font-extrabold">${profit.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${sym}</span>`;
             } else {
                 profitValEl.innerText = 'Alış girilmedi';
             }
@@ -2881,12 +3112,9 @@
             const currency = document.getElementById('prod-currency').value;
             const isKdvInc = document.getElementById('prod-kdv-included').checked;
             const sym = getCurrencySymbol(currency);
-            
             updateKdvBadgeUI(isKdvInc, 'add-kdv-status-badge');
-
             const netProfitValEl = document.getElementById('add-net-profit-val');
             const resultEl = document.getElementById('add-auto-result');
-
             if (buyPrice > 0) {
                 const netProfit = buyPrice * (profitRate / 100);
                 const sellPrice = buyPrice + netProfit;
@@ -2902,26 +3130,11 @@
         function onEditKdvCheckboxToggle() {
             const isNowKdvInc = document.getElementById('edit-prod-kdv-included').checked;
             const factor = isNowKdvInc ? 1.20 : (1 / 1.20);
-
-            const directPriceEl = document.getElementById('edit-prod-direct-price');
-            const directBuyEl = document.getElementById('edit-prod-direct-buy');
-            const autoBuyEl = document.getElementById('edit-prod-buy');
-
-            const curDirectPrice = parseFloat(directPriceEl.value);
-            if (!isNaN(curDirectPrice) && curDirectPrice > 0) {
-                directPriceEl.value = (curDirectPrice * factor).toFixed(2);
-            }
-
-            const curDirectBuy = parseFloat(directBuyEl.value);
-            if (!isNaN(curDirectBuy) && curDirectBuy > 0) {
-                directBuyEl.value = (curDirectBuy * factor).toFixed(2);
-            }
-
-            const curAutoBuy = parseFloat(autoBuyEl.value);
-            if (!isNaN(curAutoBuy) && curAutoBuy > 0) {
-                autoBuyEl.value = (curAutoBuy * factor).toFixed(2);
-            }
-
+            ['edit-prod-direct-price', 'edit-prod-direct-buy', 'edit-prod-buy'].forEach(id => {
+                const el = document.getElementById(id);
+                const val = parseFloat(el.value);
+                if (!isNaN(val) && val > 0) el.value = (val * factor).toFixed(2);
+            });
             calculateEditDirectProfit();
             calculateEditProductSellPrice();
         }
@@ -2939,22 +3152,16 @@
                 boxDirect.classList.remove('border', 'border-slate-700', 'bg-slate-800/40', 'opacity-70');
                 boxAuto.classList.remove('border-2', 'border-emerald-500', 'bg-slate-800/90');
                 boxAuto.classList.add('border', 'border-slate-700', 'bg-slate-800/40', 'opacity-70');
-
-                directBuyInput.disabled = false;
-                directPriceInput.disabled = false;
-                buyInput.disabled = true;
-                rateInput.disabled = true;
+                directBuyInput.disabled = false; directPriceInput.disabled = false;
+                buyInput.disabled = true; rateInput.disabled = true;
                 calculateEditDirectProfit();
             } else {
                 boxAuto.classList.add('border-2', 'border-emerald-500', 'bg-slate-800/90');
                 boxAuto.classList.remove('border', 'border-slate-700', 'bg-slate-800/40', 'opacity-70');
                 boxDirect.classList.remove('border-2', 'border-amber-500', 'bg-slate-800/90');
                 boxDirect.classList.add('border', 'border-slate-700', 'bg-slate-800/40', 'opacity-70');
-
-                directBuyInput.disabled = true;
-                directPriceInput.disabled = true;
-                buyInput.disabled = false;
-                rateInput.disabled = false;
+                directBuyInput.disabled = true; directPriceInput.disabled = true;
+                buyInput.disabled = false; rateInput.disabled = false;
                 calculateEditProductSellPrice();
             }
         }
@@ -2967,19 +3174,14 @@
             const sym = getCurrencySymbol(currency);
             const profitValEl = document.getElementById('edit-direct-profit-val');
             const finalPreviewEl = document.getElementById('edit-direct-final-preview');
-
             updateKdvBadgeUI(isKdvInc, 'edit-kdv-status-badge');
-
             const finalKdvPrice = isKdvInc ? priceVal : (priceVal * 1.20);
             finalPreviewEl.innerText = `${finalKdvPrice.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${sym}`;
-
             if (buyVal > 0 && priceVal > 0) {
                 const profit = priceVal - buyVal;
-                if (profit >= 0) {
-                    profitValEl.innerHTML = `<span class="text-emerald-400 font-extrabold">+${profit.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${sym}</span>`;
-                } else {
-                    profitValEl.innerHTML = `<span class="text-rose-400 font-extrabold">${profit.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${sym}</span>`;
-                }
+                profitValEl.innerHTML = profit >= 0
+                    ? `<span class="text-emerald-400 font-extrabold">+${profit.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${sym}</span>`
+                    : `<span class="text-rose-400 font-extrabold">${profit.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${sym}</span>`;
             } else {
                 profitValEl.innerText = 'Alış girilmedi';
             }
@@ -2991,12 +3193,9 @@
             const currency = document.getElementById('edit-prod-currency').value;
             const isKdvInc = document.getElementById('edit-prod-kdv-included').checked;
             const sym = getCurrencySymbol(currency);
-
             updateKdvBadgeUI(isKdvInc, 'edit-kdv-status-badge');
-
             const netProfitValEl = document.getElementById('edit-net-profit-val');
             const resultEl = document.getElementById('edit-auto-result');
-
             if (buyPrice > 0) {
                 const netProfit = buyPrice * (profitRate / 100);
                 const sellPrice = buyPrice + netProfit;
@@ -3010,7 +3209,7 @@
         }
 
         function openRateModal() {
-            if (!canManageCatalog()) return;
+            if (!canViewRates()) return;
             document.getElementById('modal-rate-usd').value = appData.rates.usd || 34;
             document.getElementById('modal-rate-eur').value = appData.rates.eur || 37;
             document.getElementById('rate-modal').classList.remove('hidden');
@@ -3018,22 +3217,18 @@
 
         function saveRatesFromModal(e) {
             e.preventDefault();
-            if (!canManageCatalog()) return;
-            const usdVal = parseFloat(document.getElementById('modal-rate-usd').value) || 0;
-            const eurVal = parseFloat(document.getElementById('modal-rate-eur').value) || 0;
-
-            appData.rates.usd = usdVal;
-            appData.rates.eur = eurVal;
+            if (!canViewRates()) return;
+            appData.rates.usd = parseFloat(document.getElementById('modal-rate-usd').value) || 0;
+            appData.rates.eur = parseFloat(document.getElementById('modal-rate-eur').value) || 0;
             saveData();
             closeModal('rate-modal');
-            showToast('Döviz kurları güncelendi.');
+            showToast('Döviz kurları güncellendi.');
             if (currentCategoryId) renderProducts();
         }
 
         function toggleInlinePriceEditBox() {
             if (!canManageCatalog() || !selectedProductForCart) return;
-            const box = document.getElementById('price-edit-box');
-            box.classList.toggle('hidden');
+            document.getElementById('price-edit-box').classList.toggle('hidden');
             document.getElementById('new-custom-price').value = selectedProductForCart.price;
         }
 
@@ -3050,40 +3245,25 @@
             const emptyMsg = document.getElementById('empty-profit-msg');
             const searchTerm = document.getElementById('profit-modal-search').value.toLowerCase().trim();
             if (!tbody) return;
-
             tbody.innerHTML = '';
 
-            const productsWithBuyPrice = (appData.products || []).filter(p => {
-                const hasBuy = p.buyPrice && p.buyPrice > 0;
-                const matchesSearch = !searchTerm || p.name.toLowerCase().includes(searchTerm);
-                return hasBuy && matchesSearch;
-            });
-
-            if (productsWithBuyPrice.length === 0) {
-                emptyMsg.classList.remove('hidden');
-                return;
-            }
+            const productsWithBuyPrice = (appData.products || []).filter(p => (p.buyPrice && p.buyPrice > 0) && (!searchTerm || p.name.toLowerCase().includes(searchTerm)));
+            if (productsWithBuyPrice.length === 0) { emptyMsg.classList.remove('hidden'); return; }
             emptyMsg.classList.add('hidden');
 
             productsWithBuyPrice.forEach(prod => {
                 const sym = getCurrencySymbol(prod.currency);
-                const buy = prod.buyPrice;
-                const sell = prod.price;
-                const profitTL = sell - buy;
-                const profitPercent = buy > 0 ? (profitTL / buy) * 100 : 0;
-
-                const profitColor = profitTL >= 0 ? 'text-emerald-400 font-extrabold' : 'text-rose-400 font-extrabold';
-                const percentColor = profitPercent >= 0 ? 'text-amber-400 font-extrabold' : 'text-rose-400 font-extrabold';
-
+                const profitTL = prod.price - prod.buyPrice;
+                const profitPercent = prod.buyPrice > 0 ? (profitTL / prod.buyPrice) * 100 : 0;
                 const tr = document.createElement('tr');
                 tr.className = 'hover:bg-slate-800/40 transition';
                 tr.innerHTML = `
                     <td class="py-3 px-4 font-semibold text-white">${prod.name}</td>
                     <td class="py-3 px-4 text-center font-bold text-slate-300">${prod.stock} Adet</td>
-                    <td class="py-3 px-4 text-right font-medium text-slate-300">${buy.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ${sym}</td>
-                    <td class="py-3 px-4 text-right font-bold text-white">${sell.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ${sym}</td>
-                    <td class="py-3 px-4 text-right ${profitColor}">+${profitTL.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ${sym}</td>
-                    <td class="py-3 px-4 text-right ${percentColor}">%${profitPercent.toFixed(1)}</td>
+                    <td class="py-3 px-4 text-right font-medium text-slate-300">${prod.buyPrice.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ${sym}</td>
+                    <td class="py-3 px-4 text-right font-bold text-white">${prod.price.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ${sym}</td>
+                    <td class="py-3 px-4 text-right ${profitTL >= 0 ? 'text-emerald-400' : 'text-rose-400'} font-extrabold">+${profitTL.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ${sym}</td>
+                    <td class="py-3 px-4 text-right ${profitPercent >= 0 ? 'text-amber-400' : 'text-rose-400'} font-extrabold">%${profitPercent.toFixed(1)}</td>
                 `;
                 tbody.appendChild(tr);
             });
@@ -3093,20 +3273,17 @@
             const body = document.getElementById('seller-chart-body');
             const chevron = document.getElementById('accordion-chevron');
             const toggleText = document.getElementById('accordion-toggle-text');
-
             if (body.classList.contains('hidden')) {
-                body.classList.remove('hidden');
-                chevron.style.transform = 'rotate(180deg)';
+                body.classList.remove('hidden'); chevron.style.transform = 'rotate(180deg)';
                 if (toggleText) toggleText.innerText = 'Paneli Kapat';
             } else {
-                body.classList.add('hidden');
-                chevron.style.transform = 'rotate(0deg)';
+                body.classList.add('hidden'); chevron.style.transform = 'rotate(0deg)';
                 if (toggleText) toggleText.innerText = 'Paneli Aç';
             }
         }
 
         function renderSellerShareChart() {
-            if (!canAccessOrdersHistory() || isMfgOnlyMode()) return;
+            if (!canViewReports()) return;
             const svg = document.getElementById('seller-donut-svg');
             const headerMiniBar = document.getElementById('header-mini-bar');
             const listContainer = document.getElementById('seller-share-list');
@@ -3117,52 +3294,31 @@
             const metric = document.getElementById('seller-chart-metric').value;
             const period = parseInt(document.getElementById('seller-chart-period').value) || 0;
             const now = new Date();
-
             const sellerStats = {};
-            (appData.sellers || []).forEach(s => {
-                sellerStats[s] = { count: 0, revenue: 0 };
-            });
+            (appData.sellers || []).forEach(s => { sellerStats[s] = { count: 0, revenue: 0 }; });
 
             (appData.orders || []).forEach(order => {
-                if (isOgitekOrder(order)) return;
-                if (order.seller === 'FABRİKA İÇİ') return;
-
+                if (isOgitekOrder(order) || order.seller === 'FABRİKA İÇİ') return;
                 if (period > 0 && order.rawDate) {
-                    const orderDate = new Date(order.rawDate);
-                    const diffDays = (now - orderDate) / (1000 * 60 * 60 * 24);
+                    const diffDays = (now - new Date(order.rawDate)) / (1000 * 60 * 60 * 24);
                     if (diffDays > period) return;
                 }
-
-                const sellerName = order.seller || 'BELİRTİLMEMİŞ';
-                if (!sellerStats[sellerName]) {
-                    sellerStats[sellerName] = { count: 0, revenue: 0 };
-                }
-                sellerStats[sellerName].count += 1;
-                const orderTotal = (order.items || []).reduce((sum, i) => sum + (i.totalTL || 0), 0);
-                sellerStats[sellerName].revenue += orderTotal;
+                const sName = order.seller || 'BELİRTİLMEMİŞ';
+                if (!sellerStats[sName]) sellerStats[sName] = { count: 0, revenue: 0 };
+                sellerStats[sName].count += 1;
+                sellerStats[sName].revenue += (order.items || []).reduce((sum, i) => sum + (i.totalTL || 0), 0);
             });
 
             const entries = Object.entries(sellerStats).map(([name, data]) => ({
-                name,
-                count: data.count,
-                revenue: data.revenue,
+                name, count: data.count, revenue: data.revenue,
                 val: metric === 'revenue' ? data.revenue : data.count
             })).sort((a, b) => b.val - a.val);
 
             const grandTotal = entries.reduce((sum, e) => sum + e.val, 0);
+            centerLabel.innerText = metric === 'revenue' ? 'Toplam Ciro' : 'Toplam';
+            centerValue.innerText = metric === 'revenue' ? `${grandTotal.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} ₺` : `${grandTotal} Adet`;
 
-            if (metric === 'revenue') {
-                centerLabel.innerText = 'Toplam Ciro';
-                centerValue.innerText = `${grandTotal.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} ₺`;
-            } else {
-                centerLabel.innerText = 'Toplam';
-                centerValue.innerText = `${grandTotal} Adet`;
-            }
-
-            svg.innerHTML = '';
-            headerMiniBar.innerHTML = '';
-            listContainer.innerHTML = '';
-
+            svg.innerHTML = ''; headerMiniBar.innerHTML = ''; listContainer.innerHTML = '';
             const bgCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
             bgCircle.setAttribute('cx', '18'); bgCircle.setAttribute('cy', '18'); bgCircle.setAttribute('r', '15.9155');
             bgCircle.setAttribute('fill', 'transparent'); bgCircle.setAttribute('stroke', '#1e293b'); bgCircle.setAttribute('stroke-width', '4');
@@ -3170,20 +3326,14 @@
 
             if (grandTotal === 0) {
                 headerMiniBar.innerHTML = `<div class="w-full h-full bg-slate-800"></div>`;
-                listContainer.innerHTML = `
-                    <div class="col-span-2 text-center py-4 text-slate-400 text-xs bg-slate-800/40 rounded-lg">
-                        Seçilen dönem için henüz satış verisi bulunmuyor.
-                    </div>
-                `;
+                listContainer.innerHTML = `<div class="col-span-2 text-center py-4 text-slate-400 text-xs bg-slate-800/40 rounded-lg">Seçilen dönem için henüz satış verisi bulunmuyor.</div>`;
                 return;
             }
 
             let cumulativePercent = 0;
-
             entries.forEach((entry, idx) => {
                 const color = chartColors[idx % chartColors.length];
                 const percent = (entry.val / grandTotal) * 100;
-
                 if (percent > 0) {
                     const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
                     circle.setAttribute('cx', '18'); circle.setAttribute('cy', '18'); circle.setAttribute('r', '15.9155');
@@ -3192,19 +3342,14 @@
                     circle.setAttribute('stroke-dashoffset', `${-cumulativePercent}`);
                     svg.appendChild(circle);
                     cumulativePercent += percent;
-
                     const seg = document.createElement('div');
                     seg.className = 'h-full transition-all duration-300';
-                    seg.style.width = `${percent}%`;
-                    seg.style.backgroundColor = color;
-                    seg.title = `${entry.name}: %${percent.toFixed(1)}`;
+                    seg.style.width = `${percent}%`; seg.style.backgroundColor = color;
                     headerMiniBar.appendChild(seg);
                 }
-
                 const rankBadge = idx === 0 && entry.val > 0
                     ? `<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 text-[9px] font-extrabold border border-amber-500/40">1. LİDER</span>`
                     : `<span class="text-[10px] font-bold text-slate-500">#${idx + 1}</span>`;
-
                 const row = document.createElement('div');
                 row.className = 'bg-slate-800/50 hover:bg-slate-800/80 border border-slate-700/50 rounded-lg p-2.5 transition flex flex-col justify-between';
                 row.innerHTML = `
@@ -3228,18 +3373,13 @@
         function saveNewProductPrice() {
             if (!canManageCatalog() || !selectedProductForCart) return;
             const newPrice = parseFloat(document.getElementById('new-custom-price').value);
-            if (isNaN(newPrice) || newPrice < 0) {
-                showToast('Geçerli bir fiyat girin!', 'error');
-                return;
-            }
-
+            if (isNaN(newPrice) || newPrice < 0) { showToast('Geçerli bir fiyat girin!', 'error'); return; }
             const prod = appData.products.find(p => p.id === selectedProductForCart.id);
             if (prod) {
                 prod.price = newPrice;
                 selectedProductForCart.price = newPrice;
                 saveData();
-                const unitTLKDV = calculateTLPrice(newPrice, prod.currency) * 1.20;
-                document.getElementById('modal-prod-unit-price').innerText = `${unitTLKDV.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺`;
+                document.getElementById('modal-prod-unit-price').innerText = `${(calculateTLPrice(newPrice, prod.currency) * 1.20).toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺`;
                 calculateModalTotal();
                 document.getElementById('price-edit-box').classList.add('hidden');
                 showToast('Ürün fiyatı güncellendi!');
@@ -3263,18 +3403,12 @@
         }
 
         function updateBadges() {
-            const totalCartItems = cart.reduce((sum, item) => sum + item.qty, 0);
-            document.getElementById('cart-badge').innerText = totalCartItems;
-
+            document.getElementById('cart-badge').innerText = cart.reduce((sum, item) => sum + item.qty, 0);
             const allOrders = appData.orders || [];
-            const regularSalesCount = allOrders.filter(o => !isOgitekOrder(o)).length;
-            const ogitekCount = allOrders.filter(o => isOgitekOrder(o)).length;
-
             const ordersBadge = document.getElementById('orders-badge');
-            if (ordersBadge) ordersBadge.innerText = regularSalesCount;
-
+            if (ordersBadge) ordersBadge.innerText = allOrders.filter(o => !isOgitekOrder(o)).length;
             const orderModeBadge = document.getElementById('order-mode-badge');
-            if (orderModeBadge) orderModeBadge.innerText = ogitekCount;
+            if (orderModeBadge) orderModeBadge.innerText = allOrders.filter(o => isOgitekOrder(o)).length;
         }
 
         function printAllStockList() {
@@ -3282,107 +3416,23 @@
             const printArea = document.getElementById('print-area');
             const products = appData.products || [];
             const categories = appData.categories || [];
+            if (products.length === 0) { showToast('Yazdırılacak ürün bulunmuyor!', 'error'); return; }
 
-            if (products.length === 0) {
-                showToast('Yazdırılacak ürün bulunmuyor!', 'error');
-                return;
-            }
-
-            let rowsHTML = '';
-            let globalItemCount = 0;
-            let globalTotalStock = 0;
-
+            let rowsHTML = '', globalItemCount = 0, globalTotalStock = 0;
             categories.forEach(cat => {
                 const subCatIds = categories.filter(sc => sc.parentId === cat.id).map(sc => sc.id);
                 const validCatIds = [cat.id, ...subCatIds];
                 const catProducts = products.filter(p => validCatIds.includes(p.categoryId));
-
                 if (catProducts.length > 0) {
-                    rowsHTML += `
-                        <tr style="background: #e2e8f0; font-weight: bold;">
-                            <td colspan="4" style="padding: 8px 10px; font-size: 14px; color: #1e293b; border-bottom: 2px solid #cbd5e1;">
-                                KATEGORİ: ${cat.name}
-                            </td>
-                        </tr>
-                    `;
-
+                    rowsHTML += `<tr style="background: #e2e8f0; font-weight: bold;"><td colspan="4" style="padding: 8px 10px; font-size: 14px; color: #1e293b; border-bottom: 2px solid #cbd5e1;">KATEGORİ: ${cat.name}</td></tr>`;
                     catProducts.forEach((prod, idx) => {
-                        globalItemCount++;
-                        globalTotalStock += prod.stock;
-                        const totalWithKDV = calculateTLPrice(prod.price, prod.currency) * 1.20;
-                        rowsHTML += `
-                            <tr style="border-bottom: 1px solid #e2e8f0;">
-                                <td style="padding: 8px 10px; text-align: center; color: #64748b;">${idx + 1}</td>
-                                <td style="padding: 8px 10px; font-weight: bold; color: #0f172a;">${prod.name}</td>
-                                <td style="padding: 8px 10px; text-align: center; font-weight: bold; color: #047857;">${prod.stock} Adet</td>
-                                <td style="padding: 8px 10px; text-align: right; font-weight: bold; color: #d97706;">${totalWithKDV.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺ (KDV Dahil)</td>
-                            </tr>
-                        `;
+                        globalItemCount++; globalTotalStock += prod.stock;
+                        rowsHTML += `<tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 10px; text-align: center;">${idx + 1}</td><td style="padding: 8px 10px; font-weight: bold;">${prod.name}</td><td style="padding: 8px 10px; text-align: center; font-weight: bold; color: #047857;">${prod.stock} Adet</td><td style="padding: 8px 10px; text-align: right; font-weight: bold; color: #d97706;">${(calculateTLPrice(prod.price, prod.currency) * 1.20).toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺ (KDV Dahil)</td></tr>`;
                     });
                 }
             });
 
-            const assignedIds = new Set(categories.map(c => c.id));
-            const orphanProducts = products.filter(p => !assignedIds.has(p.categoryId));
-            if (orphanProducts.length > 0) {
-                rowsHTML += `
-                    <tr style="background: #fee2e2; font-weight: bold;">
-                        <td colspan="4" style="padding: 8px 10px; font-size: 14px; color: #991b1b; border-bottom: 2px solid #fecaca;">
-                            KATEGORİSİZ / DİĞER ÜRÜNLER
-                        </td>
-                    </tr>
-                `;
-                orphanProducts.forEach((prod, idx) => {
-                    globalItemCount++;
-                    globalTotalStock += prod.stock;
-                    const totalWithKDV = calculateTLPrice(prod.price, prod.currency) * 1.20;
-                    rowsHTML += `
-                        <tr style="border-bottom: 1px solid #e2e8f0;">
-                            <td style="padding: 8px 10px; text-align: center; color: #64748b;">${idx + 1}</td>
-                            <td style="padding: 8px 10px; font-weight: bold; color: #0f172a;">${prod.name}</td>
-                            <td style="padding: 8px 10px; text-align: center; font-weight: bold; color: #047857;">${prod.stock} Adet</td>
-                            <td style="padding: 8px 10px; text-align: right; font-weight: bold; color: #d97706;">${totalWithKDV.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺ (KDV Dahil)</td>
-                        </tr>
-                    `;
-                });
-            }
-
-            const nowStr = new Date().toLocaleString('tr-TR');
-
-            printArea.innerHTML = `
-                <div style="font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; color: black; background: white; padding: 20px;">
-                    <div style="display: flex; justify-content: space-between; border-bottom: 2px solid #333; padding-bottom: 15px; margin-bottom: 20px;">
-                        <div>
-                            <h2 style="margin: 0; font-size: 22px; color: #111;">HASIRCILAR</h2>
-                            <p style="margin: 5px 0 0 0; font-size: 14px; color: #555;">GENEL STOK RAPORU VE LİSTESİ (%20 KDV DAHİL)</p>
-                        </div>
-                        <div style="text-align: right; font-size: 13px;">
-                            <p style="margin: 0;"><b>Tarih:</b> ${nowStr}</p>
-                            <p style="margin: 4px 0 0 0;"><b>Toplam Ürün Çeşidi:</b> ${globalItemCount}</p>
-                        </div>
-                    </div>
-
-                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 13px;">
-                        <thead>
-                            <tr style="background: #f1f5f9; border-bottom: 2px solid #94a3b8;">
-                                <th style="padding: 10px; text-align: center; width: 50px;">#</th>
-                                <th style="padding: 10px; text-align: left;">Ürün / Model Adı</th>
-                                <th style="padding: 10px; text-align: center; width: 120px;">Mevcut Stok</th>
-                                <th style="padding: 10px; text-align: right; width: 160px;">Toplam Satış (KDV Dahil)</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${rowsHTML}
-                        </tbody>
-                    </table>
-
-                    <div style="display: flex; justify-content: space-between; align-items: center; border-top: 2px solid #333; padding-top: 15px; font-size: 15px;">
-                        <div><b>Genel Toplam Stok Miktarı:</b> <span style="color: #047857; font-weight: bold;">${globalTotalStock} Adet</span></div>
-                        <div><b>Rapor Oluşturan:</b> Hasırcılar</div>
-                    </div>
-                </div>
-            `;
-
+            printArea.innerHTML = `<div style="font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; color: black; background: white; padding: 20px;"><div style="display: flex; justify-content: space-between; border-bottom: 2px solid #333; padding-bottom: 15px; margin-bottom: 20px;"><div><h2 style="margin: 0; font-size: 22px;">HASIRCILAR</h2><p style="margin: 5px 0 0 0; font-size: 14px; color: #555;">GENEL STOK RAPORU</p></div><div style="text-align: right; font-size: 13px;"><p style="margin: 0;"><b>Tarih:</b> ${new Date().toLocaleString('tr-TR')}</p><p style="margin: 4px 0 0 0;"><b>Toplam Ürün Çeşidi:</b> ${globalItemCount}</p></div></div><table style="width: 100%; border-collapse: collapse; font-size: 13px;"><tbody>${rowsHTML}</tbody></table><div style="margin-top: 15px; border-top: 2px solid #333; padding-top: 12px;"><b>Genel Toplam Stok:</b> ${globalTotalStock} Adet</div></div>`;
             window.print();
         }
 
@@ -3394,47 +3444,27 @@
             const currency = document.getElementById('prod-currency').value;
             const mode = document.querySelector('input[name="add-price-mode"]:checked').value;
             const isKdvIncluded = document.getElementById('prod-kdv-included').checked;
-
-            let buyPrice = 0;
-            let profitRate = 0;
-            let rawSellPrice = 0;
-            let isAutoCalc = false;
+            let buyPrice = 0, profitRate = 0, rawSellPrice = 0, isAutoCalc = false;
 
             if (mode === 'direct') {
                 buyPrice = parseFloat(document.getElementById('prod-direct-buy').value) || 0;
                 rawSellPrice = parseFloat(document.getElementById('prod-direct-price').value);
-                if (isNaN(rawSellPrice) || rawSellPrice < 0) {
-                    showToast('Lütfen geçerli bir satış fiyatı girin!', 'error');
-                    return;
-                }
+                if (isNaN(rawSellPrice) || rawSellPrice < 0) { showToast('Geçerli bir satış fiyatı girin!', 'error'); return; }
             } else {
                 buyPrice = parseFloat(document.getElementById('prod-buy-price').value);
                 profitRate = parseFloat(document.getElementById('prod-profit-rate').value) || 0;
-                if (isNaN(buyPrice) || buyPrice <= 0) {
-                    showToast('Lütfen geçerli bir alış/geliş fiyatı girin!', 'error');
-                    return;
-                }
+                if (isNaN(buyPrice) || buyPrice <= 0) { showToast('Geçerli bir alış fiyatı girin!', 'error'); return; }
                 rawSellPrice = buyPrice * (1 + profitRate / 100);
                 isAutoCalc = true;
             }
 
-            const basePrice = isKdvIncluded ? (rawSellPrice / 1.20) : rawSellPrice;
-            const baseBuyPrice = (isKdvIncluded && buyPrice > 0) ? (buyPrice / 1.20) : buyPrice;
-
             if(!appData.products) appData.products = [];
             appData.products.push({
-                id: 'prod_' + Date.now(),
-                categoryId: currentCategoryId,
-                name, 
-                stock, 
-                buyPrice: parseFloat(baseBuyPrice.toFixed(4)), 
-                price: parseFloat(basePrice.toFixed(4)), 
-                currency, 
-                isAutoCalc, 
-                profitRate,
-                isKdvIncluded
+                id: 'prod_' + Date.now(), categoryId: currentCategoryId, name, stock,
+                buyPrice: parseFloat(((isKdvIncluded && buyPrice > 0) ? (buyPrice / 1.20) : buyPrice).toFixed(4)),
+                price: parseFloat((isKdvIncluded ? (rawSellPrice / 1.20) : rawSellPrice).toFixed(4)),
+                currency, isAutoCalc, profitRate, isKdvIncluded
             });
-
             saveData();
             document.getElementById('prod-name').value = '';
             document.getElementById('prod-direct-buy').value = '';
@@ -3444,11 +3474,7 @@
             showToast('Ürün buluta eklendi.');
         }
 
-        function getCurrencySymbol(curr) {
-            if (curr === 'USD') return '$';
-            if (curr === 'EUR') return '€';
-            return '₺';
-        }
+        function getCurrencySymbol(curr) { return curr === 'USD' ? '$' : (curr === 'EUR' ? '€' : '₺'); }
 
         function toggleAddProductCard() {
             if (!canManageCatalog()) return;
@@ -3462,9 +3488,7 @@
                 document.getElementById('add-direct-profit-val').innerText = 'Alış girilmedi';
                 card.classList.remove('hidden');
                 document.getElementById('prod-name').focus();
-            } else {
-                card.classList.add('hidden');
-            }
+            } else card.classList.add('hidden');
         }
 
         function renderProducts() {
@@ -3480,24 +3504,15 @@
             const loggedIn = isAuthenticatedUser();
 
             syncKdvColumnHeaders();
-
             const subCatIds = categories.filter(c => c.parentId === currentCategoryId).map(c => c.id);
             const validCatIds = [currentCategoryId, ...subCatIds];
-
-            const filtered = products.filter(p => 
-                validCatIds.includes(p.categoryId) && 
-                p.name.toLowerCase().includes(searchTerm)
-            );
+            const filtered = products.filter(p => validCatIds.includes(p.categoryId) && p.name.toLowerCase().includes(searchTerm));
 
             tbody.innerHTML = '';
-            if (filtered.length === 0) {
-                emptyMsg.classList.remove('hidden');
-                return;
-            }
+            if (filtered.length === 0) { emptyMsg.classList.remove('hidden'); return; }
             emptyMsg.classList.add('hidden');
 
             const anyKdvVisible = isAdmin && (showAllKdvDetails || expandedKdvProductIds.size > 0);
-
             filtered.forEach((prod, index) => {
                 const sym = getCurrencySymbol(prod.currency);
                 const tlPriceBase = calculateTLPrice(prod.price, prod.currency);
@@ -3507,135 +3522,61 @@
 
                 const stockBadge = prod.stock > 5 
                     ? `<span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 font-bold text-xs">${prod.stock} Adet</span>`
-                    : prod.stock > 0 
-                        ? `<span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 font-bold text-xs">Kritik: ${prod.stock} Adet</span>`
-                        : `<span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-400 font-bold text-xs">Tükendi</span>`;
+                    : prod.stock > 0 ? `<span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 font-bold text-xs">Kritik: ${prod.stock} Adet</span>`
+                    : `<span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-400 font-bold text-xs">Tükendi</span>`;
 
-                const stockCellHTML = showStock
-                    ? `<td class="py-4 px-4 text-center">${stockBadge}</td>`
-                    : '';
-
+                const stockCellHTML = showStock ? `<td class="py-4 px-4 text-center">${stockBadge}</td>` : '';
                 let categoryCellHTML = '';
                 if (isAdmin && showAllKdvDetails) {
                     if (activeCategoryEditProdId === prod.id) {
                         let categoryOptionsHTML = '';
                         categories.forEach(cat => {
                             if (!cat.parentId) {
-                                const isSelected = prod.categoryId === cat.id ? 'selected' : '';
-                                categoryOptionsHTML += `<option value="${cat.id}" ${isSelected}>📁 ${cat.name}</option>`;
-                                
-                                const subCats = categories.filter(sub => sub.parentId === cat.id);
-                                subCats.forEach(sub => {
-                                    const isSubSelected = prod.categoryId === sub.id ? 'selected' : '';
-                                    categoryOptionsHTML += `<option value="${sub.id}" ${isSubSelected}>&nbsp;&nbsp;&nbsp;&nbsp;↳ ${cat.name} / ${sub.name}</option>`;
+                                categoryOptionsHTML += `<option value="${cat.id}" ${prod.categoryId === cat.id ? 'selected' : ''}>📁 ${cat.name}</option>`;
+                                categories.filter(sub => sub.parentId === cat.id).forEach(sub => {
+                                    categoryOptionsHTML += `<option value="${sub.id}" ${prod.categoryId === sub.id ? 'selected' : ''}>&nbsp;&nbsp;&nbsp;&nbsp;↳ ${cat.name} / ${sub.name}</option>`;
                                 });
                             }
                         });
-                        categoryCellHTML = `
-                            <td class="py-4 px-4 text-center">
-                                <select id="inline-cat-select-${prod.id}" onchange="updateProductCategoryQuick('${prod.id}', this.value)" onblur="activeCategoryEditProdId = null; renderProducts();" class="px-2.5 py-1.5 bg-slate-900 border border-sky-500 rounded-xl text-xs text-amber-400 font-bold focus:outline-none max-w-[210px]">
-                                    ${categoryOptionsHTML}
-                                </select>
-                            </td>
-                        `;
+                        categoryCellHTML = `<td class="py-4 px-4 text-center"><select id="inline-cat-select-${prod.id}" onchange="updateProductCategoryQuick('${prod.id}', this.value)" onblur="activeCategoryEditProdId = null; renderProducts();" class="px-2.5 py-1.5 bg-slate-900 border border-sky-500 rounded-xl text-xs text-amber-400 font-bold focus:outline-none max-w-[210px]">${categoryOptionsHTML}</select></td>`;
                     } else {
-                        const catLabel = getCategoryDisplayPath(prod.categoryId);
-                        categoryCellHTML = `
-                            <td class="py-4 px-4 text-center">
-                                <button type="button" onclick="toggleInlineCategorySelect('${prod.id}')" title="Kategoriyi değiştirmek için tıklayın" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 hover:border-amber-500/50 text-xs font-semibold text-slate-200 hover:text-amber-400 transition">
-                                    <span>${catLabel}</span>
-                                    <i class="fa-solid fa-chevron-down text-[10px] text-amber-400"></i>
-                                </button>
-                            </td>
-                        `;
+                        categoryCellHTML = `<td class="py-4 px-4 text-center"><button type="button" onclick="toggleInlineCategorySelect('${prod.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 hover:text-amber-400 transition"><span>${getCategoryDisplayPath(prod.categoryId)}</span><i class="fa-solid fa-chevron-down text-[10px] text-amber-400"></i></button></td>`;
                     }
                 }
 
-                const exKdvCellHTML = anyKdvVisible
-                    ? `<td class="py-4 px-4 text-right font-medium text-slate-200">${rowKdvVisible ? `${prod.price.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${sym}` : '<span class="text-slate-600 text-xs">—</span>'}</td>`
-                    : '';
-
-                const kdvAmtCellHTML = anyKdvVisible
-                    ? `<td class="py-4 px-4 text-right font-semibold text-sky-400">${rowKdvVisible ? `+${kdvTL.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ₺` : '<span class="text-slate-600 text-xs">—</span>'}</td>`
-                    : '';
-
-                const dragCellHTML = !isAdmin ? '' : `
-                    <td class="py-4 px-3 text-center">
-                        <div class="drag-handle text-slate-500 hover:text-amber-400 cursor-grab active:cursor-grabbing p-1" title="Tut ve Sürükle">
-                            <i class="fa-solid fa-grip-vertical"></i>
-                        </div>
-                    </td>
-                `;
+                const exKdvCellHTML = anyKdvVisible ? `<td class="py-4 px-4 text-right font-medium text-slate-200">${rowKdvVisible ? `${prod.price.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${sym}` : '—'}</td>` : '';
+                const kdvAmtCellHTML = anyKdvVisible ? `<td class="py-4 px-4 text-right font-semibold text-sky-400">${rowKdvVisible ? `+${kdvTL.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ₺` : '—'}</td>` : '';
+                const dragCellHTML = !isAdmin ? '' : `<td class="py-4 px-3 text-center"><div class="drag-handle text-slate-500 hover:text-amber-400 p-1"><i class="fa-solid fa-grip-vertical"></i></div></td>`;
 
                 const priceTextHTML = isAdmin
-                    ? `<button type="button" onclick="toggleRowKdvDetail('${prod.id}')" title="KDV Hariç ve KDV (%20) detayını aç/kapat" class="inline-flex items-center justify-end gap-1.5 font-extrabold text-amber-400 hover:text-amber-300 text-xl transition cursor-pointer">
-                           <span>${totalWithKDV.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ₺</span>
-                           <i class="fa-solid ${rowKdvVisible ? 'fa-chevron-up' : 'fa-chevron-down'} text-xs text-sky-400"></i>
-                       </button>`
+                    ? `<button type="button" onclick="toggleRowKdvDetail('${prod.id}')" class="inline-flex items-center justify-end gap-1.5 font-extrabold text-amber-400 text-xl"><span>${totalWithKDV.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ₺</span><i class="fa-solid ${rowKdvVisible ? 'fa-chevron-up' : 'fa-chevron-down'} text-xs text-sky-400"></i></button>`
                     : `<span class="inline-flex items-center justify-end font-extrabold text-amber-400 text-xl">${totalWithKDV.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ₺</span>`;
 
-                const priceCellHTML = showPrices
-                    ? `<td class="py-4 px-4 text-right">${priceTextHTML}</td>`
-                    : '';
-
-                const cartBtnHTML = showCart
-                    ? `<button type="button" onclick="openAddToCartModal('${prod.id}')" ${prod.stock <= 0 ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:bg-slate-800 disabled:text-slate-600 text-slate-950 font-bold text-xs transition flex items-center gap-1.5 shadow-md"><i class="fa-solid fa-cart-plus"></i> Sepet</button>`
-                    : '';
-
-                const adminActionBtnsHTML = isAdmin ? `
-                    <button type="button" onclick="openEditProductModal('${prod.id}')" title="Ürünü Düzenle" class="p-2 text-slate-400 hover:text-amber-400 transition bg-slate-800 hover:bg-slate-700 rounded-lg"><i class="fa-solid fa-pen-to-square"></i></button>
-                    <button type="button" onclick="deleteProduct('${prod.id}')" title="Ürünü Sil" class="p-2 text-slate-500 hover:text-rose-500 transition bg-slate-800 hover:bg-slate-700 rounded-lg"><i class="fa-solid fa-trash"></i></button>
-                ` : '';
-
-                const actionsCellHTML = !loggedIn ? '' : `
-                    <td class="py-4 px-4 text-right">
-                        <div class="inline-flex items-center justify-end gap-2">
-                            ${cartBtnHTML}
-                            ${adminActionBtnsHTML}
-                        </div>
-                    </td>
-                `;
+                const priceCellHTML = showPrices ? `<td class="py-4 px-4 text-right">${priceTextHTML}</td>` : '';
+                const cartBtnHTML = showCart ? `<button type="button" onclick="openAddToCartModal('${prod.id}')" ${prod.stock <= 0 ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:bg-slate-800 disabled:text-slate-600 text-slate-950 font-bold text-xs transition flex items-center gap-1.5 shadow-md"><i class="fa-solid fa-cart-plus"></i> Sepet</button>` : '';
+                const adminActionBtnsHTML = isAdmin ? `<button type="button" onclick="openEditProductModal('${prod.id}')" class="p-2 text-slate-400 hover:text-amber-400 bg-slate-800 rounded-lg"><i class="fa-solid fa-pen-to-square"></i></button><button type="button" onclick="deleteProduct('${prod.id}')" class="p-2 text-slate-500 hover:text-rose-500 bg-slate-800 rounded-lg"><i class="fa-solid fa-trash"></i></button>` : '';
+                const actionsCellHTML = !loggedIn ? '' : `<td class="py-4 px-4 text-right"><div class="inline-flex items-center justify-end gap-2">${cartBtnHTML}${adminActionBtnsHTML}</div></td>`;
 
                 const tr = document.createElement('tr');
                 tr.className = 'draggable-row hover:bg-slate-800/40 transition';
                 tr.setAttribute('draggable', isAdmin && searchTerm === '');
-                tr.setAttribute('data-id', prod.id);
-
                 if (isAdmin) {
                     tr.addEventListener('dragstart', () => { draggedRowIndex = index; tr.classList.add('dragging'); });
                     tr.addEventListener('dragend', () => { tr.classList.remove('dragging'); });
                     tr.addEventListener('dragover', (e) => { e.preventDefault(); });
                     tr.addEventListener('drop', (e) => {
                         e.preventDefault();
-                        if (searchTerm !== '') return;
-                        const targetIndex = index;
-                        if (draggedRowIndex === null || draggedRowIndex === targetIndex) return;
-
+                        if (searchTerm !== '' || draggedRowIndex === null || draggedRowIndex === index) return;
                         const allProducts = appData.products;
                         const catProducts = allProducts.filter(p => validCatIds.includes(p.categoryId));
                         const movedItem = catProducts[draggedRowIndex];
                         catProducts.splice(draggedRowIndex, 1);
-                        catProducts.splice(targetIndex, 0, movedItem);
-
-                        const otherProducts = allProducts.filter(p => !validCatIds.includes(p.categoryId));
-                        appData.products = [...otherProducts, ...catProducts];
-
-                        saveData();
-                        renderProducts();
-                        showToast('Ürün sıralaması güncellendi!');
+                        catProducts.splice(index, 0, movedItem);
+                        appData.products = [...allProducts.filter(p => !validCatIds.includes(p.categoryId)), ...catProducts];
+                        saveData(); renderProducts(); showToast('Ürün sıralaması güncellendi!');
                     });
                 }
-
-                tr.innerHTML = `
-                    ${dragCellHTML}
-                    <td class="py-4 px-4 font-semibold text-white">${prod.name}</td>
-                    ${categoryCellHTML}
-                    ${stockCellHTML}
-                    ${exKdvCellHTML}
-                    ${kdvAmtCellHTML}
-                    ${priceCellHTML}
-                    ${actionsCellHTML}
-                `;
+                tr.innerHTML = `${dragCellHTML}<td class="py-4 px-4 font-semibold text-white">${prod.name}</td>${categoryCellHTML}${stockCellHTML}${exKdvCellHTML}${kdvAmtCellHTML}${priceCellHTML}${actionsCellHTML}`;
                 tbody.appendChild(tr);
             });
         }
@@ -3644,34 +3585,22 @@
             if (!canManageCatalog()) return;
             const prod = (appData.products || []).find(p => p.id === prodId);
             if (!prod) return;
-
             const isKdvInc = !!prod.isKdvIncluded;
             const factor = isKdvInc ? 1.20 : 1;
-
             document.getElementById('edit-prod-id').value = prod.id;
             document.getElementById('edit-prod-name').value = prod.name;
             document.getElementById('edit-prod-stock').value = prod.stock;
             document.getElementById('edit-prod-currency').value = prod.currency || 'TL';
-
             document.getElementById('edit-prod-kdv-included').checked = isKdvInc;
-
-            const shownPrice = prod.price * factor;
-            const shownBuy = (prod.buyPrice && prod.buyPrice > 0) ? (prod.buyPrice * factor) : 0;
-
-            document.getElementById('edit-prod-direct-buy').value = (shownBuy > 0 && !prod.isAutoCalc) ? shownBuy.toFixed(2) : '';
-            document.getElementById('edit-prod-direct-price').value = shownPrice.toFixed(2);
-            document.getElementById('edit-prod-buy').value = shownBuy > 0 ? shownBuy.toFixed(2) : '';
+            document.getElementById('edit-prod-direct-buy').value = (prod.buyPrice > 0 && !prod.isAutoCalc) ? (prod.buyPrice * factor).toFixed(2) : '';
+            document.getElementById('edit-prod-direct-price').value = (prod.price * factor).toFixed(2);
+            document.getElementById('edit-prod-buy').value = prod.buyPrice > 0 ? (prod.buyPrice * factor).toFixed(2) : '';
             document.getElementById('edit-prod-profit-rate').value = prod.profitRate || 35;
-
             if (prod.isAutoCalc && prod.buyPrice > 0) {
-                document.querySelector('input[name="edit-price-mode"][value="auto"]').checked = true;
-                setEditPriceMode('auto');
+                document.querySelector('input[name="edit-price-mode"][value="auto"]').checked = true; setEditPriceMode('auto');
             } else {
-                document.querySelector('input[name="edit-price-mode"][value="direct"]').checked = true;
-                setEditPriceMode('direct');
-                calculateEditDirectProfit();
+                document.querySelector('input[name="edit-price-mode"][value="direct"]').checked = true; setEditPriceMode('direct'); calculateEditDirectProfit();
             }
-
             document.getElementById('edit-product-modal').classList.remove('hidden');
         }
 
@@ -3684,77 +3613,49 @@
             const currency = document.getElementById('edit-prod-currency').value;
             const mode = document.querySelector('input[name="edit-price-mode"]:checked').value;
             const isKdvIncluded = document.getElementById('edit-prod-kdv-included').checked;
-
-            let buyPrice = 0;
-            let profitRate = 0;
-            let rawSellPrice = 0;
-            let isAutoCalc = false;
+            let buyPrice = 0, profitRate = 0, rawSellPrice = 0, isAutoCalc = false;
 
             if (mode === 'direct') {
                 buyPrice = parseFloat(document.getElementById('edit-prod-direct-buy').value) || 0;
                 rawSellPrice = parseFloat(document.getElementById('edit-prod-direct-price').value);
-                if (isNaN(rawSellPrice) || rawSellPrice < 0) {
-                    showToast('Lütfen geçerli bir satış fiyatı girin!', 'error');
-                    return;
-                }
+                if (isNaN(rawSellPrice) || rawSellPrice < 0) { showToast('Geçerli bir satış fiyatı girin!', 'error'); return; }
             } else {
                 buyPrice = parseFloat(document.getElementById('edit-prod-buy').value);
                 profitRate = parseFloat(document.getElementById('edit-prod-profit-rate').value) || 0;
-                if (isNaN(buyPrice) || buyPrice <= 0) {
-                    showToast('Lütfen geçerli bir alış/geliş fiyatı girin!', 'error');
-                    return;
-                }
-                rawSellPrice = buyPrice * (1 + profitRate / 100);
-                isAutoCalc = true;
+                if (isNaN(buyPrice) || buyPrice <= 0) { showToast('Geçerli bir alış fiyatı girin!', 'error'); return; }
+                rawSellPrice = buyPrice * (1 + profitRate / 100); isAutoCalc = true;
             }
-
-            const basePrice = isKdvIncluded ? (rawSellPrice / 1.20) : rawSellPrice;
-            const baseBuyPrice = (isKdvIncluded && buyPrice > 0) ? (buyPrice / 1.20) : buyPrice;
 
             const prod = (appData.products || []).find(p => p.id === prodId);
             if (prod) {
-                prod.name = name;
-                prod.stock = isNaN(stock) ? 0 : stock;
-                prod.buyPrice = parseFloat(baseBuyPrice.toFixed(4));
-                prod.price = parseFloat(basePrice.toFixed(4));
-                prod.currency = currency;
-                prod.isAutoCalc = isAutoCalc;
-                prod.profitRate = profitRate;
-                prod.isKdvIncluded = isKdvIncluded;
-
-                saveData();
-                closeModal('edit-product-modal');
-                showToast('Ürün başarıyla güncellendi!');
-                if (currentCategoryId) renderProducts();
-                renderHomeGlobalSearch();
+                prod.name = name; prod.stock = isNaN(stock) ? 0 : stock;
+                prod.buyPrice = parseFloat(((isKdvIncluded && buyPrice > 0) ? (buyPrice / 1.20) : buyPrice).toFixed(4));
+                prod.price = parseFloat((isKdvIncluded ? (rawSellPrice / 1.20) : rawSellPrice).toFixed(4));
+                prod.currency = currency; prod.isAutoCalc = isAutoCalc; prod.profitRate = profitRate; prod.isKdvIncluded = isKdvIncluded;
+                saveData(); closeModal('edit-product-modal'); showToast('Ürün güncellendi!');
+                if (currentCategoryId) renderProducts(); renderHomeGlobalSearch();
             }
         }
 
         function deleteProduct(prodId) {
             if (!canManageCatalog()) return;
             const prod = (appData.products || []).find(p => p.id === prodId);
-            if (!prod) return;
-            if (!confirm(`"${prod.name}" ürününü kalıcı olarak silmek istiyor musunuz?`)) return;
+            if (!prod || !confirm(`"${prod.name}" ürününü silmek istiyor musunuz?`)) return;
             appData.products = appData.products.filter(p => p.id !== prodId);
-            saveData();
-            showToast('Ürün silindi.');
-            if (currentCategoryId) renderProducts();
-            renderHomeGlobalSearch();
+            saveData(); showToast('Ürün silindi.');
+            if (currentCategoryId) renderProducts(); renderHomeGlobalSearch();
         }
 
         function openAddToCartModal(prodId) {
             if (!canUseCart()) return;
             const prod = appData.products.find(p => p.id === prodId);
             if (!prod || prod.stock <= 0) return;
-
             selectedProductForCart = prod;
             document.getElementById('modal-prod-name').innerText = prod.name;
-            const unitTLKDV = calculateTLPrice(prod.price, prod.currency) * 1.20;
-            document.getElementById('modal-prod-unit-price').innerText = `${unitTLKDV.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺ (KDV Dahil)`;
+            document.getElementById('modal-prod-unit-price').innerText = `${(calculateTLPrice(prod.price, prod.currency) * 1.20).toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺ (KDV Dahil)`;
             document.getElementById('modal-prod-stock').innerText = `${prod.stock} Adet`;
             document.getElementById('modal-prod-qty').value = 1;
             document.getElementById('modal-prod-qty').max = prod.stock;
-
             document.getElementById('price-edit-box').classList.add('hidden');
             calculateModalTotal();
             document.getElementById('add-to-cart-modal').classList.remove('hidden');
@@ -3763,53 +3664,20 @@
         function calculateModalTotal() {
             if (!selectedProductForCart) return;
             const qtyInput = document.getElementById('modal-prod-qty');
-            let qty = parseInt(qtyInput.value) || 1;
-
-            if (qty > selectedProductForCart.stock) {
-                qty = selectedProductForCart.stock;
-                qtyInput.value = qty;
-            }
-            if (qty < 1) {
-                qty = 1;
-                qtyInput.value = 1;
-            }
-
-            const unitTL = calculateTLPrice(selectedProductForCart.price, selectedProductForCart.currency);
-            const totalTL = unitTL * 1.20 * qty;
-
-            document.getElementById('modal-total-price').innerText = `${totalTL.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺`;
+            let qty = Math.min(Math.max(parseInt(qtyInput.value) || 1, 1), selectedProductForCart.stock);
+            qtyInput.value = qty;
+            document.getElementById('modal-total-price').innerText = `${(calculateTLPrice(selectedProductForCart.price, selectedProductForCart.currency) * 1.20 * qty).toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺`;
         }
 
         function confirmAddToCart() {
             if (!canUseCart() || !selectedProductForCart) return;
             const qty = parseInt(document.getElementById('modal-prod-qty').value) || 1;
-            
             const existing = cart.find(item => item.productId === selectedProductForCart.id);
-            const currentQtyInCart = existing ? existing.qty : 0;
-
-            if (currentQtyInCart + qty > selectedProductForCart.stock) {
-                showToast(`Stokta sadece ${selectedProductForCart.stock} adet var!`, 'error');
-                return;
-            }
-
+            if ((existing ? existing.qty : 0) + qty > selectedProductForCart.stock) { showToast(`Stokta sadece ${selectedProductForCart.stock} adet var!`, 'error'); return; }
             const unitTLWithKDV = calculateTLPrice(selectedProductForCart.price, selectedProductForCart.currency) * 1.20;
-
-            if (existing) {
-                existing.qty += qty;
-            } else {
-                cart.push({
-                    productId: selectedProductForCart.id,
-                    name: selectedProductForCart.name,
-                    price: selectedProductForCart.price,
-                    currency: selectedProductForCart.currency,
-                    unitTL: unitTLWithKDV,
-                    qty: qty
-                });
-            }
-
-            updateBadges();
-            closeModal('add-to-cart-modal');
-            showToast(`"${selectedProductForCart.name}" sepete eklendi.`);
+            if (existing) existing.qty += qty;
+            else cart.push({ productId: selectedProductForCart.id, name: selectedProductForCart.name, price: selectedProductForCart.price, currency: selectedProductForCart.currency, unitTL: unitTLWithKDV, qty });
+            updateBadges(); closeModal('add-to-cart-modal'); showToast(`"${selectedProductForCart.name}" sepete eklendi.`);
             selectedProductForCart = null;
         }
 
@@ -3818,18 +3686,13 @@
             const wrapperEl = document.getElementById('future-sale-date-wrapper');
             const dateInput = document.getElementById('future-sale-date');
             if (!toggleEl || !wrapperEl || !dateInput) return;
-
             if (toggleEl.checked) {
-                wrapperEl.classList.remove('hidden');
-                wrapperEl.classList.add('flex');
+                wrapperEl.classList.remove('hidden'); wrapperEl.classList.add('flex');
                 const today = getTodayLocalIso();
                 dateInput.min = addDaysToIso(today, 1);
-                if (!dateInput.value || dateInput.value <= today) {
-                    dateInput.value = addDaysToIso(today, 3);
-                }
+                if (!dateInput.value || dateInput.value <= today) dateInput.value = addDaysToIso(today, 3);
             } else {
-                wrapperEl.classList.add('hidden');
-                wrapperEl.classList.remove('flex');
+                wrapperEl.classList.add('hidden'); wrapperEl.classList.remove('flex');
             }
         }
 
@@ -3838,10 +3701,7 @@
             const wrapperEl = document.getElementById('future-sale-date-wrapper');
             const dateInput = document.getElementById('future-sale-date');
             if (toggleEl) toggleEl.checked = false;
-            if (wrapperEl) {
-                wrapperEl.classList.add('hidden');
-                wrapperEl.classList.remove('flex');
-            }
+            if (wrapperEl) { wrapperEl.classList.add('hidden'); wrapperEl.classList.remove('flex'); }
             if (dateInput) dateInput.value = '';
         }
 
@@ -3860,40 +3720,26 @@
             const futureBox = document.getElementById('future-sale-box');
 
             if (orderMode) {
-                customerInput.required = false;
-                customerInput.placeholder = 'Müşteri adını yazın (isteğe bağlı)...';
+                customerInput.required = false; customerInput.placeholder = 'Müşteri adını yazın (isteğe bağlı)...';
                 if (reqStar) reqStar.classList.add('hidden');
                 if (subtitle) subtitle.innerText = 'Satıcı adını yazarak siparişi tamamlayın (müşteri adı isteğe bağlıdır).';
-
-                selectWrapper.classList.add('hidden');
-                manualWrapper.classList.remove('hidden');
-                sellerSelect.required = false;
-                sellerManual.required = true;
-
+                selectWrapper.classList.add('hidden'); manualWrapper.classList.remove('hidden');
+                sellerSelect.required = false; sellerManual.required = true;
                 if (deliveryBox) deliveryBox.classList.add('hidden');
                 if (paymentBox) paymentBox.classList.add('hidden');
             } else {
-                customerInput.required = true;
-                customerInput.placeholder = 'Müşteri adını yazın...';
+                customerInput.required = true; customerInput.placeholder = 'Müşteri adını yazın...';
                 if (reqStar) reqStar.classList.remove('hidden');
                 if (subtitle) subtitle.innerText = 'Zorunlu alanları doldurarak satışı tamamlayın.';
-
-                selectWrapper.classList.remove('hidden');
-                manualWrapper.classList.add('hidden');
-                sellerSelect.required = true;
-                sellerManual.required = false;
-
+                selectWrapper.classList.remove('hidden'); manualWrapper.classList.add('hidden');
+                sellerSelect.required = true; sellerManual.required = false;
                 if (deliveryBox) deliveryBox.classList.remove('hidden');
                 if (paymentBox) paymentBox.classList.remove('hidden');
             }
 
             if (futureBox) {
-                if (allowFuture) {
-                    futureBox.classList.remove('hidden');
-                } else {
-                    futureBox.classList.add('hidden');
-                    resetFutureSaleControls();
-                }
+                if (allowFuture) futureBox.classList.remove('hidden');
+                else { futureBox.classList.add('hidden'); resetFutureSaleControls(); }
             }
         }
 
@@ -3901,9 +3747,7 @@
             if (!canUseCart()) return;
             configureCartFormForRole();
             renderCart();
-            if (!isOrderMode()) {
-                renderSellersDropdown();
-            }
+            if (!isOrderMode()) renderSellersDropdown();
             document.getElementById('cart-modal').classList.remove('hidden');
         }
 
@@ -3913,17 +3757,10 @@
             const currentVal = select.value;
             select.innerHTML = '<option value="">-- Satıcı Seçiniz --</option>';
             (appData.sellers || []).forEach(seller => {
-                const opt = document.createElement('option');
-                opt.value = seller;
-                opt.innerText = seller;
-                select.appendChild(opt);
+                const opt = document.createElement('option'); opt.value = seller; opt.innerText = seller; select.appendChild(opt);
             });
             if (currentVal) select.value = currentVal;
-
-            if (addBtn) {
-                if (canManageCatalog()) addBtn.classList.remove('hidden');
-                else addBtn.classList.add('hidden');
-            }
+            if (addBtn) addBtn.classList.toggle('hidden', !canManageCatalog());
         }
 
         function addNewSeller() {
@@ -3932,10 +3769,7 @@
             if (!newName || !newName.trim()) return;
             const formatted = newName.trim().toUpperCase();
             if(!appData.sellers) appData.sellers = defaultSellers;
-            if (!appData.sellers.includes(formatted)) {
-                appData.sellers.push(formatted);
-                saveData();
-            }
+            if (!appData.sellers.includes(formatted)) { appData.sellers.push(formatted); saveData(); }
             renderSellersDropdown();
             document.getElementById('order-seller').value = formatted;
             showToast(`${formatted} eklendi.`);
@@ -3946,52 +3780,22 @@
             const totalsContainer = document.getElementById('cart-totals-values');
             const totalsBox = document.getElementById('cart-totals-box');
             const showPrices = canViewPrices();
-            container.innerHTML = '';
-            totalsContainer.innerHTML = '';
-
+            container.innerHTML = ''; totalsContainer.innerHTML = '';
             if (totalsBox) totalsBox.classList.toggle('hidden', !showPrices);
-
             if (cart.length === 0) {
                 container.innerHTML = `<div class="text-center py-8 text-slate-500 text-sm bg-slate-800/40 rounded-xl">Sepetiniz şu an boş.</div>`;
-                totalsContainer.innerHTML = `0.00 ₺`;
-                return;
+                totalsContainer.innerHTML = `0.00 ₺`; return;
             }
-
             let grandTotalTL = 0;
-
             cart.forEach((item, idx) => {
                 const currentUnitTLWithKDV = calculateTLPrice(item.price, item.currency) * 1.20;
                 const lineTotalTL = currentUnitTLWithKDV * item.qty;
                 grandTotalTL += lineTotalTL;
-
-                const priceInfoHTML = showPrices
-                    ? `<p class="text-xs text-slate-400">Birim Fiyat (KDV Dahil): ${currentUnitTLWithKDV.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</p>`
-                    : '';
-
-                const lineTotalHTML = showPrices
-                    ? `<span class="font-bold text-amber-400 text-sm w-32 text-right">${lineTotalTL.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</span>`
-                    : '';
-
                 const div = document.createElement('div');
                 div.className = 'flex items-center justify-between bg-slate-800/70 p-3.5 rounded-xl border border-slate-700/70';
-                div.innerHTML = `
-                    <div>
-                        <p class="font-semibold text-white text-sm">${item.name}</p>
-                        ${priceInfoHTML}
-                    </div>
-                    <div class="flex items-center gap-4">
-                        <div class="flex items-center gap-2 bg-slate-900 px-2 py-1 rounded-lg border border-slate-700">
-                            <button type="button" onclick="changeCartQty(${idx}, -1)" class="text-slate-400 hover:text-white px-1">-</button>
-                            <span class="text-sm font-bold text-white w-6 text-center">${item.qty}</span>
-                            <button type="button" onclick="changeCartQty(${idx}, 1)" class="text-slate-400 hover:text-white px-1">+</button>
-                        </div>
-                        ${lineTotalHTML}
-                        <button type="button" onclick="removeFromCart(${idx})" class="text-slate-500 hover:text-rose-500"><i class="fa-solid fa-xmark"></i></button>
-                    </div>
-                `;
+                div.innerHTML = `<div><p class="font-semibold text-white text-sm">${item.name}</p>${showPrices ? `<p class="text-xs text-slate-400">Birim Fiyat (KDV Dahil): ${currentUnitTLWithKDV.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</p>` : ''}</div><div class="flex items-center gap-4"><div class="flex items-center gap-2 bg-slate-900 px-2 py-1 rounded-lg border border-slate-700"><button type="button" onclick="changeCartQty(${idx}, -1)" class="text-slate-400 hover:text-white px-1">-</button><span class="text-sm font-bold text-white w-6 text-center">${item.qty}</span><button type="button" onclick="changeCartQty(${idx}, 1)" class="text-slate-400 hover:text-white px-1">+</button></div>${showPrices ? `<span class="font-bold text-amber-400 text-sm w-32 text-right">${lineTotalTL.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</span>` : ''}<button type="button" onclick="removeFromCart(${idx})" class="text-slate-500 hover:text-rose-500"><i class="fa-solid fa-xmark"></i></button></div>`;
                 container.appendChild(div);
             });
-
             totalsContainer.innerText = `${grandTotalTL.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺`;
         }
 
@@ -4001,126 +3805,57 @@
             if (item.qty + delta <= 0) cart.splice(index, 1);
             else if (prod && item.qty + delta <= prod.stock) item.qty += delta;
             else showToast('Maksimum stok sınırına ulaştınız!', 'error');
-            updateBadges();
-            renderCart();
+            updateBadges(); renderCart();
         }
 
-        function removeFromCart(index) {
-            cart.splice(index, 1);
-            updateBadges();
-            renderCart();
-        }
-
-        function clearCart() {
-            cart = [];
-            updateBadges();
-            renderCart();
-        }
+        function removeFromCart(index) { cart.splice(index, 1); updateBadges(); renderCart(); }
+        function clearCart() { cart = []; updateBadges(); renderCart(); }
 
         let pendingOrderData = null;
-
         function openOrderSummary(e) {
             e.preventDefault();
-            if (!canUseCart()) return;
-            if (cart.length === 0) {
-                showToast('Sepet boş!', 'error');
-                return;
-            }
-
+            if (!canUseCart() || cart.length === 0) { showToast('Sepet boş!', 'error'); return; }
             const orderMode = isOrderMode();
             const showPrices = canViewPrices();
             const rawCustomer = document.getElementById('order-customer').value.trim();
-
-            if (!orderMode && !rawCustomer) {
-                showToast('Müşteri adı zorunludur!', 'error');
-                return;
-            }
-
+            if (!orderMode && !rawCustomer) { showToast('Müşteri adı zorunludur!', 'error'); return; }
             const customer = rawCustomer ? rawCustomer.toUpperCase() : 'BELİRTİLMEDİ';
-            const seller = orderMode
-                ? document.getElementById('order-seller-manual').value.trim().toUpperCase()
-                : document.getElementById('order-seller').value;
-
-            if (!seller) {
-                showToast('Lütfen satıcı adını girin veya seçin!', 'error');
-                return;
-            }
-
+            const seller = orderMode ? document.getElementById('order-seller-manual').value.trim().toUpperCase() : document.getElementById('order-seller').value;
+            if (!seller) { showToast('Lütfen satıcı adını girin veya seçin!', 'error'); return; }
             const delivery = orderMode ? '-' : document.querySelector('input[name="delivery"]:checked').value;
             const payment = orderMode ? '-' : document.querySelector('input[name="payment"]:checked').value;
-
             const isFutureSale = canUseFutureSale() && !!document.getElementById('future-sale-toggle').checked;
             const selectedFutureDate = document.getElementById('future-sale-date').value;
             const todayIso = getTodayLocalIso();
-
-            if (isFutureSale) {
-                if (!selectedFutureDate) {
-                    showToast('Lütfen takvimden çıkış gününü seçin!', 'error');
-                    return;
-                }
-                if (selectedFutureDate <= todayIso) {
-                    showToast('İleri tarihli satış için bugünden sonraki bir tarihi seçin!', 'error');
-                    return;
-                }
+            if (isFutureSale && (!selectedFutureDate || selectedFutureDate <= todayIso)) {
+                showToast('İleri tarihli satış için bugünden sonraki bir tarihi seçin!', 'error'); return;
             }
 
-            const effectiveRawDate = isFutureSale ? selectedFutureDate : todayIso;
-
             pendingOrderData = {
-                customer,
-                seller,
-                delivery,
-                payment,
-                rawDate: effectiveRawDate,
-                isFutureSale,
+                customer, seller, delivery, payment, rawDate: isFutureSale ? selectedFutureDate : todayIso, isFutureSale,
                 channel: orderMode ? 'order_mode' : (currentUserRole === 'admin' ? 'admin_mode' : 'sales_mode'),
-                sourceRole: currentUserRole,
-                hideLogistics: orderMode
+                sourceRole: currentUserRole, hideLogistics: orderMode
             };
 
             document.getElementById('sum-customer').innerText = customer;
             document.getElementById('sum-seller').innerText = seller;
-
             const optionsRow = document.getElementById('sum-options-row');
-            if (orderMode) {
-                if (optionsRow) optionsRow.classList.add('hidden');
-            } else {
-                if (optionsRow) optionsRow.classList.remove('hidden');
-                document.getElementById('sum-options').innerText = `${delivery} / ${payment}`;
-            }
-
+            if (orderMode) optionsRow.classList.add('hidden');
+            else { optionsRow.classList.remove('hidden'); document.getElementById('sum-options').innerText = `${delivery} / ${payment}`; }
             const futureRow = document.getElementById('sum-future-date-row');
-            const futureVal = document.getElementById('sum-future-date');
-            if (futureRow && futureVal) {
-                if (isFutureSale) {
-                    futureRow.classList.remove('hidden');
-                    futureVal.innerText = selectedFutureDate;
-                } else {
-                    futureRow.classList.add('hidden');
-                    futureVal.innerText = '---';
-                }
-            }
+            if (futureRow) { futureRow.classList.toggle('hidden', !isFutureSale); if (isFutureSale) document.getElementById('sum-future-date').innerText = selectedFutureDate; }
 
             let grandTotalTL = 0;
-            const listContainer = document.getElementById('sum-items-list');
-            listContainer.innerHTML = '';
-
+            const listContainer = document.getElementById('sum-items-list'); listContainer.innerHTML = '';
             cart.forEach(item => {
-                const currentUnitTLWithKDV = calculateTLPrice(item.price, item.currency) * 1.20;
-                const lineTotalTL = currentUnitTLWithKDV * item.qty;
+                const lineTotalTL = calculateTLPrice(item.price, item.currency) * 1.20 * item.qty;
                 grandTotalTL += lineTotalTL;
-
                 const div = document.createElement('div');
                 div.className = 'flex justify-between items-center bg-slate-800/40 p-2 rounded-lg';
-                div.innerHTML = `
-                    <span class="text-white">${item.qty}x ${item.name}</span>
-                    ${showPrices ? `<span class="font-bold text-amber-400">${lineTotalTL.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</span>` : ''}
-                `;
+                div.innerHTML = `<span class="text-white">${item.qty}x ${item.name}</span>${showPrices ? `<span class="font-bold text-amber-400">${lineTotalTL.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</span>` : ''}`;
                 listContainer.appendChild(div);
             });
-
-            const grandTotalBox = document.getElementById('sum-grand-total-box');
-            if (grandTotalBox) grandTotalBox.classList.toggle('hidden', !showPrices);
+            document.getElementById('sum-grand-total-box').classList.toggle('hidden', !showPrices);
             document.getElementById('sum-grand-total').innerText = `${grandTotalTL.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺`;
             closeModal('cart-modal');
             document.getElementById('order-summary-modal').classList.remove('hidden');
@@ -4128,59 +3863,35 @@
 
         function confirmAndExecuteOrder() {
             if (!canUseCart() || !pendingOrderData) return;
-
             cart.forEach(item => {
                 const prod = appData.products.find(p => p.id === item.productId);
                 if (prod) prod.stock = Math.max(0, prod.stock - item.qty);
             });
-
-            const finalizedItems = cart.map((i, idx) => ({
-                itemId: 'itm_' + Date.now() + '_' + idx,
-                productId: i.productId,
-                name: i.name,
-                price: i.price,
-                currency: i.currency,
-                qty: i.qty,
-                totalTL: calculateTLPrice(i.price, i.currency) * 1.20 * i.qty
-            }));
-
             const now = new Date();
-            const displayDateText = pendingOrderData.isFutureSale
-                ? `${pendingOrderData.rawDate} (İleri Tarihli)`
-                : now.toLocaleString('tr-TR');
-
             const newOrder = {
                 id: 'SIP-' + Math.floor(100000 + Math.random() * 900000),
                 rawDate: pendingOrderData.rawDate,
-                date: displayDateText,
+                date: pendingOrderData.isFutureSale ? `${pendingOrderData.rawDate} (İleri Tarihli)` : now.toLocaleString('tr-TR'),
                 createdAt: now.toLocaleString('tr-TR'),
                 isFutureSale: !!pendingOrderData.isFutureSale,
-                customer: pendingOrderData.customer,
-                seller: pendingOrderData.seller,
-                delivery: pendingOrderData.delivery,
-                payment: pendingOrderData.payment,
-                isSpecialPrice: false,
-                channel: pendingOrderData.channel,
-                sourceRole: pendingOrderData.sourceRole,
+                customer: pendingOrderData.customer, seller: pendingOrderData.seller,
+                delivery: pendingOrderData.delivery, payment: pendingOrderData.payment,
+                isSpecialPrice: false, channel: pendingOrderData.channel, sourceRole: pendingOrderData.sourceRole,
                 hideLogistics: !!pendingOrderData.hideLogistics,
-                items: finalizedItems
+                items: cart.map((i, idx) => ({ itemId: 'itm_' + Date.now() + '_' + idx, productId: i.productId, name: i.name, price: i.price, currency: i.currency, qty: i.qty, totalTL: calculateTLPrice(i.price, i.currency) * 1.20 * i.qty }))
             };
-
             if(!appData.orders) appData.orders = [];
             appData.orders.unshift(newOrder);
             lastCreatedOrder = newOrder;
-
             cart = [];
             saveData({ type: 'CREATE_ORDER', order: JSON.parse(JSON.stringify(newOrder)) });
-
             document.getElementById('order-customer').value = '';
             document.getElementById('order-seller-manual').value = '';
             resetFutureSaleControls();
             closeModal('order-summary-modal');
             pendingOrderData = null;
-
             document.getElementById('print-options-modal').classList.remove('hidden');
-            showToast(navigator.onLine ? 'Sipariş başarıyla tamamlandı!' : 'İnternet yok; sipariş cihazda tutuldu, bağlantı gelince buluta yazılacak.');
+            showToast(navigator.onLine ? 'Sipariş başarıyla tamamlandı!' : 'İnternet yok; sipariş cihazda tutuldu.');
         }
 
         function printOrderReceiptFromVariable(type) {
@@ -4201,171 +3912,57 @@
             if (type === 'seller' && !canViewPrices()) return;
             if (type === 'depot' && !canViewStock()) return;
             const order = (appData.orders || []).find(o => o.id === activeHistoryOrderIdForPrint);
-            if (order) {
-                executePrintOrder(order, type);
-            }
-            closeModal('history-print-modal');
-            activeHistoryOrderIdForPrint = null;
+            if (order) executePrintOrder(order, type);
+            closeModal('history-print-modal'); activeHistoryOrderIdForPrint = null;
         }
 
         function executePrintOrder(order, type) {
             const printArea = document.getElementById('print-area');
             const showPricesInPrint = type === 'seller' && canViewPrices();
-
-            let itemsHTML = '';
-            let grandTotalTL = 0;
-
+            let itemsHTML = '', grandTotalTL = 0;
             (order.items || []).forEach((i, idx) => {
-                const lineTotal = i.totalTL || 0;
-                grandTotalTL += lineTotal;
+                const lineTotal = i.totalTL || 0; grandTotalTL += lineTotal;
                 const unitWithKDV = i.qty > 0 ? (i.totalTL / i.qty) : 0;
-                itemsHTML += `
-                    <tr style="border-bottom: 1px solid #ddd;">
-                        <td style="padding: 10px; text-align: center;">${idx + 1}</td>
-                        <td style="padding: 10px; font-weight: bold;">${i.name}</td>
-                        <td style="padding: 10px; text-align: center; font-weight: bold;">${i.qty} Adet</td>
-                        ${showPricesInPrint ? `
-                            <td style="padding: 10px; text-align: right;">${unitWithKDV.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</td>
-                            <td style="padding: 10px; text-align: right; font-weight: bold;">${lineTotal.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</td>
-                        ` : ''}
-                    </tr>
-                `;
+                itemsHTML += `<tr style="border-bottom: 1px solid #ddd;"><td style="padding: 10px; text-align: center;">${idx + 1}</td><td style="padding: 10px; font-weight: bold;">${i.name}</td><td style="padding: 10px; text-align: center; font-weight: bold;">${i.qty} Adet</td>${showPricesInPrint ? `<td style="padding: 10px; text-align: right;">${unitWithKDV.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</td><td style="padding: 10px; text-align: right; font-weight: bold;">${lineTotal.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</td>` : ''}</tr>`;
             });
-
-            const titleText = showPricesInPrint 
-                ? (order.isSpecialPrice ? 'ÖZEL FİYATLI SATIŞ FİŞİ (%20 KDV DAHİL)' : 'SATIŞ FİŞİ (%20 KDV DAHİL)') 
-                : 'DEPO SEVK VE TOPLAMA FİŞİ';
-
-            const showLogistics = !order.hideLogistics && order.delivery && order.delivery !== '-';
-
-            printArea.innerHTML = `
-                <div style="font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; color: black; background: white; padding: 20px;">
-                    <div style="display: flex; justify-content: space-between; border-bottom: 2px solid #333; padding-bottom: 15px; margin-bottom: 20px;">
-                        <div>
-                            <h2 style="margin: 0; font-size: 22px; color: #111;">HASIRCILAR</h2>
-                            <p style="margin: 5px 0 0 0; font-size: 14px; color: #555;">${titleText}</p>
-                        </div>
-                        <div style="text-align: right; font-size: 13px;">
-                            <p style="margin: 0;"><b>Sipariş No:</b> ${order.id}</p>
-                            <p style="margin: 4px 0 0 0;"><b>Çıkış / Kayıt Tarihi:</b> ${order.date}</p>
-                        </div>
-                    </div>
-
-                    <div style="background: #f9f9f9; padding: 12px; border-radius: 6px; margin-bottom: 20px; font-size: 14px; display: flex; justify-content: space-between;">
-                        <div>
-                            <p style="margin: 0 0 5px 0;"><b>Müşteri / Firma:</b> ${order.customer}</p>
-                            <p style="margin: 0;"><b>Satıcı:</b> ${order.seller}</p>
-                        </div>
-                        ${showLogistics ? `
-                            <div style="text-align: right;">
-                                <p style="margin: 0 0 5px 0;"><b>Teslimat:</b> ${order.delivery}</p>
-                                <p style="margin: 0;"><b>Ödeme:</b> ${order.payment}</p>
-                            </div>
-                        ` : ''}
-                    </div>
-
-                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 14px;">
-                        <thead>
-                            <tr style="background: #eee; border-bottom: 2px solid #ccc;">
-                                <th style="padding: 10px; text-align: center; width: 50px;">#</th>
-                                <th style="padding: 10px; text-align: left;">Ürün / Model Adı</th>
-                                <th style="padding: 10px; text-align: center; width: 100px;">Miktar</th>
-                                ${showPricesInPrint ? `
-                                    <th style="padding: 10px; text-align: right; width: 140px;">Birim Fiyat (KDV Dahil)</th>
-                                    <th style="padding: 10px; text-align: right; width: 120px;">Toplam TL</th>
-                                ` : ''}
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${itemsHTML}
-                        </tbody>
-                    </table>
-
-                    ${showPricesInPrint ? `
-                        <div style="text-align: right; font-size: 18px; font-weight: bold; border-top: 2px solid #333; padding-top: 15px;">
-                            GENEL TOPLAM (%20 KDV DAHİL): ${grandTotalTL.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺
-                        </div>
-                    ` : `
-                        <div style="margin-top: 40px; border-top: 1px dashed #777; padding-top: 15px; font-size: 13px; color: #555; display: flex; justify-content: space-between;">
-                            <div><b>Depo Sorumlusu İmza:</b> ........................</div>
-                            <div><b>Teslim Alan İmza:</b> ........................</div>
-                        </div>
-                    `}
-                </div>
-            `;
-
+            printArea.innerHTML = `<div style="font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; color: black; background: white; padding: 20px;"><div style="display: flex; justify-content: space-between; border-bottom: 2px solid #333; padding-bottom: 15px; margin-bottom: 20px;"><div><h2 style="margin: 0; font-size: 22px;">HASIRCILAR</h2><p style="margin: 5px 0 0 0; font-size: 14px; color: #555;">${showPricesInPrint ? 'SATIŞ FİŞİ (%20 KDV DAHİL)' : 'DEPO SEVK VE TOPLAMA FİŞİ'}</p></div><div style="text-align: right; font-size: 13px;"><p style="margin: 0;"><b>Sipariş No:</b> ${order.id}</p><p style="margin: 4px 0 0 0;"><b>Tarih:</b> ${order.date}</p></div></div><div style="background: #f9f9f9; padding: 12px; border-radius: 6px; margin-bottom: 20px; font-size: 14px; display: flex; justify-content: space-between;"><div><p style="margin: 0 0 5px 0;"><b>Müşteri / Firma:</b> ${order.customer}</p><p style="margin: 0;"><b>Satıcı:</b> ${order.seller}</p></div></div><table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 14px;"><tbody>${itemsHTML}</tbody></table>${showPricesInPrint ? `<div style="text-align: right; font-size: 18px; font-weight: bold; border-top: 2px solid #333; padding-top: 15px;">GENEL TOPLAM: ${grandTotalTL.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</div>` : ''}</div>`;
             window.print();
         }
 
         function restoreStockForItem(item) {
             if (!item || !item.productId) return;
             const prod = (appData.products || []).find(p => p.id === item.productId);
-            if (prod) {
-                prod.stock += (parseInt(item.qty) || 0);
-            }
+            if (prod) prod.stock += (parseInt(item.qty) || 0);
         }
 
         function archiveCancelledRecord(entry) {
             if (!appData.deletedOrders) appData.deletedOrders = [];
-            const record = {
-                ...entry,
-                status: 'cancelled',
-                cancelledAt: new Date().toLocaleString('tr-TR'),
-                cancelledRawDate: getTodayLocalIso()
-            };
+            const record = { ...entry, status: 'cancelled', cancelledAt: new Date().toLocaleString('tr-TR'), cancelledRawDate: getTodayLocalIso() };
             appData.deletedOrders.unshift(record);
             return record;
         }
 
         function cancelSingleOrderItem(orderId, itemIndex) {
-            if (!canCancelOrderItems() || isMfgOnlyMode()) return;
+            if (!canCancelOrderItems()) return;
             const order = (appData.orders || []).find(o => o.id === orderId);
             if (!order || !Array.isArray(order.items)) return;
-
             const targetItem = order.items[itemIndex];
-            if (!targetItem) return;
-
-            if (!confirm(`"${targetItem.name}" (${targetItem.qty} Adet) ürününü iptal edip "İptal Edildi" sekmesine taşımak istiyor musunuz?`)) {
-                return;
-            }
-
+            if (!targetItem || !confirm(`"${targetItem.name}" (${targetItem.qty} Adet) ürününü iptal edip "İptal Edildi" sekmesine taşımak istiyor musunuz?`)) return;
             restoreStockForItem(targetItem);
             order.items.splice(itemIndex, 1);
-
-            const now = new Date();
             const cancelledRecord = archiveCancelledRecord({
                 id: `${order.id}-IPT-${Math.floor(100 + Math.random() * 900)}`,
-                originalOrderId: order.id,
-                rawDate: getTodayLocalIso(),
-                date: now.toLocaleString('tr-TR'),
-                customer: order.customer || 'BELİRTİLMEDİ',
-                seller: order.seller || 'BELİRTİLMEMİŞ',
-                delivery: order.delivery || '-',
-                payment: order.payment || '-',
-                isSpecialPrice: !!order.isSpecialPrice,
+                originalOrderId: order.id, rawDate: getTodayLocalIso(), date: new Date().toLocaleString('tr-TR'),
+                customer: order.customer || 'BELİRTİLMEDİ', seller: order.seller || 'BELİRTİLMEMİŞ',
+                delivery: order.delivery || '-', payment: order.payment || '-',
                 channel: order.channel || (isOgitekOrder(order) ? 'order_mode' : 'sales_mode'),
-                sourceRole: order.sourceRole || currentUserRole,
-                hideLogistics: !!order.hideLogistics,
-                items: [{
-                    ...targetItem,
-                    itemId: targetItem.itemId || ('itm_' + Date.now())
-                }]
+                sourceRole: order.sourceRole || currentUserRole, hideLogistics: !!order.hideLogistics,
+                items: [{ ...targetItem, itemId: targetItem.itemId || ('itm_' + Date.now()) }]
             });
-
-            if (order.items.length === 0) {
-                appData.orders = (appData.orders || []).filter(o => o.id !== orderId);
-            }
-
-            saveData({
-                type: 'CANCEL_ITEM',
-                orderId,
-                itemId: targetItem.itemId,
-                itemName: targetItem.name,
-                cancelledRecord: JSON.parse(JSON.stringify(cancelledRecord))
-            });
-            if (isOrderMode()) renderOrderModeHistoryList();
-            else renderOrdersList();
-            showToast(navigator.onLine ? `"${targetItem.name}" iptal edilerek İptal Edildi sekmesine alındı.` : 'İnternet yok; iptal cihazda tutuldu, bağlantı gelince buluta yazılacak.');
+            if (order.items.length === 0) appData.orders = (appData.orders || []).filter(o => o.id !== orderId);
+            saveData({ type: 'CANCEL_ITEM', orderId, itemId: targetItem.itemId, itemName: targetItem.name, cancelledRecord: JSON.parse(JSON.stringify(cancelledRecord)) });
+            if (isOrderMode()) renderOrderModeHistoryList(); else renderOrdersList();
+            showToast(navigator.onLine ? `"${targetItem.name}" iptal edildi.` : 'İnternet yok; iptal cihazda tutuldu.');
         }
 
         function openOrderModeHistoryModal() {
@@ -4386,85 +3983,24 @@
             const container = document.getElementById('order-mode-history-container');
             if (!container) return;
             container.innerHTML = '';
-
             const selectedDate = document.getElementById('om-filter-date').value;
             const searchQuery = document.getElementById('om-filter-search').value.toLowerCase().trim();
             const viewTab = document.getElementById('om-view-tab').value;
-
             const rawList = viewTab === 'cancelled' ? (appData.deletedOrders || []) : (appData.orders || []);
-
-            const orders = rawList.filter(order => {
-                if (!isOgitekOrder(order)) return false;
-                const orderIso = getOrderIsoDate(order);
-                const cancelledIso = order.cancelledRawDate || '';
-                const matchesDate = !selectedDate || orderIso === selectedDate || cancelledIso === selectedDate;
-                const matchesText = !searchQuery ||
-                    (order.seller || '').toLowerCase().includes(searchQuery) ||
-                    (order.customer || '').toLowerCase().includes(searchQuery);
-                return matchesDate && matchesText;
-            });
+            const orders = rawList.filter(order => isOgitekOrder(order) && (!selectedDate || getOrderIsoDate(order) === selectedDate || order.cancelledRawDate === selectedDate) && (!searchQuery || (order.seller || '').toLowerCase().includes(searchQuery) || (order.customer || '').toLowerCase().includes(searchQuery)));
 
             if (orders.length === 0) {
-                container.innerHTML = `<div class="text-center py-12 text-slate-500">${viewTab === 'cancelled' ? 'İptal Edildi sekmesinde sipariş bulunmuyor.' : 'Seçilen kriterlere uygun sipariş bulunamadı.'}</div>`;
-                return;
+                container.innerHTML = `<div class="text-center py-12 text-slate-500">${viewTab === 'cancelled' ? 'İptal Edildi sekmesinde sipariş bulunmuyor.' : 'Seçilen kriterlere uygun sipariş bulunamadı.'}</div>`; return;
             }
-
             orders.forEach(order => {
-                const itemsHTML = (order.items || []).map((i, itemIdx) => {
-                    const unitText = i.qty > 0
-                        ? ` (${(i.totalTL / i.qty).toLocaleString('tr-TR', {maximumFractionDigits: 2})} ₺ KDV Dahil)`
-                        : '';
-                    const cancelItemBtn = viewTab === 'active'
-                        ? `<button type="button" onclick="cancelSingleOrderItem('${order.id}', ${itemIdx})" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-[11px] font-bold transition">İptal et</button>`
-                        : '';
-                    return `
-                        <li class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300 py-1.5 border-b border-slate-800 last:border-0">
-                            <span>${i.qty}x ${i.name}${unitText}</span>
-                            <div class="flex items-center gap-3">
-                                <span class="font-semibold text-amber-400">${(i.totalTL || 0).toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</span>
-                                ${cancelItemBtn}
-                            </div>
-                        </li>
-                    `;
-                }).join('');
-
+                const itemsHTML = (order.items || []).map((i, itemIdx) => `<li class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300 py-1.5 border-b border-slate-800 last:border-0"><span>${i.qty}x ${i.name}</span><div class="flex items-center gap-3"><span class="font-semibold text-amber-400">${(i.totalTL || 0).toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</span>${(viewTab === 'active' && canCancelOrderItems()) ? `<button type="button" onclick="cancelSingleOrderItem('${order.id}', ${itemIdx})" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-[11px] font-bold transition">İptal et</button>` : ''}</div></li>`).join('');
                 const orderTotalTL = (order.items || []).reduce((sum, i) => sum + (i.totalTL || 0), 0);
-
                 const actionButtonsHTML = viewTab === 'active'
-                    ? `<button type="button" onclick="deleteOrder('${order.id}')" title="Siparişi İptal Edildi Sekmesine Taşı" class="px-2.5 py-2 bg-slate-700 hover:bg-rose-500/20 text-rose-400 rounded-xl text-xs font-bold transition flex items-center gap-1"><i class="fa-solid fa-ban"></i> <span>İptal et</span></button>
-                       <button type="button" onclick="openHistoryPrintModal('${order.id}')" title="Siparişi Yazdır" class="px-3 py-2 bg-slate-700 hover:bg-amber-500 hover:text-slate-950 text-amber-400 rounded-xl text-xs font-bold transition flex items-center gap-1.5"><i class="fa-solid fa-print"></i> Yazdır</button>`
+                    ? `${canCancelOrderItems() ? `<button type="button" onclick="deleteOrder('${order.id}')" class="px-2.5 py-2 bg-slate-700 hover:bg-rose-500/20 text-rose-400 rounded-xl text-xs font-bold"><i class="fa-solid fa-ban"></i> İptal et</button>` : ''}<button type="button" onclick="openHistoryPrintModal('${order.id}')" class="px-3 py-2 bg-slate-700 hover:bg-amber-500 hover:text-slate-950 text-amber-400 rounded-xl text-xs font-bold"><i class="fa-solid fa-print"></i> Yazdır</button>`
                     : `<span class="px-3 py-1.5 bg-rose-500/20 border border-rose-500/40 text-rose-300 rounded-xl text-xs font-bold">İptal Edildi</span>`;
-
                 const card = document.createElement('div');
                 card.className = 'bg-slate-800/60 border border-slate-700 rounded-xl overflow-hidden shadow-md';
-                card.innerHTML = `
-                    <div onclick="toggleOrderAccordion(this)" class="p-4 flex flex-wrap justify-between items-center gap-2 cursor-pointer hover:bg-slate-800/80 transition">
-                        <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-chevron-down accordion-icon text-slate-400 text-xs transition-transform duration-300"></i>
-                            <div>
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="text-xs font-bold text-sky-400">${order.id}</span>
-                                    <span class="text-xs text-slate-400">(${order.cancelledAt || order.date})</span>
-                                    <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-200 text-[11px] font-bold border border-slate-700">Satıcı: ${order.seller}</span>
-                                </div>
-                                <h4 class="font-bold text-white text-base mt-0.5">${order.customer || 'BELİRTİLMEDİ'}</h4>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-4">
-                            <div class="text-right">
-                                <span class="text-xs text-slate-400 block">Sipariş Toplamı (KDV Dahil)</span>
-                                <span class="font-extrabold text-emerald-400 text-base">${orderTotalTL.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</span>
-                            </div>
-                            <div class="flex gap-1.5" onclick="event.stopPropagation()">
-                                ${actionButtonsHTML}
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="order-content hidden p-4 border-t border-slate-700 bg-slate-900/40 space-y-3">
-                        <ul class="space-y-1">${itemsHTML}</ul>
-                    </div>
-                `;
+                card.innerHTML = `<div onclick="toggleOrderAccordion(this)" class="p-4 flex flex-wrap justify-between items-center gap-2 cursor-pointer hover:bg-slate-800/80 transition"><div class="flex items-center gap-3"><i class="fa-solid fa-chevron-down accordion-icon text-slate-400 text-xs transition-transform"></i><div><div class="flex flex-wrap items-center gap-2"><span class="text-xs font-bold text-sky-400">${order.id}</span><span class="text-xs text-slate-400">(${order.cancelledAt || order.date})</span><span class="px-2 py-0.5 rounded bg-slate-900 text-slate-200 text-[11px] font-bold">Satıcı: ${order.seller}</span></div><h4 class="font-bold text-white text-base mt-0.5">${order.customer || 'BELİRTİLMEDİ'}</h4></div></div><div class="flex items-center gap-4"><div class="text-right"><span class="text-xs text-slate-400 block">Sipariş Toplamı</span><span class="font-extrabold text-emerald-400 text-base">${orderTotalTL.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</span></div><div class="flex gap-1.5" onclick="event.stopPropagation()">${actionButtonsHTML}</div></div></div><div class="order-content hidden p-4 border-t border-slate-700 bg-slate-900/40"><ul class="space-y-1">${itemsHTML}</ul></div>`;
                 container.appendChild(card);
             });
         }
@@ -4482,40 +4018,27 @@
             const reportBtn = document.getElementById('btn-orders-report');
             const viewTab = document.getElementById('order-view-tab');
             if (!btn) return;
-
             if (isOgitekViewActive) {
-                btn.className = 'px-3.5 py-1.5 rounded-xl bg-sky-500 text-slate-950 border border-sky-400 text-xs font-extrabold transition flex items-center gap-1.5 shadow-lg';
+                btn.className = 'px-3.5 py-1.5 rounded-xl bg-sky-500 text-slate-950 border border-sky-400 text-xs font-extrabold flex items-center gap-1.5 shadow-lg';
                 btn.innerHTML = `<i class="fa-solid fa-arrow-left"></i> <span>Ogitek (Açık - Satışlara Dön)</span>`;
                 if (titleEl) titleEl.innerText = 'Ogitek — Sipariş Modu Siparişleri';
                 if (reportBtn) reportBtn.classList.add('hidden');
             } else {
-                btn.className = 'px-3.5 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-xs font-bold transition flex items-center gap-1.5';
+                btn.className = 'px-3.5 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-xs font-bold flex items-center gap-1.5';
                 btn.innerHTML = `<i class="fa-solid fa-layer-group text-sky-400"></i> <span>Ogitek</span>`;
-                if (titleEl) {
-                    titleEl.innerText = viewTab && viewTab.value === 'cancelled'
-                        ? 'İptal Edilen Ürünler & Kayıtlar'
-                        : 'Tamamlanan Satışlar Geçmişi';
-                }
-                if (reportBtn && !isMfgOnlyMode()) reportBtn.classList.remove('hidden');
+                if (titleEl) titleEl.innerText = viewTab && viewTab.value === 'cancelled' ? 'İptal Edilen Ürünler & Kayıtlar' : 'Tamamlanan Satışlar Geçmişi';
+                if (reportBtn && canViewReports()) reportBtn.classList.remove('hidden');
             }
         }
 
         function openOrdersModal() {
             if (!canAccessOrdersHistory()) return;
-            isOgitekViewActive = false;
-            syncOgitekButtonUI();
-
+            isOgitekViewActive = false; syncOgitekButtonUI();
             const filterSellerSelect = document.getElementById('filter-seller');
-            const currentFilterSeller = filterSellerSelect.value;
+            const currentVal = filterSellerSelect.value;
             filterSellerSelect.innerHTML = '<option value="">Tüm Satıcılar</option>';
-            (appData.sellers || []).forEach(seller => {
-                const opt = document.createElement('option');
-                opt.value = seller;
-                opt.innerText = seller;
-                filterSellerSelect.appendChild(opt);
-            });
-            filterSellerSelect.value = currentFilterSeller;
-
+            (appData.sellers || []).forEach(seller => { const opt = document.createElement('option'); opt.value = seller; opt.innerText = seller; filterSellerSelect.appendChild(opt); });
+            filterSellerSelect.value = currentVal;
             renderOrdersList();
             document.getElementById('orders-modal').classList.remove('hidden');
         }
@@ -4531,187 +4054,59 @@
         function toggleOrderAccordion(headerEl) {
             const content = headerEl.nextElementSibling;
             const icon = headerEl.querySelector('.accordion-icon');
-            if (content.classList.contains('hidden')) {
-                content.classList.remove('hidden');
-                if (icon) icon.style.transform = 'rotate(180deg)';
-            } else {
-                content.classList.add('hidden');
-                if (icon) icon.style.transform = 'rotate(0deg)';
-            }
+            if (content.classList.contains('hidden')) { content.classList.remove('hidden'); if (icon) icon.style.transform = 'rotate(180deg)'; }
+            else { content.classList.add('hidden'); if (icon) icon.style.transform = 'rotate(0deg)'; }
         }
 
         function renderOrdersList() {
             if (!canAccessOrdersHistory()) return;
             const container = document.getElementById('orders-list-container');
             const showPrices = canViewPrices();
-            const isMfgOnly = isMfgOnlyMode();
+            const allowCancel = canCancelOrderItems();
             container.innerHTML = '';
 
             const selectedSeller = document.getElementById('filter-seller').value;
             const selectedDate = document.getElementById('filter-date').value;
             const searchCustomer = document.getElementById('filter-customer').value.toLowerCase();
             const viewTab = document.getElementById('order-view-tab').value;
-
             syncOgitekButtonUI();
 
             const rawList = viewTab === 'cancelled' ? (appData.deletedOrders || []) : (appData.orders || []);
-
-            const targetList = rawList.filter(order => {
-                if (viewTab === 'cancelled') {
-                    if (!isOgitekViewActive) return true;
-                    return isOgitekOrder(order);
-                }
-                if (isOgitekViewActive) {
-                    return isOgitekOrder(order);
-                }
-                return !isOgitekOrder(order);
-            });
-
-            const filteredOrders = targetList.filter(order => {
-                const matchesSeller = !selectedSeller || order.seller === selectedSeller;
-                const orderIso = getOrderIsoDate(order);
-                const cancelledIso = order.cancelledRawDate || '';
-                const matchesDate = !selectedDate ||
-                    orderIso === selectedDate ||
-                    cancelledIso === selectedDate ||
-                    (order.date && order.date.includes(selectedDate));
-                const matchesCustomer = !searchCustomer || (order.customer || '').toLowerCase().includes(searchCustomer);
-                return matchesSeller && matchesDate && matchesCustomer;
-            });
+            const targetList = rawList.filter(order => viewTab === 'cancelled' ? (!isOgitekViewActive || isOgitekOrder(order)) : (isOgitekViewActive ? isOgitekOrder(order) : !isOgitekOrder(order)));
+            const filteredOrders = targetList.filter(order => (!selectedSeller || order.seller === selectedSeller) && (!selectedDate || getOrderIsoDate(order) === selectedDate || order.cancelledRawDate === selectedDate || (order.date && order.date.includes(selectedDate))) && (!searchCustomer || (order.customer || '').toLowerCase().includes(searchCustomer)));
 
             if (filteredOrders.length === 0) {
-                container.innerHTML = `<div class="text-center py-12 text-slate-500">${viewTab === 'cancelled' ? 'İptal Edildi sekmesinde kayıt bulunmuyor.' : 'Filtreye uygun kayıt bulunamadı.'}</div>`;
-                return;
+                container.innerHTML = `<div class="text-center py-12 text-slate-500">${viewTab === 'cancelled' ? 'İptal Edildi sekmesinde kayıt bulunmuyor.' : 'Filtreye uygun kayıt bulunamadı.'}</div>`; return;
             }
 
             filteredOrders.forEach(order => {
-                const itemsHTML = (order.items || []).map((i, itemIdx) => {
-                    const unitPriceText = (showPrices && i.qty > 0)
-                        ? ` (${(i.totalTL / i.qty).toLocaleString('tr-TR', {maximumFractionDigits: 2})} ₺ KDV Dahil)`
-                        : '';
-
-                    const priceSpanHTML = showPrices
-                        ? `<span class="font-semibold text-amber-400">${(i.totalTL || 0).toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</span>`
-                        : '';
-
-                    const cancelItemBtnHTML = (viewTab === 'active' && canCancelOrderItems() && !isMfgOnly)
-                        ? `<button type="button" onclick="cancelSingleOrderItem('${order.id}', ${itemIdx})" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-[11px] font-bold transition">İptal et</button>`
-                        : '';
-
-                    return `
-                        <li class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300 py-1.5 border-b border-slate-800 last:border-0">
-                            <span>${i.qty}x ${i.name}${unitPriceText}</span>
-                            <div class="flex items-center gap-3">
-                                ${priceSpanHTML}
-                                ${cancelItemBtnHTML}
-                            </div>
-                        </li>
-                    `;
-                }).join('');
-
+                const itemsHTML = (order.items || []).map((i, itemIdx) => `<li class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300 py-1.5 border-b border-slate-800 last:border-0"><span>${i.qty}x ${i.name}${(showPrices && i.qty > 0) ? ` (${(i.totalTL / i.qty).toLocaleString('tr-TR', {maximumFractionDigits: 2})} ₺ KDV Dahil)` : ''}</span><div class="flex items-center gap-3">${showPrices ? `<span class="font-semibold text-amber-400">${(i.totalTL || 0).toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</span>` : ''}${(viewTab === 'active' && allowCancel) ? `<button type="button" onclick="cancelSingleOrderItem('${order.id}', ${itemIdx})" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-[11px] font-bold transition">İptal et</button>` : ''}</div></li>`).join('');
                 const orderTotalTL = (order.items || []).reduce((sum, i) => sum + (i.totalTL || 0), 0);
-
+                const actionButtonsHTML = viewTab === 'active'
+                    ? `<button type="button" onclick="openHistoryPrintModal('${order.id}')" class="px-3 py-2 bg-slate-700 hover:bg-amber-500 hover:text-slate-950 text-amber-400 rounded-xl text-xs font-bold"><i class="fa-solid fa-print"></i> Yazdır</button>${allowCancel ? `<button type="button" onclick="deleteOrder('${order.id}')" class="px-2.5 py-2 bg-slate-700 hover:bg-rose-500/20 text-rose-400 rounded-xl text-xs font-bold"><i class="fa-solid fa-ban"></i> İptal et</button>` : ''}`
+                    : `<span class="px-3 py-1.5 bg-rose-500/20 border border-rose-500/40 text-rose-300 rounded-xl text-xs font-bold">İptal Edildi${isOgitekOrder(order) ? ' • Ogitek' : ''}</span>`;
                 const card = document.createElement('div');
                 card.className = 'bg-slate-800/60 border border-slate-700 rounded-xl overflow-hidden shadow-md';
-                
-                let actionButtonsHTML = '';
-                if (viewTab === 'active') {
-                    const cancelOrderBtnHTML = (canCancelOrderItems() && !isMfgOnly)
-                        ? `<button type="button" onclick="deleteOrder('${order.id}')" title="İptal Edildi Sekmesine Taşı ve Stokları İade Et" class="px-2.5 py-2 bg-slate-700 hover:bg-rose-500/20 text-rose-400 rounded-xl text-xs font-bold transition flex items-center gap-1"><i class="fa-solid fa-ban"></i> <span>İptal et</span></button>`
-                        : '';
-                    actionButtonsHTML = `
-                        <button type="button" onclick="openHistoryPrintModal('${order.id}')" title="Yazdır" class="px-3 py-2 bg-slate-700 hover:bg-amber-500 hover:text-slate-950 text-amber-400 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-print"></i> Yazdır
-                        </button>
-                        ${cancelOrderBtnHTML}
-                    `;
-                } else {
-                    const sourceBadge = isOgitekOrder(order) ? ' • Ogitek' : '';
-                    actionButtonsHTML = `
-                        <span class="px-3 py-1.5 bg-rose-500/20 border border-rose-500/40 text-rose-300 rounded-xl text-xs font-bold">İptal Edildi${sourceBadge}</span>
-                    `;
-                }
-
-                const showLogistics = !order.hideLogistics && order.delivery && order.delivery !== '-';
-                const detailsMetaHTML = showLogistics
-                    ? `<div class="flex gap-2">
-                           <span class="px-2.5 py-1 rounded bg-sky-500/20 text-sky-400 font-medium">${order.delivery}</span>
-                           <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 font-medium">${order.payment}</span>
-                       </div>`
-                    : `<span class="px-2.5 py-1 rounded bg-sky-500/20 text-sky-400 font-medium">Sipariş Modu</span>`;
-
-                const futureBadgeHTML = order.isFutureSale
-                    ? `<span class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[10px] font-extrabold">İleri Tarih: ${order.rawDate}</span>`
-                    : '';
-
-                const totalBoxHTML = showPrices
-                    ? `<div class="text-right">
-                           <span class="text-xs text-slate-400 block">${order.seller === 'FABRİKA İÇİ' ? 'Tüketim Bedeli' : 'Sipariş Toplamı (KDV Dahil)'}</span>
-                           <span class="font-extrabold text-emerald-400 text-base">${orderTotalTL.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</span>
-                       </div>`
-                    : '';
-
-                card.innerHTML = `
-                    <div onclick="toggleOrderAccordion(this)" class="p-4 flex flex-wrap justify-between items-center gap-2 cursor-pointer hover:bg-slate-800/80 transition">
-                        <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-chevron-down accordion-icon text-slate-400 text-xs transition-transform duration-300"></i>
-                            <div>
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="text-xs font-bold text-amber-400">${order.id}</span>
-                                    <span class="text-xs text-slate-400">(${order.cancelledAt || order.date})</span>
-                                    ${futureBadgeHTML}
-                                </div>
-                                <h4 class="font-bold text-white text-base mt-0.5">${order.customer || 'BELİRTİLMEDİ'}</h4>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-4">
-                            ${totalBoxHTML}
-                            <div class="flex gap-1.5" onclick="event.stopPropagation()">
-                                ${actionButtonsHTML}
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="order-content hidden p-4 border-t border-slate-700 bg-slate-900/40 space-y-3">
-                        <div class="flex justify-between items-center text-xs pb-2 border-b border-slate-800">
-                            <span class="px-2.5 py-1 rounded-md bg-slate-800 font-semibold text-white">Satıcı: ${order.seller}</span>
-                            ${detailsMetaHTML}
-                        </div>
-                        <ul class="space-y-1">${itemsHTML}</ul>
-                    </div>
-                `;
+                card.innerHTML = `<div onclick="toggleOrderAccordion(this)" class="p-4 flex flex-wrap justify-between items-center gap-2 cursor-pointer hover:bg-slate-800/80 transition"><div class="flex items-center gap-3"><i class="fa-solid fa-chevron-down accordion-icon text-slate-400 text-xs transition-transform"></i><div><div class="flex flex-wrap items-center gap-2"><span class="text-xs font-bold text-amber-400">${order.id}</span><span class="text-xs text-slate-400">(${order.cancelledAt || order.date})</span>${order.isFutureSale ? `<span class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[10px] font-extrabold">İleri Tarih: ${order.rawDate}</span>` : ''}</div><h4 class="font-bold text-white text-base mt-0.5">${order.customer || 'BELİRTİLMEDİ'}</h4></div></div><div class="flex items-center gap-4">${showPrices ? `<div class="text-right"><span class="text-xs text-slate-400 block">${order.seller === 'FABRİKA İÇİ' ? 'Tüketim Bedeli' : 'Sipariş Toplamı (KDV Dahil)'}</span><span class="font-extrabold text-emerald-400 text-base">${orderTotalTL.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</span></div>` : ''}<div class="flex gap-1.5" onclick="event.stopPropagation()">${actionButtonsHTML}</div></div></div><div class="order-content hidden p-4 border-t border-slate-700 bg-slate-900/40 space-y-3"><div class="flex justify-between items-center text-xs pb-2 border-b border-slate-800"><span class="px-2.5 py-1 rounded-md bg-slate-800 font-semibold text-white">Satıcı: ${order.seller}</span></div><ul class="space-y-1">${itemsHTML}</ul></div>`;
                 container.appendChild(card);
             });
         }
 
         function deleteOrder(orderId) {
-            if (!canCancelOrderItems() || isMfgOnlyMode()) return;
+            if (!canCancelOrderItems()) return;
             if (!confirm('Bu kaydı "İptal Edildi" sekmesine taşımak ve stokları geri eklemek istediğinize emin misiniz?')) return;
             const orderIndex = (appData.orders || []).findIndex(o => o.id === orderId);
             if (orderIndex === -1) return;
-
             const order = appData.orders[orderIndex];
-
-            if (order.items) {
-                order.items.forEach(item => restoreStockForItem(item));
-            }
-
+            if (order.items) order.items.forEach(item => restoreStockForItem(item));
             appData.orders.splice(orderIndex, 1);
             const cancelledRecord = archiveCancelledRecord(order);
-
-            saveData({
-                type: 'CANCEL_ORDER',
-                orderId,
-                cancelledRecord: JSON.parse(JSON.stringify(cancelledRecord))
-            });
-            if (isOrderMode()) renderOrderModeHistoryList();
-            else renderOrdersList();
-            showToast(navigator.onLine ? 'Kayıt İptal Edildi sekmesine alındı ve stoklar iade edildi.' : 'İnternet yok; iptal cihazda tutuldu, bağlantı gelince buluta yazılacak.');
+            saveData({ type: 'CANCEL_ORDER', orderId, cancelledRecord: JSON.parse(JSON.stringify(cancelledRecord)) });
+            if (isOrderMode()) renderOrderModeHistoryList(); else renderOrdersList();
+            showToast(navigator.onLine ? 'Kayıt İptal Edildi sekmesine alındı ve stoklar iade edildi.' : 'İnternet yok; iptal cihazda tutuldu.');
         }
 
-        function closeModal(modalId) {
-            document.getElementById(modalId).classList.add('hidden');
-        }
+        function closeModal(modalId) { document.getElementById(modalId).classList.add('hidden'); }
     </script>
 </body>
 </html>
