@@ -91,7 +91,7 @@
                     <span>Yönetici Paneli</span>
                 </button>
 
-                <!-- İMALAT TÜKETİMİ BUTONU (Yetkili ve Satış Rollerinde) -->
+                <!-- İMALAT TÜKETİMİ BUTONU (Yetkili, Satış ve İmalat Rollerinde) -->
                 <button type="button" id="mfg-btn" onclick="openManufacturingModal()" class="hidden px-2.5 py-1.5 bg-gradient-to-r from-sky-500/25 to-blue-600/25 hover:from-sky-500/35 border border-sky-500/40 rounded-xl text-sky-300 font-bold text-[11px] flex items-center gap-1.5 transition shadow-inner whitespace-nowrap">
                     <i class="fa-solid fa-industry text-sky-400"></i> İmalat Tüketimi
                 </button>
@@ -129,7 +129,7 @@
                     <span id="order-mode-badge" class="bg-slate-900 text-sky-400 text-[11px] px-1.5 py-0.5 rounded-full font-bold">0</span>
                 </button>
 
-                <!-- SATIŞ GEÇMİŞİ BUTONU (Yetkili ve Satış Modları İçin) -->
+                <!-- SATIŞ GEÇMİŞİ BUTONU (Yetkili, Satış ve İmalat Modları İçin) -->
                 <button type="button" id="header-orders-btn" onclick="openOrdersModal()" class="hidden px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs transition flex items-center gap-1.5 border border-slate-700 whitespace-nowrap">
                     <i class="fa-solid fa-clock-rotate-left text-amber-400"></i>
                     <span class="hidden sm:inline">Satış Geçmişi</span>
@@ -254,7 +254,7 @@
                                 <th class="py-3.5 px-4">Ürün Adı</th>
                                 <th class="py-3.5 px-4 text-center">Kategori</th>
                                 <th id="th-global-stock" class="py-3.5 px-4 text-center">Güncel Stok</th>
-                                <th class="py-3.5 px-4 text-right">TOPLAM SATIŞ (KDV DAHİL)</th>
+                                <th id="th-global-price" class="py-3.5 px-4 text-right">TOPLAM SATIŞ (KDV DAHİL)</th>
                                 <th class="py-3.5 px-4 text-right">İşlemler</th>
                             </tr>
                         </thead>
@@ -839,7 +839,7 @@
                     <h4 id="modal-prod-name" class="font-bold text-white text-base">---</h4>
                 </div>
                 <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-700/60">
-                    <div>
+                    <div id="modal-unit-price-box">
                         <span class="text-xs text-slate-400 block">Birim Fiyat (KDV Dahil)</span>
                         <div class="flex items-center gap-2 mt-1">
                             <span id="modal-prod-unit-price" class="font-semibold text-slate-200">0.00</span>
@@ -867,7 +867,7 @@
                     <input type="number" id="modal-prod-qty" value="1" min="1" oninput="calculateModalTotal()" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-lg font-bold text-white text-center focus:outline-none">
                 </div>
 
-                <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 flex items-center justify-between">
+                <div id="modal-total-price-box" class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 flex items-center justify-between">
                     <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Toplam Tutar (%20 KDV Dahil):</span>
                     <span id="modal-total-price" class="text-xl font-extrabold text-amber-400">0.00 ₺</span>
                 </div>
@@ -1017,7 +1017,7 @@
                 <div id="sum-items-list" class="space-y-1.5 max-h-48 overflow-y-auto pr-1"></div>
             </div>
 
-            <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3.5 flex items-center justify-between">
+            <div id="sum-grand-total-box" class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3.5 flex items-center justify-between">
                 <span class="text-xs font-bold text-amber-400 uppercase">Genel Toplam (KDV Dahil):</span>
                 <span id="sum-grand-total" class="text-lg font-extrabold text-amber-400">0.00 ₺</span>
             </div>
@@ -1040,7 +1040,7 @@
                 <p class="text-xs text-slate-400">Stoklar güncellendi ve sipariş geçmişine işlendi. Nasıl yazdırmak istersiniz?</p>
             </div>
             <div class="grid grid-cols-1 gap-3">
-                <button type="button" onclick="printOrderReceiptFromVariable('seller')" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2">
+                <button type="button" id="btn-print-seller-receipt" onclick="printOrderReceiptFromVariable('seller')" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2">
                     <i class="fa-solid fa-print"></i> Satıcı / Müşteri İçin Yazdır (Fiyatlı)
                 </button>
                 <button type="button" id="btn-print-depot-receipt" onclick="printOrderReceiptFromVariable('depot')" class="w-full py-3.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-sm shadow-lg flex items-center justify-center gap-2">
@@ -1097,7 +1097,7 @@
         </div>
     </div>
 
-    <!-- MODAL: SATIŞ GEÇMİŞİ (YETKİLİ & SATIŞ MODU + OGİTEK + İPTAL ET SEKMESİ) -->
+    <!-- MODAL: SATIŞ GEÇMİŞİ (YETKİLİ & SATIŞ & İMALAT MODU) -->
     <div id="orders-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-5xl w-full my-auto max-h-[90vh] flex flex-col shadow-2xl">
             <div class="p-6 border-b border-slate-800 flex flex-wrap justify-between items-center gap-3">
@@ -1227,7 +1227,7 @@
                 <p class="text-xs text-slate-400">Bu geçmiş siparişi nasıl yazdırmak istersiniz?</p>
             </div>
             <div class="grid grid-cols-1 gap-3">
-                <button type="button" onclick="printSelectedHistoryOrder('seller')" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2">
+                <button type="button" id="btn-history-print-seller" onclick="printSelectedHistoryOrder('seller')" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2">
                     <i class="fa-solid fa-print"></i> Satıcı / Müşteri İçin Yazdır (Fiyatlı)
                 </button>
                 <button type="button" id="btn-history-print-depot" onclick="printSelectedHistoryOrder('depot')" class="w-full py-3.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-sm shadow-lg flex items-center justify-center gap-2">
@@ -1261,7 +1261,8 @@
         const ROLE_BY_UID = {
             'zJCjkYmSGPYJrD5CvKDYlp7mknP2': 'admin',  // yetkili@hasircilar.com
             'iY91NtR7AOga2H52z4gvu6d3yCz1': 'sales',  // satis@hasircilar.com
-            'MWqfz44oeUX1Dd553GcRmQwX2SA2': 'order'   // siparis@hasircilar.com
+            'l5JwEgMGcRXRVMX7AASfagMFGrJ3': 'order',  // ogitek@hasircilar.com
+            'KGEJqKCKiEcbrwLItjFut5v5QuW2': 'mfg'     // imalat@hasircilar.com
         };
 
         const EXTERNAL_URLS = {
@@ -1324,9 +1325,65 @@
         let expandedKdvProductIds = new Set();
         let currentDailyReportRows = [];
         let currentDailyReportDateLabel = '';
-        let currentUserRole = null; // 'admin' | 'sales' | 'order' | null
+        let currentUserRole = null; // 'admin' | 'sales' | 'order' | 'mfg' | null
         let isDbListenerAttached = false;
         let isOgitekViewActive = false;
+
+        function canManageCatalog() {
+            return currentUserRole === 'admin';
+        }
+
+        function canViewStock() {
+            return currentUserRole === 'admin' || currentUserRole === 'sales' || currentUserRole === 'mfg';
+        }
+
+        function canViewPrices() {
+            return currentUserRole === 'admin' || currentUserRole === 'sales' || currentUserRole === 'order';
+        }
+
+        function canUseManufacturing() {
+            return currentUserRole === 'admin' || currentUserRole === 'sales' || currentUserRole === 'mfg';
+        }
+
+        function canAccessOrdersHistory() {
+            return currentUserRole === 'admin' || currentUserRole === 'sales' || currentUserRole === 'mfg';
+        }
+
+        function canUseCart() {
+            return currentUserRole === 'admin' || currentUserRole === 'sales' || currentUserRole === 'order';
+        }
+
+        function canUseFutureSale() {
+            return currentUserRole === 'admin' || currentUserRole === 'sales';
+        }
+
+        function canUseExternalShortcuts() {
+            return currentUserRole === 'admin' || currentUserRole === 'sales';
+        }
+
+        function canUseSacStockShortcut() {
+            return currentUserRole === 'admin';
+        }
+
+        function canCancelOrderItems() {
+            return currentUserRole === 'admin' || currentUserRole === 'sales' || currentUserRole === 'order';
+        }
+
+        function isOrderMode() {
+            return currentUserRole === 'order';
+        }
+
+        function isMfgOnlyMode() {
+            return currentUserRole === 'mfg';
+        }
+
+        function isAuthenticatedUser() {
+            return !!currentUserRole;
+        }
+
+        function isOgitekOrder(order) {
+            return !!(order && (order.channel === 'order_mode' || order.sourceRole === 'order'));
+        }
 
         function loadOfflineQueueFromStorage() {
             try {
@@ -1578,50 +1635,6 @@
             }
         }, 5000);
 
-        function canManageCatalog() {
-            return currentUserRole === 'admin';
-        }
-
-        function canViewStock() {
-            return currentUserRole === 'admin' || currentUserRole === 'sales';
-        }
-
-        function canUseManufacturing() {
-            return currentUserRole === 'admin' || currentUserRole === 'sales';
-        }
-
-        function canAccessOrdersHistory() {
-            return currentUserRole === 'admin' || currentUserRole === 'sales';
-        }
-
-        function canUseFutureSale() {
-            return currentUserRole === 'admin' || currentUserRole === 'sales';
-        }
-
-        function canUseExternalShortcuts() {
-            return currentUserRole === 'admin' || currentUserRole === 'sales';
-        }
-
-        function canUseSacStockShortcut() {
-            return currentUserRole === 'admin';
-        }
-
-        function canCancelOrderItems() {
-            return !!currentUserRole;
-        }
-
-        function isOrderMode() {
-            return currentUserRole === 'order';
-        }
-
-        function isAuthenticatedUser() {
-            return !!currentUserRole;
-        }
-
-        function isOgitekOrder(order) {
-            return !!(order && (order.channel === 'order_mode' || order.sourceRole === 'order'));
-        }
-
         function openExternalModule(key) {
             if (key === 'sac_stock' && !canUseSacStockShortcut()) return;
             if (key !== 'sac_stock' && !canUseExternalShortcuts()) return;
@@ -1654,6 +1667,9 @@
             } else if (currentUserRole === 'sales') {
                 badge.className = 'px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold text-[11px] flex items-center gap-1.5 whitespace-nowrap';
                 badge.innerHTML = `<i class="fa-solid fa-user-check text-amber-400"></i> Satış Modu`;
+            } else if (currentUserRole === 'mfg') {
+                badge.className = 'px-2.5 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-bold text-[11px] flex items-center gap-1.5 whitespace-nowrap';
+                badge.innerHTML = `<i class="fa-solid fa-industry text-cyan-400"></i> İmalat Modu`;
             } else {
                 badge.className = 'px-2.5 py-1.5 rounded-xl bg-sky-500/15 border border-sky-500/40 text-sky-300 font-bold text-[11px] flex items-center gap-1.5 whitespace-nowrap';
                 badge.innerHTML = `<i class="fa-solid fa-bag-shopping text-sky-400"></i> Sipariş Modu`;
@@ -1663,8 +1679,10 @@
         function applyRoleRestrictions() {
             const isAdmin = canManageCatalog();
             const showStock = canViewStock();
+            const showPrices = canViewPrices();
             const showMfg = canUseManufacturing();
             const showOrders = canAccessOrdersHistory();
+            const showCart = canUseCart();
             const showExt = canUseExternalShortcuts();
             const showSacStock = canUseSacStockShortcut();
             const orderOnly = isOrderMode();
@@ -1686,8 +1704,8 @@
             toggleHide('mobile-rate-btn', !isAdmin);
             toggleHide('order-mode-history-btn', !orderOnly);
             toggleHide('header-orders-btn', !showOrders);
-            toggleHide('header-cart-btn', !loggedIn);
-            toggleHide('seller-performance-container', !showOrders);
+            toggleHide('header-cart-btn', !showCart);
+            toggleHide('seller-performance-container', !isAdmin && currentUserRole !== 'sales');
             toggleHide('btn-add-root-category', !isAdmin);
             toggleHide('btn-add-subcategory', !isAdmin);
             toggleHide('toggle-add-btn', !isAdmin);
@@ -1695,12 +1713,19 @@
             toggleHide('th-drag-col', !isAdmin);
             toggleHide('th-stock-col', !showStock);
             toggleHide('th-global-stock', !showStock);
+            toggleHide('th-total-kdv', !showPrices);
+            toggleHide('th-global-price', !showPrices);
             toggleHide('th-actions-col', !loggedIn);
             toggleHide('btn-inline-price-edit', !isAdmin);
+            toggleHide('modal-unit-price-box', !showPrices);
+            toggleHide('modal-total-price-box', !showPrices);
             toggleHide('modal-stock-info-box', !showStock);
+            toggleHide('btn-print-seller-receipt', !showPrices);
+            toggleHide('btn-history-print-seller', !showPrices);
             toggleHide('btn-print-depot-receipt', !showStock);
             toggleHide('btn-history-print-depot', !showStock);
             toggleHide('btn-toggle-ogitek', !isAdmin);
+            toggleHide('btn-orders-report', !isAdmin && currentUserRole !== 'sales');
 
             const ratesBox = document.getElementById('header-rates-box');
             if (ratesBox) {
@@ -1723,6 +1748,8 @@
             if (dragHint) {
                 if (isAdmin) {
                     dragHint.innerHTML = `<i class="fa-solid fa-arrows-up-down text-amber-400 mr-1.5"></i> Sol köşedeki tutamaçtan tutup ürünleri yukarı aşağı sürükleyerek sıralayabilirsiniz.`;
+                } else if (isMfgOnlyMode()) {
+                    dragHint.innerHTML = `<i class="fa-solid fa-industry text-cyan-400 mr-1.5"></i> İmalat görünümü: Stokları inceleyebilir ve İmalat Tüketimi ile stoktan düşüm yapabilirsiniz.`;
                 } else if (showStock) {
                     dragHint.innerHTML = `<i class="fa-solid fa-boxes-stacked text-amber-400 mr-1.5"></i> Satış görünümü: Stok ve KDV dahil satış fiyatlarını inceleyip sepete ekleyebilirsiniz.`;
                 } else {
@@ -1734,6 +1761,8 @@
             if (descEl) {
                 if (isAdmin) {
                     descEl.innerText = 'Ürün eklemek, fiyat/kur güncellemek veya alt kategorilere girmek için kartları kullanın.';
+                } else if (isMfgOnlyMode()) {
+                    descEl.innerText = 'Stokları görüntülemek ve İmalat Tüketimi ile stoktan düşüm yapmak için kategori seçin.';
                 } else if (showStock) {
                     descEl.innerText = 'Stok ve fiyatları incelemek veya sepete ürün eklemek için kategori seçin.';
                 } else {
@@ -1912,7 +1941,7 @@
         }
 
         function openDailySalesReportModal() {
-            if (!canAccessOrdersHistory()) return;
+            if (!canAccessOrdersHistory() || isMfgOnlyMode()) return;
             const selectedSeller = document.getElementById('filter-seller').value;
             const selectedDate = document.getElementById('filter-date').value;
             const searchCustomer = document.getElementById('filter-customer').value.toLowerCase().trim();
@@ -2000,7 +2029,7 @@
         }
 
         function updateReportOrderPayment(orderId, newPayment) {
-            if (!canAccessOrdersHistory()) return;
+            if (!canAccessOrdersHistory() || isMfgOnlyMode()) return;
             const order = (appData.orders || []).find(o => o.id === orderId);
             if (order) {
                 order.payment = newPayment;
@@ -2016,7 +2045,7 @@
         }
 
         function downloadDailySalesReportExcel() {
-            if (!canAccessOrdersHistory()) return;
+            if (!canAccessOrdersHistory() || isMfgOnlyMode()) return;
             let totalQty = 0;
             let grandTotal = 0;
 
@@ -2090,7 +2119,7 @@
         }
 
         function printDailySalesReportList() {
-            if (!canAccessOrdersHistory()) return;
+            if (!canAccessOrdersHistory() || isMfgOnlyMode()) return;
             const printArea = document.getElementById('print-area');
             let rowsHTML = '';
             let totalQty = 0;
@@ -2261,13 +2290,17 @@
             const emptyMsg = document.getElementById('empty-global-search-msg');
             const countSpan = document.getElementById('global-search-count');
             const thStock = document.getElementById('th-global-stock');
+            const thPrice = document.getElementById('th-global-price');
             if (!input || !resultsWrapper || !categoriesGrid || !tbody) return;
 
             const query = input.value.toLowerCase().trim();
             const showStock = canViewStock();
+            const showPrices = canViewPrices();
+            const showCart = canUseCart();
             const isAdmin = canManageCatalog();
 
             if (thStock) thStock.classList.toggle('hidden', !showStock);
+            if (thPrice) thPrice.classList.toggle('hidden', !showPrices);
 
             if (!query) {
                 if (clearBtn) clearBtn.classList.add('hidden');
@@ -2308,6 +2341,14 @@
                     ? `<td class="py-3.5 px-4 text-center">${stockBadge}</td>`
                     : '';
 
+                const priceCellHTML = showPrices
+                    ? `<td class="py-3.5 px-4 text-right font-extrabold text-amber-400 text-lg">${totalWithKDV.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ₺</td>`
+                    : '';
+
+                const cartBtnHTML = showCart
+                    ? `<button type="button" onclick="openAddToCartModal('${prod.id}')" ${prod.stock <= 0 ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:bg-slate-800 disabled:text-slate-600 text-slate-950 font-bold text-xs transition flex items-center gap-1.5 shadow-md"><i class="fa-solid fa-cart-plus"></i> Sepet</button>`
+                    : '';
+
                 const adminBtnsHTML = isAdmin ? `
                     <button type="button" onclick="openEditProductModal('${prod.id}')" title="Ürünü Düzenle" class="p-2 text-slate-400 hover:text-amber-400 transition bg-slate-800 hover:bg-slate-700 rounded-lg"><i class="fa-solid fa-pen-to-square"></i></button>
                     <button type="button" onclick="deleteProduct('${prod.id}')" title="Ürünü Sil" class="p-2 text-slate-500 hover:text-rose-500 transition bg-slate-800 hover:bg-slate-700 rounded-lg"><i class="fa-solid fa-trash"></i></button>
@@ -2323,14 +2364,10 @@
                         </button>
                     </td>
                     ${stockCellHTML}
-                    <td class="py-3.5 px-4 text-right font-extrabold text-amber-400 text-lg">
-                        ${totalWithKDV.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ₺
-                    </td>
+                    ${priceCellHTML}
                     <td class="py-3.5 px-4 text-right">
                         <div class="inline-flex items-center justify-end gap-2">
-                            <button type="button" onclick="openAddToCartModal('${prod.id}')" ${prod.stock <= 0 ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:bg-slate-800 disabled:text-slate-600 text-slate-950 font-bold text-xs transition flex items-center gap-1.5 shadow-md">
-                                <i class="fa-solid fa-cart-plus"></i> Sepet
-                            </button>
+                            ${cartBtnHTML}
                             ${adminBtnsHTML}
                         </div>
                     </td>
@@ -2346,7 +2383,7 @@
             document.getElementById('categories-view').classList.remove('hidden');
             document.getElementById('breadcrumb-nav').classList.add('hidden');
             applyRoleRestrictions();
-            if (canAccessOrdersHistory()) renderSellerShareChart();
+            if (canAccessOrdersHistory() && !isMfgOnlyMode()) renderSellerShareChart();
             renderHomeCategories();
             renderHomeGlobalSearch();
         }
@@ -2747,7 +2784,7 @@
                 delivery: 'Elden',
                 payment: 'Ücretsiz',
                 isSpecialPrice: false,
-                channel: currentUserRole === 'admin' ? 'admin_mode' : 'sales_mode',
+                channel: currentUserRole === 'admin' ? 'admin_mode' : (currentUserRole === 'mfg' ? 'mfg_mode' : 'sales_mode'),
                 sourceRole: currentUserRole,
                 items: [{
                     productId: prod.id,
@@ -3069,7 +3106,7 @@
         }
 
         function renderSellerShareChart() {
-            if (!canAccessOrdersHistory()) return;
+            if (!canAccessOrdersHistory() || isMfgOnlyMode()) return;
             const svg = document.getElementById('seller-donut-svg');
             const headerMiniBar = document.getElementById('header-mini-bar');
             const listContainer = document.getElementById('seller-share-list');
@@ -3438,6 +3475,8 @@
             const categories = appData.categories || [];
             const isAdmin = canManageCatalog();
             const showStock = canViewStock();
+            const showPrices = canViewPrices();
+            const showCart = canUseCart();
             const loggedIn = isAuthenticatedUser();
 
             syncKdvColumnHeaders();
@@ -3535,6 +3574,14 @@
                        </button>`
                     : `<span class="inline-flex items-center justify-end font-extrabold text-amber-400 text-xl">${totalWithKDV.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ₺</span>`;
 
+                const priceCellHTML = showPrices
+                    ? `<td class="py-4 px-4 text-right">${priceTextHTML}</td>`
+                    : '';
+
+                const cartBtnHTML = showCart
+                    ? `<button type="button" onclick="openAddToCartModal('${prod.id}')" ${prod.stock <= 0 ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:bg-slate-800 disabled:text-slate-600 text-slate-950 font-bold text-xs transition flex items-center gap-1.5 shadow-md"><i class="fa-solid fa-cart-plus"></i> Sepet</button>`
+                    : '';
+
                 const adminActionBtnsHTML = isAdmin ? `
                     <button type="button" onclick="openEditProductModal('${prod.id}')" title="Ürünü Düzenle" class="p-2 text-slate-400 hover:text-amber-400 transition bg-slate-800 hover:bg-slate-700 rounded-lg"><i class="fa-solid fa-pen-to-square"></i></button>
                     <button type="button" onclick="deleteProduct('${prod.id}')" title="Ürünü Sil" class="p-2 text-slate-500 hover:text-rose-500 transition bg-slate-800 hover:bg-slate-700 rounded-lg"><i class="fa-solid fa-trash"></i></button>
@@ -3543,9 +3590,7 @@
                 const actionsCellHTML = !loggedIn ? '' : `
                     <td class="py-4 px-4 text-right">
                         <div class="inline-flex items-center justify-end gap-2">
-                            <button type="button" onclick="openAddToCartModal('${prod.id}')" ${prod.stock <= 0 ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:bg-slate-800 disabled:text-slate-600 text-slate-950 font-bold text-xs transition flex items-center gap-1.5 shadow-md">
-                                <i class="fa-solid fa-cart-plus"></i> Sepet
-                            </button>
+                            ${cartBtnHTML}
                             ${adminActionBtnsHTML}
                         </div>
                     </td>
@@ -3588,7 +3633,7 @@
                     ${stockCellHTML}
                     ${exKdvCellHTML}
                     ${kdvAmtCellHTML}
-                    <td class="py-4 px-4 text-right">${priceTextHTML}</td>
+                    ${priceCellHTML}
                     ${actionsCellHTML}
                 `;
                 tbody.appendChild(tr);
@@ -3698,7 +3743,7 @@
         }
 
         function openAddToCartModal(prodId) {
-            if (!isAuthenticatedUser()) return;
+            if (!canUseCart()) return;
             const prod = appData.products.find(p => p.id === prodId);
             if (!prod || prod.stock <= 0) return;
 
@@ -3736,7 +3781,7 @@
         }
 
         function confirmAddToCart() {
-            if (!isAuthenticatedUser() || !selectedProductForCart) return;
+            if (!canUseCart() || !selectedProductForCart) return;
             const qty = parseInt(document.getElementById('modal-prod-qty').value) || 1;
             
             const existing = cart.find(item => item.productId === selectedProductForCart.id);
@@ -3853,7 +3898,7 @@
         }
 
         function openCartModal() {
-            if (!isAuthenticatedUser()) return;
+            if (!canUseCart()) return;
             configureCartFormForRole();
             renderCart();
             if (!isOrderMode()) {
@@ -3899,8 +3944,12 @@
         function renderCart() {
             const container = document.getElementById('cart-items-container');
             const totalsContainer = document.getElementById('cart-totals-values');
+            const totalsBox = document.getElementById('cart-totals-box');
+            const showPrices = canViewPrices();
             container.innerHTML = '';
             totalsContainer.innerHTML = '';
+
+            if (totalsBox) totalsBox.classList.toggle('hidden', !showPrices);
 
             if (cart.length === 0) {
                 container.innerHTML = `<div class="text-center py-8 text-slate-500 text-sm bg-slate-800/40 rounded-xl">Sepetiniz şu an boş.</div>`;
@@ -3915,12 +3964,20 @@
                 const lineTotalTL = currentUnitTLWithKDV * item.qty;
                 grandTotalTL += lineTotalTL;
 
+                const priceInfoHTML = showPrices
+                    ? `<p class="text-xs text-slate-400">Birim Fiyat (KDV Dahil): ${currentUnitTLWithKDV.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</p>`
+                    : '';
+
+                const lineTotalHTML = showPrices
+                    ? `<span class="font-bold text-amber-400 text-sm w-32 text-right">${lineTotalTL.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</span>`
+                    : '';
+
                 const div = document.createElement('div');
                 div.className = 'flex items-center justify-between bg-slate-800/70 p-3.5 rounded-xl border border-slate-700/70';
                 div.innerHTML = `
                     <div>
                         <p class="font-semibold text-white text-sm">${item.name}</p>
-                        <p class="text-xs text-slate-400">Birim Fiyat (KDV Dahil): ${currentUnitTLWithKDV.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</p>
+                        ${priceInfoHTML}
                     </div>
                     <div class="flex items-center gap-4">
                         <div class="flex items-center gap-2 bg-slate-900 px-2 py-1 rounded-lg border border-slate-700">
@@ -3928,7 +3985,7 @@
                             <span class="text-sm font-bold text-white w-6 text-center">${item.qty}</span>
                             <button type="button" onclick="changeCartQty(${idx}, 1)" class="text-slate-400 hover:text-white px-1">+</button>
                         </div>
-                        <span class="font-bold text-amber-400 text-sm w-32 text-right">${lineTotalTL.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</span>
+                        ${lineTotalHTML}
                         <button type="button" onclick="removeFromCart(${idx})" class="text-slate-500 hover:text-rose-500"><i class="fa-solid fa-xmark"></i></button>
                     </div>
                 `;
@@ -3964,13 +4021,14 @@
 
         function openOrderSummary(e) {
             e.preventDefault();
-            if (!isAuthenticatedUser()) return;
+            if (!canUseCart()) return;
             if (cart.length === 0) {
                 showToast('Sepet boş!', 'error');
                 return;
             }
 
             const orderMode = isOrderMode();
+            const showPrices = canViewPrices();
             const rawCustomer = document.getElementById('order-customer').value.trim();
 
             if (!orderMode && !rawCustomer) {
@@ -4056,18 +4114,20 @@
                 div.className = 'flex justify-between items-center bg-slate-800/40 p-2 rounded-lg';
                 div.innerHTML = `
                     <span class="text-white">${item.qty}x ${item.name}</span>
-                    <span class="font-bold text-amber-400">${lineTotalTL.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</span>
+                    ${showPrices ? `<span class="font-bold text-amber-400">${lineTotalTL.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</span>` : ''}
                 `;
                 listContainer.appendChild(div);
             });
 
+            const grandTotalBox = document.getElementById('sum-grand-total-box');
+            if (grandTotalBox) grandTotalBox.classList.toggle('hidden', !showPrices);
             document.getElementById('sum-grand-total').innerText = `${grandTotalTL.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺`;
             closeModal('cart-modal');
             document.getElementById('order-summary-modal').classList.remove('hidden');
         }
 
         function confirmAndExecuteOrder() {
-            if (!isAuthenticatedUser() || !pendingOrderData) return;
+            if (!canUseCart() || !pendingOrderData) return;
 
             cart.forEach(item => {
                 const prod = appData.products.find(p => p.id === item.productId);
@@ -4125,6 +4185,7 @@
 
         function printOrderReceiptFromVariable(type) {
             if (!isAuthenticatedUser() || !lastCreatedOrder) return;
+            if (type === 'seller' && !canViewPrices()) return;
             if (type === 'depot' && !canViewStock()) return;
             executePrintOrder(lastCreatedOrder, type);
         }
@@ -4137,6 +4198,7 @@
 
         function printSelectedHistoryOrder(type) {
             if (!isAuthenticatedUser() || !activeHistoryOrderIdForPrint) return;
+            if (type === 'seller' && !canViewPrices()) return;
             if (type === 'depot' && !canViewStock()) return;
             const order = (appData.orders || []).find(o => o.id === activeHistoryOrderIdForPrint);
             if (order) {
@@ -4148,6 +4210,7 @@
 
         function executePrintOrder(order, type) {
             const printArea = document.getElementById('print-area');
+            const showPricesInPrint = type === 'seller' && canViewPrices();
 
             let itemsHTML = '';
             let grandTotalTL = 0;
@@ -4161,7 +4224,7 @@
                         <td style="padding: 10px; text-align: center;">${idx + 1}</td>
                         <td style="padding: 10px; font-weight: bold;">${i.name}</td>
                         <td style="padding: 10px; text-align: center; font-weight: bold;">${i.qty} Adet</td>
-                        ${type === 'seller' ? `
+                        ${showPricesInPrint ? `
                             <td style="padding: 10px; text-align: right;">${unitWithKDV.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</td>
                             <td style="padding: 10px; text-align: right; font-weight: bold;">${lineTotal.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</td>
                         ` : ''}
@@ -4169,7 +4232,7 @@
                 `;
             });
 
-            const titleText = type === 'seller' 
+            const titleText = showPricesInPrint 
                 ? (order.isSpecialPrice ? 'ÖZEL FİYATLI SATIŞ FİŞİ (%20 KDV DAHİL)' : 'SATIŞ FİŞİ (%20 KDV DAHİL)') 
                 : 'DEPO SEVK VE TOPLAMA FİŞİ';
 
@@ -4207,7 +4270,7 @@
                                 <th style="padding: 10px; text-align: center; width: 50px;">#</th>
                                 <th style="padding: 10px; text-align: left;">Ürün / Model Adı</th>
                                 <th style="padding: 10px; text-align: center; width: 100px;">Miktar</th>
-                                ${type === 'seller' ? `
+                                ${showPricesInPrint ? `
                                     <th style="padding: 10px; text-align: right; width: 140px;">Birim Fiyat (KDV Dahil)</th>
                                     <th style="padding: 10px; text-align: right; width: 120px;">Toplam TL</th>
                                 ` : ''}
@@ -4218,7 +4281,7 @@
                         </tbody>
                     </table>
 
-                    ${type === 'seller' ? `
+                    ${showPricesInPrint ? `
                         <div style="text-align: right; font-size: 18px; font-weight: bold; border-top: 2px solid #333; padding-top: 15px;">
                             GENEL TOPLAM (%20 KDV DAHİL): ${grandTotalTL.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺
                         </div>
@@ -4255,7 +4318,7 @@
         }
 
         function cancelSingleOrderItem(orderId, itemIndex) {
-            if (!canCancelOrderItems()) return;
+            if (!canCancelOrderItems() || isMfgOnlyMode()) return;
             const order = (appData.orders || []).find(o => o.id === orderId);
             if (!order || !Array.isArray(order.items)) return;
 
@@ -4433,7 +4496,7 @@
                         ? 'İptal Edilen Ürünler & Kayıtlar'
                         : 'Tamamlanan Satışlar Geçmişi';
                 }
-                if (reportBtn) reportBtn.classList.remove('hidden');
+                if (reportBtn && !isMfgOnlyMode()) reportBtn.classList.remove('hidden');
             }
         }
 
@@ -4480,6 +4543,8 @@
         function renderOrdersList() {
             if (!canAccessOrdersHistory()) return;
             const container = document.getElementById('orders-list-container');
+            const showPrices = canViewPrices();
+            const isMfgOnly = isMfgOnlyMode();
             container.innerHTML = '';
 
             const selectedSeller = document.getElementById('filter-seller').value;
@@ -4521,11 +4586,15 @@
 
             filteredOrders.forEach(order => {
                 const itemsHTML = (order.items || []).map((i, itemIdx) => {
-                    const unitPriceText = i.qty > 0
+                    const unitPriceText = (showPrices && i.qty > 0)
                         ? ` (${(i.totalTL / i.qty).toLocaleString('tr-TR', {maximumFractionDigits: 2})} ₺ KDV Dahil)`
                         : '';
 
-                    const cancelItemBtnHTML = (viewTab === 'active' && canCancelOrderItems())
+                    const priceSpanHTML = showPrices
+                        ? `<span class="font-semibold text-amber-400">${(i.totalTL || 0).toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</span>`
+                        : '';
+
+                    const cancelItemBtnHTML = (viewTab === 'active' && canCancelOrderItems() && !isMfgOnly)
                         ? `<button type="button" onclick="cancelSingleOrderItem('${order.id}', ${itemIdx})" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-[11px] font-bold transition">İptal et</button>`
                         : '';
 
@@ -4533,7 +4602,7 @@
                         <li class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-300 py-1.5 border-b border-slate-800 last:border-0">
                             <span>${i.qty}x ${i.name}${unitPriceText}</span>
                             <div class="flex items-center gap-3">
-                                <span class="font-semibold text-amber-400">${(i.totalTL || 0).toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</span>
+                                ${priceSpanHTML}
                                 ${cancelItemBtnHTML}
                             </div>
                         </li>
@@ -4547,7 +4616,7 @@
                 
                 let actionButtonsHTML = '';
                 if (viewTab === 'active') {
-                    const cancelOrderBtnHTML = canCancelOrderItems()
+                    const cancelOrderBtnHTML = (canCancelOrderItems() && !isMfgOnly)
                         ? `<button type="button" onclick="deleteOrder('${order.id}')" title="İptal Edildi Sekmesine Taşı ve Stokları İade Et" class="px-2.5 py-2 bg-slate-700 hover:bg-rose-500/20 text-rose-400 rounded-xl text-xs font-bold transition flex items-center gap-1"><i class="fa-solid fa-ban"></i> <span>İptal et</span></button>`
                         : '';
                     actionButtonsHTML = `
@@ -4575,6 +4644,13 @@
                     ? `<span class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[10px] font-extrabold">İleri Tarih: ${order.rawDate}</span>`
                     : '';
 
+                const totalBoxHTML = showPrices
+                    ? `<div class="text-right">
+                           <span class="text-xs text-slate-400 block">${order.seller === 'FABRİKA İÇİ' ? 'Tüketim Bedeli' : 'Sipariş Toplamı (KDV Dahil)'}</span>
+                           <span class="font-extrabold text-emerald-400 text-base">${orderTotalTL.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</span>
+                       </div>`
+                    : '';
+
                 card.innerHTML = `
                     <div onclick="toggleOrderAccordion(this)" class="p-4 flex flex-wrap justify-between items-center gap-2 cursor-pointer hover:bg-slate-800/80 transition">
                         <div class="flex items-center gap-3">
@@ -4589,10 +4665,7 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-4">
-                            <div class="text-right">
-                                <span class="text-xs text-slate-400 block">${order.seller === 'FABRİKA İÇİ' ? 'Tüketim Bedeli' : 'Sipariş Toplamı (KDV Dahil)'}</span>
-                                <span class="font-extrabold text-emerald-400 text-base">${orderTotalTL.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</span>
-                            </div>
+                            ${totalBoxHTML}
                             <div class="flex gap-1.5" onclick="event.stopPropagation()">
                                 ${actionButtonsHTML}
                             </div>
@@ -4612,7 +4685,7 @@
         }
 
         function deleteOrder(orderId) {
-            if (!canCancelOrderItems()) return;
+            if (!canCancelOrderItems() || isMfgOnlyMode()) return;
             if (!confirm('Bu kaydı "İptal Edildi" sekmesine taşımak ve stokları geri eklemek istediğinize emin misiniz?')) return;
             const orderIndex = (appData.orders || []).findIndex(o => o.id === orderId);
             if (orderIndex === -1) return;
